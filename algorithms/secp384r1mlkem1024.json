@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "0.1",
+  "id": "secp384r1mlkem1024",
+  "name": "SecP384r1MLKEM1024 (TLS 1.3 hybrid: ML-KEM-1024 + P-384)",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": false,
+  "quantumNote": "A hybrid: it stays secure against a quantum computer as long as its ML-KEM half does, even though the elliptic-curve half does not.",
+  "parameters": {},
+  "aliases": [
+    "SecP384r1MLKEM1024",
+    "secp384r1mlkem1024",
+    "SecP384r1_MLKEM1024",
+    "0x11ED",
+    "0x11ed"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "interim",
+      "basis": "category",
+      "scope": "TLS 1.3 key exchange",
+      "statement": "Action 2 says that if a hybrid key exchange is needed, configure it according to RFC 10024, which defines this group. Both its halves (P-384 and ML-KEM-1024) are outside the advisory's flag list.",
+      "quote": "If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications.",
+      "locator": "Action 2 (TLS 1.3); reference [5]",
+      "verification": "primary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "category",
+      "statement": "The FAQ says NSA will not require hybrids, and that where hybrids are used only the hybrid solution NSA has identified counts as CNSA 2.0 compliant. The FAQ identifies no TLS hybrid; its CNSA 2.0 algorithm for key establishment is ML-KEM-1024 alone.",
+      "locator": "CNSA 2.0 FAQ v2.2, Hybrids and composites (pp. 28-30)",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "category",
+      "statement": "NIST will accommodate hybrid key establishment in FIPS 140 validation when combined with a NIST-approved scheme. ML-KEM-1024 (FIPS 203) is approved, so the combination can be validated even if the classical input is later disallowed. Sec. 4.2 names TLS 1.3 hybrids combining ML-KEM with classical algorithms as a near-term path.",
+      "quote": "as long as at least one of the inputs to an approved composite (i.e., hybrid) key-establishment technique comes from an approved key-establishment scheme",
+      "locator": "Sec. 3.2, 3.2.1; Sec. 4.1.2 (after Table 5); Sec. 4.2",
+      "verification": "primary"
+    }
+  ],
+  "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4589 (0x11ED), IANA Recommended: N. NSA's draft CNSA 2.0 TLS profile (draft-becker-cnsa2-tls-profile-06, an Internet-Draft, not recorded as a source) specifies pure ML-KEM-1024 (0x0202) for CNSA-compliant TLS."
+}

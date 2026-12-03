@@ -10,7 +10,8 @@
   - P-521 is absent from Table II: CNSA 1.0 lists only P-384 for ECDH and ECDSA. Action 1
     still leaves P-521 off its flag list. Both recorded as-is; no interim position for it.
   - Hybrid key exchange: "IETF RFC 10024 specifications" (reference [5], "Post-Quantum
-    Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3"). Not yet read by us.
+    Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3"). Read 2026-12-03; its three
+    groups are now records.
   - Also in the PDF, not yet used: Action 2 says to remove weaker EC and deprecated DH
     options "(e.g., IKE groups 22-24)"; reference [4] is draft-becker-cnsa2-tls-profile;
     reference [2] is the CNSA 2.0 FAQ dated October 2026 (v2.2) and [1] is CNSS Policy 15
@@ -36,7 +37,10 @@
 
 ## Next algorithms
 
-- Hybrid TLS groups: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024.
+- [x] Hybrid TLS groups: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 (RFC 10024).
+  Open: NSA's advisory does not say whether its curve flag list applies to the classical half
+  of a hybrid, so the X25519 and P-256 hybrids carry no advisory position. NSA's CNSA 2.0 TLS
+  profile is still an Internet-Draft (pure ML-KEM-1024); record it when it becomes an RFC.
 - secp256k1 (Bitcoin and Ethereum signatures) once an authority takes a position.
 - FN-DSA (Falcon) and HQC when their FIPS are published.
 - SLH-DSA split into parameter sets if a source distinguishes them.
