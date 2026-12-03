@@ -33,6 +33,15 @@
       "quote": "as long as at least one of the inputs to an approved composite (i.e., hybrid) key-establishment technique comes from an approved key-establishment scheme",
       "locator": "Sec. 3.2, 3.2.1; Sec. 4.1.2 (after Table 5); Sec. 4.2",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-2",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "Not in Table 10, and not among the two hybrid groups (SecP256r1MLKEM768, SecP384r1MLKEM1024) BSI says it intends to recommend.",
+      "locator": "Sec. 3.4.2, Table 10 and note",
+      "scope": "TLS 1.3 key exchange",
+      "verification": "primary"
     }
   ],
   "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4588 (0x11EC), IANA Recommended: Y. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521 and to remove weaker elliptic-curve options; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here."

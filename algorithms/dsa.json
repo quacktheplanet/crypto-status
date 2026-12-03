@@ -49,6 +49,26 @@
       "verification": "primary",
       "start": "2030-01-01",
       "asWritten": "only recommended until 2029"
+    },
+    {
+      "source": "bsi-tr-02102-2",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "The TLS 1.2 signature algorithm dsa, with keys of at least 3000 bits, is recommended until 2029.",
+      "locator": "Sec. 3.3.3, Table 7; Sec. 3.6.1, Table 14",
+      "scope": "TLS 1.2 signatures",
+      "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-2",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "dsa is recommended only up to 2029: little used and no longer approved in FIPS 186-5.",
+      "locator": "Sec. 3.3.3, note to Table 7",
+      "scope": "TLS 1.2 signatures",
+      "verification": "primary",
+      "start": "2030-01-01",
+      "asWritten": "recommended only up to 2029"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

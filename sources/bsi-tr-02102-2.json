@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "bsi-tr-02102-2",
+  "title": "Cryptographic Mechanisms: Recommendations and Key Lengths, Part 2: Use of TLS (BSI TR-02102-2)",
+  "publisher": "Federal Office for Information Security (BSI), Germany",
+  "documentNumber": "BSI TR-02102-2",
+  "version": "2026-01",
+  "published": "2026-01-27",
+  "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-2.pdf?__blob=publicationFile",
+  "scope": "bsi-recommendations",
+  "scopeNote": "Recommendations for TLS only; every position here is scoped to TLS. Concretises TR-02102-1 for TLS, and like it says that unlisted mechanisms are not necessarily insecure. Each entry has a 'use up to' year meaning the end of that year; '2032+' means no end is foreseen within the prediction period.",
+  "summary": "TLS 1.3 preferred; TLS 1.2 only until the end of 2031. Brainpool curves preferred, with secp256r1/384r1/521r1 accepted if Brainpool is unavailable. Sole (EC)DHE only until the end of 2031, then hybrid only; BSI intends to recommend SecP256r1MLKEM768 and SecP384r1MLKEM1024 once their RFC is adopted. RSA-PSS and ECDSA signatures with no end date; PKCS #1 v1.5 signatures ended in 2025; DSA and DHE cipher suites end in 2029.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official English PDF, Version 2026-01 (2026-01-27; 18 pages) through text extraction on 2026-12-03. Cipher suite, PSK-mode and protocol-version tables are not recorded as positions, since the registry has no records for them."
+}

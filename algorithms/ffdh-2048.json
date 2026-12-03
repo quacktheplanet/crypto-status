@@ -63,6 +63,15 @@
       "statement": "Below the recommended minimum of 3000 bits for Diffie-Hellman over Fp.",
       "locator": "Sec. 2.3.5; Table 2.2",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-2",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "Not a recommended TLS group (Tables 6 and 10 list ffdhe3072 and ffdhe4096 only), and below the 3000-bit DH minimum.",
+      "locator": "Sec. 3.3.2, Table 6; Sec. 3.4.2, Table 10; Sec. 3.6.1, Table 14",
+      "scope": "TLS",
+      "verification": "primary"
     }
   ]
 }

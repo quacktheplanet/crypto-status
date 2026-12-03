@@ -1,6 +1,6 @@
 # crypto-status
 
-**Status: early. 4 sources, 34 algorithms, 135 positions, each checked against the
+**Status: early. 5 sources, 34 algorithms, 157 positions, each checked against the
 official document it cites (CNSS Policy 15 itself is read through NSA's CNSA 2.0 FAQ; see
 [ROADMAP.md](ROADMAP.md)). Maintained by one person. Corrections and new sources are
 welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.**
@@ -80,6 +80,7 @@ CI.
 | NSA CNSA 2.0 (CNSS Policy 15, Mar 2025) | U.S. National Security Systems | NSA's official CNSA 2.0 FAQ v2.2 (the policy text itself is unread) |
 | NIST IR 8547 final (Oct 2026) | NIST standards | The official PDF |
 | BSI TR-02102-1, version 2026-01 (Jan 2026) | German BSI recommendations (advisory, not binding) | The official English PDF |
+| BSI TR-02102-2 (TLS), version 2026-01 (Jan 2026) | German BSI recommendations, TLS only | The official English PDF |
 
 ## How this relates to other work
 
