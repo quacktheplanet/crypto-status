@@ -27,7 +27,8 @@ SCOPE = {"us-national-security-systems": "applies to U.S. National Security Syst
          "uk-ncsc-guidance": "UK NCSC guidance",
          "fr-anssi-guidance": "French ANSSI rules and recommendations",
          "ca-cccs-guidance": "Canadian Cyber Centre guidance",
-         "au-asd-ism": "Australian ISM"}
+         "au-asd-ism": "Australian ISM",
+         "eu-member-states": "EU Member States roadmap"}
 
 
 def main(argv: list[str] | None = None) -> int:

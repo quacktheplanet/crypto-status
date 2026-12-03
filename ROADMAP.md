@@ -49,7 +49,8 @@
   (network protocol configuration, where hybrid TLS groups would appear).
 - [x] Australia, ASD ISM Guidelines for cryptography, December 2026 (added 2026-12-03). The
   watcher can't reach cyber.gov.au; new quarterly releases are a manual check.
-- EU coordinated post-quantum roadmap.
+- [x] EU coordinated post-quantum roadmap, Part 1 v1.1 (milestones; added 2026-12-03). Later parts
+  with technical recommendations are still to come.
 
 ## Next algorithms
 
