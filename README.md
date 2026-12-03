@@ -1,6 +1,6 @@
 # crypto-status
 
-**Status: early. 3 sources, 34 algorithms, 99 positions, each checked against the
+**Status: early. 4 sources, 34 algorithms, 135 positions, each checked against the
 official document it cites (CNSS Policy 15 itself is read through NSA's CNSA 2.0 FAQ; see
 [ROADMAP.md](ROADMAP.md)). Maintained by one person. Corrections and new sources are
 welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.**
@@ -75,9 +75,10 @@ CI.
 
 | Source | Scope | Read from |
 | --- | --- | --- |
-| NSA PP-26-4956, *Immediate Actions to Push Toward Post-Quantum* (Dec 2026) | U.S. National Security Systems | **Secondary**: the PDF was unreachable from the build environment. Text checked against five outlets quoting it identically. |
-| NSA CNSA 2.0 (CNSS Policy 15, Mar 2025) | U.S. National Security Systems | Excerpts of the official FAQ |
+| NSA PP-26-4956, *Immediate Actions to Push Toward Post-Quantum* (Dec 2026) | U.S. National Security Systems | The official PDF |
+| NSA CNSA 2.0 (CNSS Policy 15, Mar 2025) | U.S. National Security Systems | NSA's official CNSA 2.0 FAQ v2.2 (the policy text itself is unread) |
 | NIST IR 8547 final (Oct 2026) | NIST standards | The official PDF |
+| BSI TR-02102-1, version 2026-01 (Jan 2026) | German BSI recommendations (advisory, not binding) | The official English PDF |
 
 ## How this relates to other work
 

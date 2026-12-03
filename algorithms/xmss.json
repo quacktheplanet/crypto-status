@@ -32,6 +32,15 @@
       "locator": "Sec. 2.1.1; Sec. 4.1.1, Table 3",
       "verification": "primary",
       "scope": "firmware and software signing"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "XMSS/XMSS^MT, all SP 800-208 parameter sets, recommended only where secure, error-free state management is guaranteed, such as signing software and firmware updates.",
+      "locator": "Sec. 5.3.4.3, Table 5.8",
+      "verification": "primary",
+      "scope": "where state management is guaranteed, e.g. software and firmware updates"
     }
   ]
 }

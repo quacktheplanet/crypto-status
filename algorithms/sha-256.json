@@ -32,6 +32,14 @@
       "statement": "Approved: category 2 for collisions, category 5 for preimages.",
       "locator": "Table 8",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended hash function (Table 4.1).",
+      "locator": "Sec. 4, Table 4.1",
+      "verification": "primary"
     }
   ]
 }

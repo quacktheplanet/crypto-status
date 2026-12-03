@@ -54,6 +54,14 @@
       "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Disallowed after 2035.",
       "locator": "Sec. 4.1.1, Table 2",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "EdDSA is not among the recommended signature algorithms (Table 5.3 lists RSA, DSA, ECDSA, ECKDSA/ECKCDSA, ECGDSA, ML-DSA, SLH-DSA, LMS/HSS, XMSS/XMSS^MT). BSI says unlisted mechanisms are not necessarily insecure.",
+      "locator": "Sec. 5.3, Table 5.3",
+      "verification": "primary"
     }
   ]
 }

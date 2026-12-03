@@ -64,6 +64,14 @@
       "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Disallowed after 2035.",
       "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "Below the recommended minimum modulus of 3000 bits, for both encryption/key transport and signatures.",
+      "locator": "Sec. 2.3.2; Sec. 5.3.1; Table 2.2",
+      "verification": "primary"
     }
   ]
 }

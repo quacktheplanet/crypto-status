@@ -30,6 +30,25 @@
       "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
       "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended for signatures with a prime p of at least 3000 bits, but only until 2029.",
+      "locator": "Sec. 5.3.2; Table 5.3, footnote 1",
+      "verification": "primary",
+      "scope": "p of at least 3000 bits"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "No longer recommended after 2029, because of its low prevalence and its discontinuation in FIPS 186-5.",
+      "locator": "Sec. 5.3.2, Remark 5.5",
+      "verification": "primary",
+      "start": "2030-01-01",
+      "asWritten": "only recommended until 2029"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

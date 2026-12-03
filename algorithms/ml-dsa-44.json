@@ -32,6 +32,14 @@
       "locator": "Sec. 4.1.1, Table 3",
       "verification": "primary",
       "note": "Table 3, footnote 2: the category drops to 1 if an approved RBG with less than 192 bits of security is used."
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "Only ML-DSA-65 and ML-DSA-87 (NIST categories 3 and 5) are recommended.",
+      "locator": "Sec. 5.3.4.2, Table 5.7",
+      "verification": "primary"
     }
   ],
   "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."

@@ -14,6 +14,21 @@
   "sources": [
     {
       "schemaVersion": "0.1",
+      "id": "bsi-tr-02102-1",
+      "title": "Cryptographic Mechanisms: Recommendations and Key Lengths (BSI TR-02102-1)",
+      "publisher": "Federal Office for Information Security (BSI), Germany",
+      "documentNumber": "BSI TR-02102-1",
+      "version": "2026-01",
+      "published": "2026-01-23",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile",
+      "scope": "bsi-recommendations",
+      "scopeNote": "Recommendations, not requirements, addressed mainly to developers of new cryptographic systems from 2026 on, with predictions limited to the end of 2032. BSI states that mechanisms it does not list are not necessarily insecure, so 'not-approved' here means 'not on BSI's recommended list'. TLS, IPsec and SSH are covered by the separate TR-02102-2/-3/-4.",
+      "summary": "Recommends 3000-bit RSA and DH and 250-bit EC (Brainpool curves) for classical schemes, but sole use of classical key agreement only until the end of 2031 and classical signatures only until the end of 2035. Post-quantum: ML-KEM-768/1024, FrodoKEM and Classic McEliece for key agreement, and ML-DSA-65/87, all only in hybrid use; SLH-DSA (category 3/5 sets), LMS/HSS and XMSS/XMSS^MT, which may be used alone. AES-128/192/256; SHA-2 and SHA-3 at 256 bits and above; never SHA-1.",
+      "verification": "primary",
+      "verificationNote": "Read from the official English PDF, Version 2026-01 (As of January 23, 2026; 92 pages) through text extraction on 2026-12-03. Chapters 1 to 5 and Annex B.3 read in full; chapters 6 to 8 and the other annexes not used for any position."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "nist-ir-8547",
       "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547)",
       "publisher": "U.S. National Institute of Standards and Technology",
@@ -23,7 +38,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "scope": "nist-standards",
       "scopeNote": "Status under NIST standards and guidelines, which bind U.S. federal agencies and FIPS 140 validation and are widely adopted beyond them.",
-      "summary": "Every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035, whatever the key size. Approves ML-KEM, ML-DSA, SLH-DSA, LMS and XMSS. Plans no transition away from AES or SHA-2/SHA-3. Allows hybrids as a temporary measure.",
+      "summary": "Every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035, whatever the key size. Approves ML-KEM, ML-DSA, SLH-DSA, LMS and XMSS. Sets no transition date for AES or for SHA-2/SHA-3 at 128 bits and above; its few 112-bit symmetric standards are disallowed in 2030. Allows hybrids as a temporary measure.",
       "verification": "primary",
       "verificationNote": "Read from the official PDF (34 pages, cover date October 2026; approved by the NIST Editorial Review Board 2026-10-21). Tables 1 to 8 checked by eye on 2026-12-03, including Table 4's RSA key-establishment row (SP 800-56B, at least 112 bits, deprecated after 2030, disallowed after 2035), which automated extraction had not rendered cleanly. Publication date 2026-10-27 per the Cloud Security Alliance research note on the final release; the PDF itself gives only the month.",
       "secondaryReferences": [
@@ -123,6 +138,14 @@
           "statement": "Table 6 lists AES-128 at category 1, with no transition date. Sec. 4.1.3 says NIST-approved symmetric primitives of at least 128 bits classical security are believed to meet category 1 or higher.",
           "locator": "Sec. 4.1.3, Table 6",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended block cipher (Table 3.1).",
+          "locator": "Sec. 3.1, Table 3.1",
+          "verification": "primary"
         }
       ]
     },
@@ -160,6 +183,14 @@
           "statement": "Table 6 lists AES-256 at category 5, with no transition date. Sec. 4.1.3 says NIST-approved symmetric primitives of at least 128 bits classical security are believed to meet category 1 or higher.",
           "locator": "Sec. 4.1.3, Table 6",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended block cipher (Table 3.1). For data needing long-term confidentiality, BSI suggests the strongest recommended mechanisms, for example AES-256.",
+          "locator": "Sec. 1.2; Sec. 3.1, Table 3.1",
+          "verification": "primary"
         }
       ]
     },
@@ -195,6 +226,25 @@
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
           "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended for signatures with a prime p of at least 3000 bits, but only until 2029.",
+          "locator": "Sec. 5.3.2; Table 5.3, footnote 1",
+          "verification": "primary",
+          "scope": "p of at least 3000 bits"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "No longer recommended after 2029, because of its low prevalence and its discontinuation in FIPS 186-5.",
+          "locator": "Sec. 5.3.2, Remark 5.5",
+          "verification": "primary",
+          "start": "2030-01-01",
+          "asWritten": "only recommended until 2029"
         }
       ],
       "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
@@ -256,6 +306,14 @@
           "asWritten": "Disallowed after 2035",
           "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "TR-02102-1 recommends only the Brainpool curves (brainpoolP256r1, P320r1, P384r1, P512r1) as EC parameters, so this curve is not on its list. BSI says mechanisms it does not list are not necessarily insecure, and its TLS guideline TR-02102-2 (not yet recorded here) is a separate document.",
+          "locator": "Annex B.3, Table B.3; Sec. 2.3.6",
           "verification": "primary"
         }
       ]
@@ -324,6 +382,14 @@
           "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.2, Table 4",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "TR-02102-1 recommends only the Brainpool curves (brainpoolP256r1, P320r1, P384r1, P512r1) as EC parameters, so this curve is not on its list. BSI says mechanisms it does not list are not necessarily insecure, and its TLS guideline TR-02102-2 (not yet recorded here) is a separate document.",
+          "locator": "Annex B.3, Table B.3; Sec. 2.3.6",
+          "verification": "primary"
         }
       ]
     },
@@ -382,6 +448,14 @@
           "asWritten": "Disallowed after 2035",
           "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "TR-02102-1 recommends only the Brainpool curves (brainpoolP256r1, P320r1, P384r1, P512r1) as EC parameters, so this curve is not on its list. BSI says mechanisms it does not list are not necessarily insecure, and its TLS guideline TR-02102-2 (not yet recorded here) is a separate document.",
+          "locator": "Annex B.3, Table B.3; Sec. 2.3.6",
           "verification": "primary"
         }
       ],
@@ -444,6 +518,14 @@
           "asWritten": "Disallowed after 2035",
           "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "TR-02102-1 recommends only the Brainpool curves (brainpoolP256r1, P320r1, P384r1, P512r1) as EC parameters, so this curve is not on its list. BSI says mechanisms it does not list are not necessarily insecure, and its TLS guideline TR-02102-2 (not yet recorded here) is a separate document.",
+          "locator": "Annex B.3, Table B.3; Sec. 5.3.3",
           "verification": "primary"
         }
       ]
@@ -523,6 +605,14 @@
           "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.1, Table 2",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "TR-02102-1 recommends only the Brainpool curves (brainpoolP256r1, P320r1, P384r1, P512r1) as EC parameters, so this curve is not on its list. BSI says mechanisms it does not list are not necessarily insecure, and its TLS guideline TR-02102-2 (not yet recorded here) is a separate document.",
+          "locator": "Annex B.3, Table B.3; Sec. 5.3.3",
+          "verification": "primary"
         }
       ]
     },
@@ -583,6 +673,14 @@
           "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.1, Table 2",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "TR-02102-1 recommends only the Brainpool curves (brainpoolP256r1, P320r1, P384r1, P512r1) as EC parameters, so this curve is not on its list. BSI says mechanisms it does not list are not necessarily insecure, and its TLS guideline TR-02102-2 (not yet recorded here) is a separate document.",
+          "locator": "Annex B.3, Table B.3; Sec. 5.3.3",
+          "verification": "primary"
         }
       ]
     },
@@ -642,6 +740,14 @@
           "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.1, Table 2",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "EdDSA is not among the recommended signature algorithms (Table 5.3 lists RSA, DSA, ECDSA, ECKDSA/ECKCDSA, ECGDSA, ML-DSA, SLH-DSA, LMS/HSS, XMSS/XMSS^MT). BSI says unlisted mechanisms are not necessarily insecure.",
+          "locator": "Sec. 5.3, Table 5.3",
+          "verification": "primary"
         }
       ]
     },
@@ -700,6 +806,14 @@
           "asWritten": "Disallowed after 2035",
           "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "EdDSA is not among the recommended signature algorithms (Table 5.3 lists RSA, DSA, ECDSA, ECKDSA/ECKCDSA, ECGDSA, ML-DSA, SLH-DSA, LMS/HSS, XMSS/XMSS^MT). BSI says unlisted mechanisms are not necessarily insecure.",
+          "locator": "Sec. 5.3, Table 5.3",
           "verification": "primary"
         }
       ]
@@ -761,6 +875,14 @@
           "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.2, Table 4",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "Below the recommended minimum of 3000 bits for Diffie-Hellman over Fp.",
+          "locator": "Sec. 2.3.5; Table 2.2",
+          "verification": "primary"
         }
       ]
     },
@@ -820,6 +942,25 @@
           "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
           "locator": "Sec. 4.1.2, Table 4",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "list-membership",
+          "statement": "Meets the 3000-bit minimum. Sole use of classical key agreement is recommended only until the end of 2031.",
+          "locator": "Sec. 2.1; Sec. 2.3; Table 2.2",
+          "verification": "primary",
+          "scope": "sole use, until the end of 2031"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "From 2032, classical Diffie-Hellman is recommended only in hybrid use, combined with a quantum-safe KEM and a recommended key derivation.",
+          "locator": "Sec. 2.3",
+          "verification": "primary",
+          "start": "2032-01-01",
+          "asWritten": "only recommended until the end of 2031"
         }
       ]
     },
@@ -857,6 +998,15 @@
           "locator": "Sec. 2.1.1; Sec. 4.1.1, Table 3",
           "verification": "primary",
           "scope": "firmware and software signing"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "LMS/HSS, all SP 800-208 parameter sets, recommended only where secure, error-free state management is guaranteed, such as signing software and firmware updates.",
+          "locator": "Sec. 5.3.4.3, Table 5.8",
+          "verification": "primary",
+          "scope": "where state management is guaranteed, e.g. software and firmware updates"
         }
       ],
       "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."
@@ -895,6 +1045,14 @@
           "locator": "Sec. 4.1.1, Table 3",
           "verification": "primary",
           "note": "Table 3, footnote 2: the category drops to 1 if an approved RBG with less than 192 bits of security is used."
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "Only ML-DSA-65 and ML-DSA-87 (NIST categories 3 and 5) are recommended.",
+          "locator": "Sec. 5.3.4.2, Table 5.7",
+          "verification": "primary"
         }
       ],
       "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."
@@ -932,6 +1090,15 @@
           "statement": "Approved in FIPS 204 (category 3).",
           "locator": "Sec. 4.1.1, Table 3",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended in the hedged variant (Table 5.7), but quantum-safe signatures only in combination with a classical signature.",
+          "locator": "Sec. 5.3.4; Sec. 5.3.4.2, Table 5.7",
+          "verification": "primary",
+          "scope": "hybrid with a classical signature"
         }
       ]
     },
@@ -969,6 +1136,15 @@
           "statement": "Approved in FIPS 204 (category 5).",
           "locator": "Sec. 4.1.1, Table 3",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended in the hedged variant (Table 5.7), but quantum-safe signatures only in combination with a classical signature.",
+          "locator": "Sec. 5.3.4; Sec. 5.3.4.2, Table 5.7",
+          "verification": "primary",
+          "scope": "hybrid with a classical signature"
         }
       ]
     },
@@ -1005,6 +1181,15 @@
           "statement": "Approved in FIPS 203 (category 5).",
           "locator": "Sec. 4.1.2, Table 5",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended (Table 2.7), but only in hybrid use with a classical mechanism, combined with CatKDF or KeyCombine.",
+          "locator": "Sec. 2.2; Sec. 2.4.3, Table 2.7",
+          "verification": "primary",
+          "scope": "hybrid with a classical key agreement"
         }
       ]
     },
@@ -1040,6 +1225,14 @@
           "basis": "explicit",
           "statement": "Approved in FIPS 203 (category 1).",
           "locator": "Sec. 4.1.2, Table 5",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "Only ML-KEM-768 and ML-KEM-1024 (NIST categories 3 and 5) are recommended.",
+          "locator": "Sec. 2.4.3, Table 2.7",
           "verification": "primary"
         }
       ]
@@ -1077,9 +1270,18 @@
           "statement": "Approved in FIPS 203 (category 3). NIST recommends ML-KEM-768 as the default parameter set.",
           "locator": "Sec. 4.1.2, Table 5",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended (Table 2.7), but only in hybrid use with a classical mechanism, combined with CatKDF or KeyCombine.",
+          "locator": "Sec. 2.2; Sec. 2.4.3, Table 2.7",
+          "verification": "primary",
+          "scope": "hybrid with a classical key agreement"
         }
       ],
-      "notes": "Used inside the hybrid TLS group X25519MLKEM768, which is not yet recorded as its own entry."
+      "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."
     },
     {
       "schemaVersion": "0.1",
@@ -1146,6 +1348,14 @@
           "asWritten": "Disallowed after 2035",
           "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Disallowed after 2035.",
           "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "Below the recommended minimum modulus of 3000 bits, for both encryption/key transport and signatures.",
+          "locator": "Sec. 2.3.2; Sec. 5.3.1; Table 2.2",
           "verification": "primary"
         }
       ]
@@ -1216,6 +1426,46 @@
           "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Disallowed after 2035.",
           "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "list-membership",
+          "statement": "Meets the 3000-bit minimum. For key exchange, sole use is recommended only until the end of 2031.",
+          "locator": "Sec. 2.3.2; Table 2.2",
+          "verification": "primary",
+          "scope": "key exchange"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "From 2032, RSA key exchange is recommended only combined with a quantum-safe KEM.",
+          "locator": "Sec. 2.3; Sec. 5.3.1",
+          "verification": "primary",
+          "scope": "key exchange, hybrid with a quantum-safe KEM",
+          "start": "2032-01-01",
+          "asWritten": "only recommended until the end of 2031"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "list-membership",
+          "statement": "Meets the 3000-bit minimum for signatures (EMSA-PSS or DS 2/3 padding). Classical signatures are recommended only until the end of 2035.",
+          "locator": "Sec. 5.3.1; Sec. 2.1",
+          "verification": "primary",
+          "scope": "signatures"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Classical signature mechanisms are recommended only until the end of 2035, following the EU roadmap.",
+          "locator": "Sec. 2.1; Sec. 5.3.1",
+          "verification": "primary",
+          "scope": "signatures",
+          "start": "2036-01-01",
+          "asWritten": "only recommended until the end of 2035"
         }
       ]
     },
@@ -1352,6 +1602,15 @@
           "statement": "Disallowed in FIPS-validated cryptographic modules after 2030.",
           "locator": "Table 8, footnote",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Collisions are cheap and chosen-prefix collisions are within academic reach; SHA-1 should never be used as a secure hash function, and its use inside HMAC should also be avoided.",
+          "locator": "Sec. 4, Remark 4.2",
+          "verification": "primary",
+          "quote": "SHA1 should therefore never be used as a secure cryptographic hash function."
         }
       ]
     },
@@ -1388,6 +1647,14 @@
           "basis": "explicit",
           "statement": "Approved: category 2 for collisions, category 5 for preimages.",
           "locator": "Table 8",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended hash function (Table 4.1).",
+          "locator": "Sec. 4, Table 4.1",
           "verification": "primary"
         }
       ]
@@ -1426,6 +1693,14 @@
           "statement": "Approved: category 4 for collisions, category 5 for preimages.",
           "locator": "Table 8",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended hash function (Table 4.1).",
+          "locator": "Sec. 4, Table 4.1",
+          "verification": "primary"
         }
       ]
     },
@@ -1463,6 +1738,14 @@
           "statement": "Approved: category 5 for collisions and for preimages.",
           "locator": "Table 8",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended hash function (Table 4.1).",
+          "locator": "Sec. 4, Table 4.1",
+          "verification": "primary"
         }
       ]
     },
@@ -1498,6 +1781,14 @@
           "basis": "explicit",
           "statement": "Approved under FIPS 202.",
           "locator": "Table 8",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended hash function (Table 4.1).",
+          "locator": "Sec. 4, Table 4.1",
           "verification": "primary"
         }
       ]
@@ -1535,6 +1826,14 @@
           "statement": "Approved under FIPS 202.",
           "locator": "Table 8",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended hash function (Table 4.1).",
+          "locator": "Sec. 4, Table 4.1",
+          "verification": "primary"
         }
       ]
     },
@@ -1569,6 +1868,15 @@
           "statement": "Approved in FIPS 205, at 128-, 192- and 256-bit strength.",
           "locator": "Sec. 4.1.1, Table 3",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended in the hedged variant for the category 3 and 5 parameter sets only (192s, 192f, 256s, 256f, SHA2 and SHAKE). As a hash-based scheme it may also be used alone.",
+          "locator": "Sec. 5.3.4; Sec. 5.3.4.1, Table 5.6",
+          "verification": "primary",
+          "scope": "192- and 256-bit parameter sets, hedged variant"
         }
       ],
       "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."
@@ -1610,9 +1918,17 @@
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
           "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "TR-02102-1 recommends only the Brainpool curves (brainpoolP256r1, P320r1, P384r1, P512r1) as EC parameters, so this curve is not on its list. BSI says mechanisms it does not list are not necessarily insecure, and its TLS guideline TR-02102-2 (not yet recorded here) is a separate document.",
+          "locator": "Annex B.3, Table B.3; Sec. 2.3.6",
+          "verification": "primary"
         }
       ],
-      "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate and not yet recorded."
+      "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate records (see x25519mlkem768)."
     },
     {
       "schemaVersion": "0.1",
@@ -1687,6 +2003,15 @@
           "locator": "Sec. 2.1.1; Sec. 4.1.1, Table 3",
           "verification": "primary",
           "scope": "firmware and software signing"
+        },
+        {
+          "source": "bsi-tr-02102-1",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "XMSS/XMSS^MT, all SP 800-208 parameter sets, recommended only where secure, error-free state management is guaranteed, such as signing software and firmware updates.",
+          "locator": "Sec. 5.3.4.3, Table 5.8",
+          "verification": "primary",
+          "scope": "where state management is guaranteed, e.g. software and firmware updates"
         }
       ]
     }

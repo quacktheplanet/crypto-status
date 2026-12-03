@@ -43,6 +43,15 @@
       "statement": "Disallowed in FIPS-validated cryptographic modules after 2030.",
       "locator": "Table 8, footnote",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Collisions are cheap and chosen-prefix collisions are within academic reach; SHA-1 should never be used as a secure hash function, and its use inside HMAC should also be avoided.",
+      "locator": "Sec. 4, Remark 4.2",
+      "verification": "primary",
+      "quote": "SHA1 should therefore never be used as a secure cryptographic hash function."
     }
   ]
 }

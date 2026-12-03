@@ -29,6 +29,15 @@
       "statement": "Approved in FIPS 205, at 128-, 192- and 256-bit strength.",
       "locator": "Sec. 4.1.1, Table 3",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Recommended in the hedged variant for the category 3 and 5 parameter sets only (192s, 192f, 256s, 256f, SHA2 and SHAKE). As a hash-based scheme it may also be used alone.",
+      "locator": "Sec. 5.3.4; Sec. 5.3.4.1, Table 5.6",
+      "verification": "primary",
+      "scope": "192- and 256-bit parameter sets, hedged variant"
     }
   ],
   "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."

@@ -25,12 +25,14 @@
       RSA row is clear (SP 800-56B, deprecated after 2030, disallowed after 2035). Fixed: the
       AES statement ("does not expect to transition away from AES") is not in the final text
       and was restated from Sec. 4.1.3; SHA-384/512 categories made exact; ML-DSA-44 footnote added.
-- [ ] Turn on branch protection and signed tags.
+- [x] Turn on branch protection (2026-12-03). Signed tags still open.
 - [x] `python tools/validate.py --release` passes (2026-12-03).
 
 ## Next sources
 
-- Germany, BSI TR-02102 (current edition).
+- [x] Germany, BSI TR-02102-1 version 2026-01 (added 2026-12-03). Open: TR-02102-2 (TLS),
+  which may differ on NIST curves and X25519 in TLS; FrodoKEM, Classic McEliece, Brainpool
+  and ECGDSA have no records yet.
 - United Kingdom, NCSC post-quantum migration timelines and TLS profiles.
 - France, ANSSI; Canada, CCCS; Australia, ASD ISM cryptography controls.
 - EU coordinated post-quantum roadmap.
