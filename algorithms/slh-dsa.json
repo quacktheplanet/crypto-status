@@ -63,6 +63,14 @@
       "statement": "Recommended post-quantum signature (FIPS 205), all twelve 128-, 192- and 256-bit SHA2 and SHAKE parameter sets.",
       "locator": "Sec. 6.6",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; SLH-DSA is not among them.",
+      "locator": "Cryptographic algorithms: Context",
+      "verification": "primary"
     }
   ],
   "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."

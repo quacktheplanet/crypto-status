@@ -55,6 +55,14 @@
       "statement": "Recommended (SHA-3).",
       "locator": "Sec. 7.3",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "SHA-3 is approved only inside ML-DSA and ML-KEM, and the functions listed for that use (SHA3-256, SHA3-512, SHAKE128, SHAKE256) do not include SHA3-384.",
+      "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
+      "verification": "primary"
     }
   ]
 }

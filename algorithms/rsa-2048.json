@@ -126,6 +126,25 @@
       "verification": "primary",
       "start": "2031-01-01",
       "asWritten": "should be increased to at least 3072 bits by the end of 2030"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "RSA with a modulus of at least 2048 bits (preferably 3072) for signatures and key transport in non-classified, OFFICIAL: Sensitive and PROTECTED systems; SECRET and TOP SECRET need 3072.",
+      "locator": "Cryptographic algorithms: Using Rivest-Shamir-Adleman (ISM-0476, ISM-1765)",
+      "verification": "primary",
+      "scope": "up to PROTECTED"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Taking into account projected advances in quantum computing, RSA will not be approved beyond 2030.",
+      "locator": "Cryptographic algorithms: Using Rivest-Shamir-Adleman",
+      "verification": "primary",
+      "start": "2031-01-01",
+      "asWritten": "will not be approved beyond 2030"
     }
   ]
 }

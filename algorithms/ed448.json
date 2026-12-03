@@ -90,6 +90,14 @@
       "scope": "combined with a post-quantum digital signature scheme",
       "start": "2036-01-01",
       "asWritten": "should be phased out by the end of 2035"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; EdDSA is not among them.",
+      "locator": "Cryptographic algorithms: Context",
+      "verification": "primary"
     }
   ]
 }

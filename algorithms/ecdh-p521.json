@@ -120,6 +120,24 @@
       "scope": "combined with a post-quantum key establishment scheme",
       "start": "2036-01-01",
       "asWritten": "should be phased out by the end of 2035"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "ECDH on P-521; permitted at every classification.",
+      "locator": "Cryptographic algorithms: Using ECDH (ISM-0474, ISM-1761, ISM-1762, ISM-1446)",
+      "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Taking into account projected advances in quantum computing, ECDH will not be approved beyond 2030.",
+      "locator": "Cryptographic algorithms: Using ECDH",
+      "verification": "primary",
+      "start": "2031-01-01",
+      "asWritten": "will not be approved beyond 2030"
     }
   ],
   "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."

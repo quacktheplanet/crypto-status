@@ -66,6 +66,14 @@
       "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
       "locator": "Sec. 6.5",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved and preferred for signatures, hedged variant whenever possible. Pre-hashed variants only if default performance is unacceptable, with at least SHA-512. New equipment and software must support it by 2030.",
+      "locator": "Cryptographic algorithms: Using ML-DSA (ISM-1991 to ISM-1994); ISM-1917",
+      "verification": "primary"
     }
   ]
 }

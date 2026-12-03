@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.1",
+  "id": "asd-ism-cryptography",
+  "title": "Information Security Manual (ISM): Guidelines for cryptography",
+  "publisher": "Australian Signals Directorate (ASD), Australia",
+  "version": "December 2026",
+  "published": "2026-12-03",
+  "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography",
+  "scope": "au-asd-ism",
+  "scopeNote": "The ISM is ASD's cyber security framework for Australian government and other organisations; controls apply by classification (non-classified, OFFICIAL: Sensitive, PROTECTED, SECRET, TOP SECRET). 'Approved' means an ASD-Approved Cryptographic Algorithm (AACA). Positions follow the controls for non-classified to PROTECTED unless a scope says otherwise. High assurance (HACE) algorithms are out of scope.",
+  "summary": "Approves DH, ECDH, ECDSA, RSA, ML-KEM-768/1024, ML-DSA-65/87, SHA-2 and AES only; SHA-3 only inside ML-KEM and ML-DSA. DH, ECDH, ECDSA and RSA are not approved beyond 2030, and neither are ML-KEM-768, ML-DSA-65, SHA-224/256, AES-128 and AES-192. New equipment must support ML-DSA-87, ML-KEM-1024, SHA-384, SHA-512 and AES-256 by 2030. SLH-DSA, LMS, XMSS and EdDSA are not on the list. Hybrids are not recommended but not prohibited. TLS 1.3 only.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official web page for the December 2026 release (published and reviewed 2026-12-03) on 2026-12-03, through a browser: cyber.gov.au does not answer scripted requests. Plain X25519 has no position: the ISM allows 'a suitable curve from NIST SP 800-186' but names only the P-curves."
+}

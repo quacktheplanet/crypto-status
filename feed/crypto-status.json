@@ -29,6 +29,20 @@
     },
     {
       "schemaVersion": "0.1",
+      "id": "asd-ism-cryptography",
+      "title": "Information Security Manual (ISM): Guidelines for cryptography",
+      "publisher": "Australian Signals Directorate (ASD), Australia",
+      "version": "December 2026",
+      "published": "2026-12-03",
+      "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography",
+      "scope": "au-asd-ism",
+      "scopeNote": "The ISM is ASD's cyber security framework for Australian government and other organisations; controls apply by classification (non-classified, OFFICIAL: Sensitive, PROTECTED, SECRET, TOP SECRET). 'Approved' means an ASD-Approved Cryptographic Algorithm (AACA). Positions follow the controls for non-classified to PROTECTED unless a scope says otherwise. High assurance (HACE) algorithms are out of scope.",
+      "summary": "Approves DH, ECDH, ECDSA, RSA, ML-KEM-768/1024, ML-DSA-65/87, SHA-2 and AES only; SHA-3 only inside ML-KEM and ML-DSA. DH, ECDH, ECDSA and RSA are not approved beyond 2030, and neither are ML-KEM-768, ML-DSA-65, SHA-224/256, AES-128 and AES-192. New equipment must support ML-DSA-87, ML-KEM-1024, SHA-384, SHA-512 and AES-256 by 2030. SLH-DSA, LMS, XMSS and EdDSA are not on the list. Hybrids are not recommended but not prohibited. TLS 1.3 only.",
+      "verification": "primary",
+      "verificationNote": "Read in full from the official web page for the December 2026 release (published and reviewed 2026-12-03) on 2026-12-03, through a browser: cyber.gov.au does not answer scripted requests. Plain X25519 has no position: the ISM allows 'a suitable curve from NIST SP 800-186' but names only the P-curves."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "bsi-tr-02102-1",
       "title": "Cryptographic Mechanisms: Recommendations and Key Lengths (BSI TR-02102-1)",
       "publisher": "Federal Office for Information Security (BSI), Germany",
@@ -312,6 +326,25 @@
           "statement": "Recommended (AES with 128-, 192- or 256-bit keys).",
           "locator": "Sec. 3.1",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved for non-classified to SECRET systems (TOP SECRET needs AES-192 or AES-256); AES-256 preferred. Not in ECB mode.",
+          "locator": "Cryptographic algorithms: Using symmetric cryptographic algorithms (ISM-1769, ISM-1770, ISM-0479)",
+          "verification": "primary",
+          "scope": "up to SECRET"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "For interoperability and maintainability reasons, AES-128 and AES-192 will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using symmetric cryptographic algorithms",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -380,6 +413,14 @@
           "basis": "explicit",
           "statement": "Recommended (AES with 128-, 192- or 256-bit keys).",
           "locator": "Sec. 3.1",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved and preferred at every classification. Not in ECB mode.",
+          "locator": "Cryptographic algorithms: Using symmetric cryptographic algorithms (ISM-1769, ISM-1770, ISM-0479); ISM-1917",
           "verification": "primary"
         }
       ]
@@ -473,6 +514,14 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "should be phased out by the end of 2030"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; DSA is not among them.",
+          "locator": "Cryptographic algorithms: Context",
+          "verification": "primary"
         }
       ],
       "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
@@ -610,6 +659,25 @@
           "scope": "combined with a post-quantum key establishment scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDH on P-256; not permitted for TOP SECRET.",
+          "locator": "Cryptographic algorithms: Using ECDH (ISM-0474, ISM-1761, ISM-1762, ISM-1446)",
+          "verification": "primary",
+          "scope": "up to SECRET"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, ECDH will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ECDH",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -752,6 +820,24 @@
           "scope": "combined with a post-quantum key establishment scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDH on P-384 (the preferred curve); permitted at every classification.",
+          "locator": "Cryptographic algorithms: Using ECDH (ISM-0474, ISM-1761, ISM-1762, ISM-1446)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, ECDH will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ECDH",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -877,6 +963,24 @@
           "scope": "combined with a post-quantum key establishment scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDH on P-521; permitted at every classification.",
+          "locator": "Cryptographic algorithms: Using ECDH (ISM-0474, ISM-1761, ISM-1762, ISM-1446)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, ECDH will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ECDH",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ],
       "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
@@ -1003,6 +1107,25 @@
           "scope": "combined with a post-quantum digital signature scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA on P-256; not permitted for TOP SECRET.",
+          "locator": "Cryptographic algorithms: Using ECDSA (ISM-0475, ISM-1763, ISM-1764, ISM-1446)",
+          "verification": "primary",
+          "scope": "up to SECRET"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, ECDSA will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ECDSA",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -1136,6 +1259,24 @@
           "scope": "combined with a post-quantum digital signature scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA on P-384 (the preferred curve); permitted at every classification.",
+          "locator": "Cryptographic algorithms: Using ECDSA (ISM-0475, ISM-1763, ISM-1764, ISM-1446)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, ECDSA will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ECDSA",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -1251,6 +1392,24 @@
           "scope": "combined with a post-quantum digital signature scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA on P-521; permitted at every classification.",
+          "locator": "Cryptographic algorithms: Using ECDSA (ISM-0475, ISM-1763, ISM-1764, ISM-1446)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, ECDSA will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ECDSA",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -1346,6 +1505,14 @@
           "scope": "combined with a post-quantum digital signature scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; EdDSA is not among them.",
+          "locator": "Cryptographic algorithms: Context",
+          "verification": "primary"
         }
       ]
     },
@@ -1441,6 +1608,14 @@
           "scope": "combined with a post-quantum digital signature scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; EdDSA is not among them.",
+          "locator": "Cryptographic algorithms: Context",
+          "verification": "primary"
         }
       ]
     },
@@ -1563,6 +1738,25 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "should be increased to at least 3072 bits by the end of 2030"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "DH with a modulus of at least 2048 bits (preferably 3072) for non-classified, OFFICIAL: Sensitive and PROTECTED systems; SECRET and TOP SECRET need 3072. ECDH is preferred over DH.",
+          "locator": "Cryptographic algorithms: Using Diffie-Hellman (ISM-0472, ISM-1759, ISM-0994)",
+          "verification": "primary",
+          "scope": "up to PROTECTED"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, DH will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using Diffie-Hellman",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -1710,6 +1904,24 @@
           "scope": "combined with a post-quantum key establishment scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "DH with a 3072-bit modulus is the preferred size and meets the SECRET/TOP SECRET minimum. ECDH is preferred over DH.",
+          "locator": "Cryptographic algorithms: Using Diffie-Hellman (ISM-0472, ISM-1759, ISM-0994)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, DH will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using Diffie-Hellman",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -1774,6 +1986,14 @@
           "locator": "Sec. 6.7",
           "verification": "primary",
           "scope": "signer can manage state and need not sign rapidly"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; LMS is not among them.",
+          "locator": "Cryptographic algorithms: Context",
+          "verification": "primary"
         }
       ],
       "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."
@@ -1844,6 +2064,14 @@
           "basis": "explicit",
           "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
           "locator": "Sec. 6.5",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Only ML-DSA-65 and ML-DSA-87 are approved.",
+          "locator": "Cryptographic algorithms: Using ML-DSA (ISM-1991)",
           "verification": "primary"
         }
       ],
@@ -1916,6 +2144,24 @@
           "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
           "locator": "Sec. 6.5",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved for signatures, hedged variant whenever possible; ML-DSA-87 is preferred. Pre-hashed variants only if default performance is unacceptable, with at least SHA-384.",
+          "locator": "Cryptographic algorithms: Using ML-DSA (ISM-1991 to ISM-1994)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "For interoperability and maintainability reasons, ML-DSA-65 will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ML-DSA",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -1986,6 +2232,14 @@
           "basis": "explicit",
           "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
           "locator": "Sec. 6.5",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved and preferred for signatures, hedged variant whenever possible. Pre-hashed variants only if default performance is unacceptable, with at least SHA-512. New equipment and software must support it by 2030.",
+          "locator": "Cryptographic algorithms: Using ML-DSA (ISM-1991 to ISM-1994); ISM-1917",
           "verification": "primary"
         }
       ]
@@ -2066,6 +2320,14 @@
           "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
           "locator": "Sec. 5.4",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved and preferred for encapsulating session keys. New equipment and software must support it by 2030.",
+          "locator": "Cryptographic algorithms: Using ML-KEM (ISM-1995); Transitioning to post-quantum cryptography (ISM-1917)",
+          "verification": "primary"
         }
       ]
     },
@@ -2134,6 +2396,14 @@
           "basis": "explicit",
           "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
           "locator": "Sec. 5.4",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Only ML-KEM-768 and ML-KEM-1024 are approved.",
+          "locator": "Cryptographic algorithms: Using ML-KEM (ISM-1995)",
           "verification": "primary"
         }
       ]
@@ -2215,6 +2485,24 @@
           "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
           "locator": "Sec. 5.4",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved for encapsulating session keys; ML-KEM-1024 is preferred.",
+          "locator": "Cryptographic algorithms: Using ML-KEM (ISM-1995)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "For interoperability and maintainability reasons, ML-KEM-768 will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using ML-KEM",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ],
       "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."
@@ -2347,6 +2635,25 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "should be increased to at least 3072 bits by the end of 2030"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "RSA with a modulus of at least 2048 bits (preferably 3072) for signatures and key transport in non-classified, OFFICIAL: Sensitive and PROTECTED systems; SECRET and TOP SECRET need 3072.",
+          "locator": "Cryptographic algorithms: Using Rivest-Shamir-Adleman (ISM-0476, ISM-1765)",
+          "verification": "primary",
+          "scope": "up to PROTECTED"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, RSA will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using Rivest-Shamir-Adleman",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -2513,6 +2820,24 @@
           "scope": "combined with a post-quantum key establishment or signature scheme",
           "start": "2036-01-01",
           "asWritten": "should be phased out by the end of 2035"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "RSA with a 3072-bit modulus is the preferred size and meets the SECRET/TOP SECRET minimum, for signatures and key transport (separate key pairs).",
+          "locator": "Cryptographic algorithms: Using Rivest-Shamir-Adleman (ISM-0476, ISM-1765, ISM-0477)",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Taking into account projected advances in quantum computing, RSA will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using Rivest-Shamir-Adleman",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -2568,6 +2893,25 @@
           "statement": "Hybridising a classical KEM with a post-quantum KEM through a well-chosen key derivation is ANSSI's most desirable way to meet both rules; P-256 and ML-KEM-768 are each conforming components.",
           "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.1.2; Sec. 2.2.2",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ASD does not recommend post-quantum/traditional hybrids but does not prohibit them; if one is used, at least one component must be an ASD-approved algorithm (ISM-1996). Both components (P-256 ECDH, ML-KEM-768) are approved until the end of 2030.",
+          "locator": "Cryptographic algorithms: Post-quantum traditional hybrid schemes (ISM-1996)",
+          "verification": "primary",
+          "scope": "permitted, not recommended"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "category",
+          "statement": "Neither P-256 ECDH nor ML-KEM-768 is approved beyond 2030, so the hybrid would have no approved component.",
+          "locator": "Post-quantum traditional hybrid schemes (ISM-1996); Using ECDH; Using ML-KEM",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4587 (0x11EB), IANA Recommended: N. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
@@ -2634,6 +2978,15 @@
           "statement": "Hybridising a classical KEM with a post-quantum KEM through a well-chosen key derivation is ANSSI's most desirable way to meet both rules; P-384 and ML-KEM-1024 are each conforming components.",
           "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.1.2; Sec. 2.2.2",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ASD does not recommend post-quantum/traditional hybrids but does not prohibit them; if one is used, at least one component must be an ASD-approved algorithm (ISM-1996). ML-KEM-1024 stays approved after 2030, so this hybrid keeps an approved component.",
+          "locator": "Cryptographic algorithms: Post-quantum traditional hybrid schemes (ISM-1996)",
+          "verification": "primary",
+          "scope": "permitted, not recommended"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4589 (0x11ED), IANA Recommended: N. NSA's draft CNSA 2.0 TLS profile (draft-becker-cnsa2-tls-profile-06, an Internet-Draft, not recorded as a source) specifies pure ML-KEM-1024 (0x0202) for CNSA-compliant TLS. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
@@ -2709,6 +3062,14 @@
           "locator": "Sec. 7.1",
           "verification": "primary",
           "quote": "must not be used with digital signature schemes or with any applications that require collision resistance"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "SHA-2 is the only hash family approved for general-purpose use.",
+          "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
+          "verification": "primary"
         }
       ]
     },
@@ -2778,6 +3139,25 @@
           "statement": "Recommended (SHA-2).",
           "locator": "Sec. 7.2",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved SHA-2 output size for non-classified to SECRET systems (TOP SECRET needs 384 bits); SHA-384 or SHA-512 preferred.",
+          "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768)",
+          "verification": "primary",
+          "scope": "up to SECRET"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "For interoperability and maintainability reasons, SHA-224 and SHA-256 will not be approved beyond 2030.",
+          "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ]
     },
@@ -2838,6 +3218,14 @@
           "basis": "explicit",
           "statement": "Recommended (SHA-2).",
           "locator": "Sec. 7.2",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved and preferred SHA-2 output size at every classification.",
+          "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768); ISM-1917",
           "verification": "primary"
         }
       ]
@@ -2900,6 +3288,14 @@
           "statement": "Recommended (SHA-2).",
           "locator": "Sec. 7.2",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved and preferred SHA-2 output size at every classification.",
+          "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768); ISM-1917",
+          "verification": "primary"
         }
       ]
     },
@@ -2959,6 +3355,14 @@
           "basis": "explicit",
           "statement": "Recommended (SHA-3).",
           "locator": "Sec. 7.3",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "SHA-3 is approved only inside ML-DSA and ML-KEM, and the functions listed for that use (SHA3-256, SHA3-512, SHAKE128, SHAKE256) do not include SHA3-384.",
+          "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
           "verification": "primary"
         }
       ]
@@ -3020,6 +3424,15 @@
           "statement": "Recommended (SHA-3).",
           "locator": "Sec. 7.3",
           "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "SHA-3 is approved only inside the internal steps of ML-DSA and ML-KEM, not for general-purpose hashing.",
+          "locator": "Cryptographic algorithms: Context; Using Secure Hashing Algorithms",
+          "verification": "primary",
+          "scope": "internal steps of ML-DSA and ML-KEM only"
         }
       ]
     },
@@ -3087,6 +3500,14 @@
           "basis": "explicit",
           "statement": "Recommended post-quantum signature (FIPS 205), all twelve 128-, 192- and 256-bit SHA2 and SHAKE parameter sets.",
           "locator": "Sec. 6.6",
+          "verification": "primary"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; SLH-DSA is not among them.",
+          "locator": "Cryptographic algorithms: Context",
           "verification": "primary"
         }
       ],
@@ -3211,6 +3632,25 @@
           "locator": "Post-quantum key exchange in TLS; Recommended post-quantum cryptography profiles for TLS 1.3; Client configuration",
           "verification": "primary",
           "scope": "TLS 1.3 key exchange"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ASD does not recommend post-quantum/traditional hybrids but does not prohibit them; if one is used, at least one component must be an ASD-approved algorithm (ISM-1996). Its ML-KEM-768 component is approved until the end of 2030.",
+          "locator": "Cryptographic algorithms: Post-quantum traditional hybrid schemes (ISM-1996)",
+          "verification": "primary",
+          "scope": "permitted, not recommended"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "category",
+          "statement": "ML-KEM-768 is not approved beyond 2030, and neither is ECDH, so the hybrid would have no approved component.",
+          "locator": "Post-quantum traditional hybrid schemes (ISM-1996); Using ECDH; Using ML-KEM",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "will not be approved beyond 2030"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4588 (0x11EC), IANA Recommended: Y. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521 and to remove weaker elliptic-curve options; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here."
@@ -3276,6 +3716,14 @@
           "locator": "Sec. 6.7",
           "verification": "primary",
           "scope": "signer can manage state and need not sign rapidly"
+        },
+        {
+          "source": "asd-ism-cryptography",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; XMSS is not among them.",
+          "locator": "Cryptographic algorithms: Context",
+          "verification": "primary"
         }
       ]
     }

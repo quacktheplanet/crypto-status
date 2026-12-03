@@ -69,6 +69,14 @@
       "locator": "Sec. 7.1",
       "verification": "primary",
       "quote": "must not be used with digital signature schemes or with any applications that require collision resistance"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "SHA-2 is the only hash family approved for general-purpose use.",
+      "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
+      "verification": "primary"
     }
   ]
 }

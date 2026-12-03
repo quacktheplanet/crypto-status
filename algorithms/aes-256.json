@@ -64,6 +64,14 @@
       "statement": "Recommended (AES with 128-, 192- or 256-bit keys).",
       "locator": "Sec. 3.1",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved and preferred at every classification. Not in ECB mode.",
+      "locator": "Cryptographic algorithms: Using symmetric cryptographic algorithms (ISM-1769, ISM-1770, ISM-0479); ISM-1917",
+      "verification": "primary"
     }
   ]
 }

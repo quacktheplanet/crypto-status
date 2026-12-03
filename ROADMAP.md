@@ -47,7 +47,8 @@
   revision; ANSSI's PQC position papers sit on cyber.gouv.fr, which blocks scripted requests.
 - [x] Canada, CCCS ITSP.40.111 v5 and ITSM.40.001 (added 2026-12-03). Open: ITSP.40.062
   (network protocol configuration, where hybrid TLS groups would appear).
-- Australia, ASD ISM cryptography controls.
+- [x] Australia, ASD ISM Guidelines for cryptography, December 2026 (added 2026-12-03). The
+  watcher can't reach cyber.gov.au; new quarterly releases are a manual check.
 - EU coordinated post-quantum roadmap.
 
 ## Next algorithms

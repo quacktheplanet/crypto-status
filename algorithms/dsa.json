@@ -87,6 +87,14 @@
       "verification": "primary",
       "start": "2031-01-01",
       "asWritten": "should be phased out by the end of 2030"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; DSA is not among them.",
+      "locator": "Cryptographic algorithms: Context",
+      "verification": "primary"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

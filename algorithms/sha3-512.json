@@ -55,6 +55,15 @@
       "statement": "Recommended (SHA-3).",
       "locator": "Sec. 7.3",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "SHA-3 is approved only inside the internal steps of ML-DSA and ML-KEM, not for general-purpose hashing.",
+      "locator": "Cryptographic algorithms: Context; Using Secure Hashing Algorithms",
+      "verification": "primary",
+      "scope": "internal steps of ML-DSA and ML-KEM only"
     }
   ]
 }

@@ -117,6 +117,13 @@
       "kind": "pattern",
       "pattern": "property=\"dateModified\"[^>]*>([0-9-]+)<",
       "expect": "2025-06-24"
+    },
+    {
+      "id": "asd-ism-release",
+      "source": "asd-ism-cryptography",
+      "url": "https://www.cyber.gov.au/ism",
+      "kind": "manual",
+      "note": "cyber.gov.au does not answer scripted requests. The ISM is released quarterly; check in a browser for a release after December 2026 (its URL would be /ism/2027-03 or later)."
     }
   ]
 }

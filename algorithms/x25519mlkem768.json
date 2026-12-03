@@ -51,6 +51,25 @@
       "locator": "Post-quantum key exchange in TLS; Recommended post-quantum cryptography profiles for TLS 1.3; Client configuration",
       "verification": "primary",
       "scope": "TLS 1.3 key exchange"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "restricted",
+      "basis": "category",
+      "statement": "ASD does not recommend post-quantum/traditional hybrids but does not prohibit them; if one is used, at least one component must be an ASD-approved algorithm (ISM-1996). Its ML-KEM-768 component is approved until the end of 2030.",
+      "locator": "Cryptographic algorithms: Post-quantum traditional hybrid schemes (ISM-1996)",
+      "verification": "primary",
+      "scope": "permitted, not recommended"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "category",
+      "statement": "ML-KEM-768 is not approved beyond 2030, and neither is ECDH, so the hybrid would have no approved component.",
+      "locator": "Post-quantum traditional hybrid schemes (ISM-1996); Using ECDH; Using ML-KEM",
+      "verification": "primary",
+      "start": "2031-01-01",
+      "asWritten": "will not be approved beyond 2030"
     }
   ],
   "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4588 (0x11EC), IANA Recommended: Y. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521 and to remove weaker elliptic-curve options; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here."
