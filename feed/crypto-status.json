@@ -35,26 +35,32 @@
       "id": "nsa-cnsa-2.0",
       "title": "Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)",
       "publisher": "U.S. National Security Agency",
-      "documentNumber": "CNSS Policy 15 (March 2025); CNSA 2.0 FAQ",
+      "documentNumber": "CNSS Policy 15 (March 2025); CNSA 2.0 FAQ (PP-26-3194, Ver. 2.2, October 2026)",
       "published": "2025-03-01",
-      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_v2.2.PDF",
       "scope": "us-national-security-systems",
       "scopeNote": "An allow-list: the quantum-resistant algorithms and parameters approved for U.S. National Security Systems. Anything not listed, or listed with smaller parameters, is not approved for NSS.",
       "summary": "AES-256; ML-KEM-1024; ML-DSA-87; SHA-384 or SHA-512; LMS and XMSS for firmware and software signing; SHA3-384 or SHA3-512 for internal hardware functions only.",
-      "verification": "primary-excerpt",
-      "verificationNote": "Algorithm table read as excerpts of the official FAQ PDF, and matches Table I of PP-26-4956 as reprinted by secondary sources. The 'published' date is CNSS Policy 15's month, recorded as the first of the month.",
+      "verification": "primary",
+      "verificationNote": "Algorithm table and milestones checked against the full CNSA 2.0 FAQ, Ver. 2.2 (October 2026, 31 pages), read on 2026-12-03; this is the FAQ version NSA PP-26-4956 cites. CNSS Policy 15 itself was not read: cnss.gov serves a certificate chain that standard trust stores reject. The milestones are therefore as the FAQ states them, citing CNSSP 15. The FAQ calls the policy both 'the 2024 update' (p. 20) and signed in 2025 (p. 24); 'published' uses March 2025, the date PP-26-4956 gives.",
       "milestones": [
         {
           "date": "2027-01-01",
-          "description": "From 2027, new commercial National Security Systems must support quantum-resistant algorithms (CNSS Policy 15).",
-          "verification": "secondary",
-          "reference": "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+          "description": "The FAQ says CNSSP 15 requires CNSA 2.0 algorithms in all new National Security Systems acquisitions by January 1, 2027. It adds that from 2027 no new NSS product should have a burned-in root of trust relying on a non-quantum-resistant primitive (FAQ pp. 17, 24).",
+          "verification": "primary",
+          "reference": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_v2.2.PDF"
         },
         {
           "date": "2030-12-31",
-          "description": "Legacy National Security Systems that cannot support quantum-resistant algorithms are to be phased out by 2030 (CNSS Policy 15).",
-          "verification": "secondary",
-          "reference": "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+          "description": "The FAQ says that by December 31, 2030, NSS equipment and services that cannot support CNSA 2.0 must be phased out unless granted an exception, and that NSA expects encryption to be broadly quantum-resistant by default by then (FAQ pp. 17, 19).",
+          "verification": "primary",
+          "reference": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_v2.2.PDF"
+        },
+        {
+          "date": "2031-12-31",
+          "description": "The FAQ says that by December 31, 2031, CNSA 2.0 algorithms are mandated for use, unless otherwise noted, to achieve full quantum resistance for NSS (FAQ pp. 17, 20).",
+          "verification": "primary",
+          "reference": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_v2.2.PDF"
         }
       ]
     },
@@ -107,8 +113,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 requires 256-bit AES keys at all classification levels.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -144,8 +150,8 @@
           "status": "approved",
           "basis": "explicit",
           "statement": "Approved with 256-bit keys at all classification levels.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -187,8 +193,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         }
       ],
       "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
@@ -229,8 +235,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -296,8 +302,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -355,8 +361,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -417,8 +423,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -495,8 +501,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -555,8 +561,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -614,8 +620,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -673,8 +679,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -733,8 +739,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -792,8 +798,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -838,9 +844,10 @@
           "status": "restricted",
           "basis": "explicit",
           "statement": "Allowed for signing firmware and software. All parameters approved; LMS with SHA-256/192 is recommended.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt",
-          "scope": "firmware and software signing"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary",
+          "scope": "firmware and software signing",
+          "note": "The FAQ prefers LMS with SHA-256/192 but says any LMS or XMSS choice satisfies CNSA 2.0. The multi-tree variants HSS and XMSS^MT are not allowed (FAQ p. 11)."
         },
         {
           "source": "nist-ir-8547",
@@ -877,8 +884,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -914,8 +921,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -950,8 +957,9 @@
           "status": "approved",
           "basis": "explicit",
           "statement": "Approved for signatures at all classification levels, in any use including firmware and software signing.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary",
+          "note": "The FAQ says the pre-hash variant HashML-DSA is not allowed in CNSA 2.0 at present (FAQ pp. 15-16)."
         },
         {
           "source": "nist-ir-8547",
@@ -986,8 +994,8 @@
           "status": "approved",
           "basis": "explicit",
           "statement": "Approved for key establishment at all classification levels.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1022,8 +1030,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1058,8 +1066,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1116,8 +1124,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else. CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1185,8 +1193,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else. CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1234,8 +1242,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 requires SHA-384 or SHA-512.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1282,8 +1290,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 requires SHA-384 or SHA-512 for general hashing. LMS with SHA-256/192 is separately recommended for firmware signing.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1319,8 +1327,8 @@
           "status": "approved",
           "basis": "explicit",
           "statement": "Approved at all classification levels.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1356,8 +1364,8 @@
           "status": "approved",
           "basis": "explicit",
           "statement": "Approved at all classification levels.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         },
         {
           "source": "nist-ir-8547",
@@ -1391,8 +1399,8 @@
           "status": "restricted",
           "basis": "explicit",
           "statement": "Allowed only for internal hardware functions, such as boot-up integrity checks.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt",
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary",
           "scope": "internal hardware functionality"
         },
         {
@@ -1427,8 +1435,8 @@
           "status": "restricted",
           "basis": "explicit",
           "statement": "Allowed only for internal hardware functions, such as boot-up integrity checks.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt",
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary",
           "scope": "internal hardware functionality"
         },
         {
@@ -1459,10 +1467,11 @@
         {
           "source": "nsa-cnsa-2.0",
           "status": "not-approved",
-          "basis": "list-membership",
-          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "basis": "explicit",
+          "statement": "The FAQ says SLH-DSA, although hash-based, is not part of CNSA and is not approved for any use in NSS.",
+          "locator": "CNSA 2.0 FAQ v2.2, p. 11",
+          "verification": "primary",
+          "quote": "it is not part of CNSA and is not approved for any use in NSS"
         },
         {
           "source": "nist-ir-8547",
@@ -1510,8 +1519,8 @@
           "status": "not-approved",
           "basis": "list-membership",
           "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary"
         }
       ],
       "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate and not yet recorded."
@@ -1537,9 +1546,10 @@
           "status": "restricted",
           "basis": "explicit",
           "statement": "Allowed for signing firmware and software.",
-          "locator": "CNSA 2.0 algorithm table",
-          "verification": "primary-excerpt",
-          "scope": "firmware and software signing"
+          "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+          "verification": "primary",
+          "scope": "firmware and software signing",
+          "note": "The FAQ says any LMS or XMSS choice satisfies CNSA 2.0. The multi-tree variant XMSS^MT (and HSS) is not allowed (FAQ p. 11)."
         },
         {
           "source": "nist-ir-8547",

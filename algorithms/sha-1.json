@@ -22,8 +22,8 @@
       "status": "not-approved",
       "basis": "list-membership",
       "statement": "CNSA 2.0 requires SHA-384 or SHA-512.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt"
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+      "verification": "primary"
     },
     {
       "source": "nist-ir-8547",

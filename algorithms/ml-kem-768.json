@@ -21,8 +21,8 @@
       "status": "not-approved",
       "basis": "list-membership",
       "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt"
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+      "verification": "primary"
     },
     {
       "source": "nist-ir-8547",

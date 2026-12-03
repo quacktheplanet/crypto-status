@@ -20,8 +20,8 @@
       "status": "restricted",
       "basis": "explicit",
       "statement": "Allowed only for internal hardware functions, such as boot-up integrity checks.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt",
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+      "verification": "primary",
       "scope": "internal hardware functionality"
     },
     {

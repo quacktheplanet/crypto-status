@@ -22,8 +22,8 @@
       "status": "approved",
       "basis": "explicit",
       "statement": "Approved at all classification levels.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt"
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+      "verification": "primary"
     },
     {
       "source": "nist-ir-8547",

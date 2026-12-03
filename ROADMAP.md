@@ -15,12 +15,15 @@
     options "(e.g., IKE groups 22-24)"; reference [4] is draft-becker-cnsa2-tls-profile;
     reference [2] is the CNSA 2.0 FAQ dated October 2026 (v2.2) and [1] is CNSS Policy 15
     dated March 2025, the targets for the next two items.
-- [ ] Confirm the CNSS Policy 15 milestones (2027 and 2030) from the policy itself.
-- [ ] Read the full CNSA 2.0 FAQ, not just excerpts, and upgrade those positions.
+- [~] Confirm the CNSS Policy 15 milestones from the policy itself. Confirmed from the
+      CNSA 2.0 FAQ v2.2 (which states CNSSP 15's dates), and a third milestone added
+      (2031-12-31, CNSA 2.0 mandated for use). The policy text is still unread: cnss.gov's
+      certificate chain is rejected by standard trust stores. Read it if a trusted copy turns up.
+- [x] Read the full CNSA 2.0 FAQ (v2.2, October 2026, 31 pages) and upgrade those positions.
 - [ ] Spot-check NIST IR 8547 Tables 2 to 8 by eye. They were read through automated text
       extraction, and Table 4's RSA row did not extract cleanly.
 - [ ] Turn on branch protection and signed tags.
-- [ ] `python tools/validate.py --release` passes.
+- [x] `python tools/validate.py --release` passes (2026-12-03).
 
 ## Next sources
 

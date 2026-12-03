@@ -19,9 +19,10 @@
       "status": "restricted",
       "basis": "explicit",
       "statement": "Allowed for signing firmware and software.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt",
-      "scope": "firmware and software signing"
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+      "verification": "primary",
+      "scope": "firmware and software signing",
+      "note": "The FAQ says any LMS or XMSS choice satisfies CNSA 2.0. The multi-tree variant XMSS^MT (and HSS) is not allowed (FAQ p. 11)."
     },
     {
       "source": "nist-ir-8547",

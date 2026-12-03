@@ -16,10 +16,11 @@
     {
       "source": "nsa-cnsa-2.0",
       "status": "not-approved",
-      "basis": "list-membership",
-      "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt"
+      "basis": "explicit",
+      "statement": "The FAQ says SLH-DSA, although hash-based, is not part of CNSA and is not approved for any use in NSS.",
+      "locator": "CNSA 2.0 FAQ v2.2, p. 11",
+      "verification": "primary",
+      "quote": "it is not part of CNSA and is not approved for any use in NSS"
     },
     {
       "source": "nist-ir-8547",

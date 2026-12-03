@@ -21,8 +21,9 @@
       "status": "approved",
       "basis": "explicit",
       "statement": "Approved for signatures at all classification levels, in any use including firmware and software signing.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt"
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+      "verification": "primary",
+      "note": "The FAQ says the pre-hash variant HashML-DSA is not allowed in CNSA 2.0 at present (FAQ pp. 15-16)."
     },
     {
       "source": "nist-ir-8547",

@@ -33,8 +33,8 @@
       "status": "not-approved",
       "basis": "list-membership",
       "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
-      "locator": "CNSA 2.0 algorithm table",
-      "verification": "primary-excerpt"
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8)",
+      "verification": "primary"
     }
   ],
   "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate and not yet recorded."
