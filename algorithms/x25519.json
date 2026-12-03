@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1",
+  "id": "x25519",
+  "name": "X25519 (ECDH on Curve25519)",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {
+    "curve": "Curve25519",
+    "classicalSecurityBits": 128
+  },
+  "aliases": [
+    "Curve25519",
+    "X25519",
+    "ecdh-x25519",
+    "curve25519-sha256"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "flagged",
+      "basis": "category",
+      "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and gives elliptic curves other than P-384 or P-521 for ECDH as an example. This curve is not named; it falls in that class. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+      "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+      "locator": "Action 1 (Inventory)",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    }
+  ],
+  "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate and not yet recorded."
+}

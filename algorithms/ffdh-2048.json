@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ffdh-2048",
+  "name": "Finite-field Diffie-Hellman, 2048-bit",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {
+    "keyBits": 2048,
+    "classicalSecurityBits": 112
+  },
+  "aliases": [
+    "DH-2048",
+    "ffdhe2048",
+    "MODP-2048",
+    "IKE group 14"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "flagged",
+      "basis": "list-membership",
+      "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and lists deprecated Diffie-Hellman groups as an example. 2048-bit Diffie-Hellman is below CNSA 1.0's 3072-bit minimum (Table II), so it is not a CNSA 1.0 interim option either.",
+      "locator": "Action 1; Appendix Table II",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "deprecated",
+      "basis": "explicit",
+      "start": "2031-01-01",
+      "asWritten": "Deprecated after 2030",
+      "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+      "locator": "Sec. 4.1.2, Table 4",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "disallowed",
+      "basis": "explicit",
+      "start": "2036-01-01",
+      "asWritten": "Disallowed after 2035",
+      "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+      "locator": "Sec. 4.1.2, Table 4",
+      "verification": "primary"
+    }
+  ]
+}

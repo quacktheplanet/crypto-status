@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ecdsa-p256",
+  "name": "ECDSA on P-256",
+  "kind": "public-key",
+  "functions": [
+    "signature"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {
+    "curve": "P-256",
+    "classicalSecurityBits": 128
+  },
+  "aliases": [
+    "P-256",
+    "secp256r1",
+    "prime256v1",
+    "ES256",
+    "ecdsa-sha2-nistp256"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "flagged",
+      "basis": "category",
+      "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and gives elliptic curves other than P-384 or P-521 for ECDSA as an example. This curve is not named; it falls in that class. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+      "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+      "locator": "Action 1 (Inventory)",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "deprecated",
+      "basis": "explicit",
+      "start": "2031-01-01",
+      "asWritten": "Deprecated after 2030",
+      "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Deprecated after 2030.",
+      "locator": "Sec. 4.1.1, Table 2",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "disallowed",
+      "basis": "explicit",
+      "start": "2036-01-01",
+      "asWritten": "Disallowed after 2035",
+      "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Disallowed after 2035.",
+      "locator": "Sec. 4.1.1, Table 2",
+      "verification": "primary"
+    }
+  ]
+}

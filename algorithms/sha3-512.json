@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sha3-512",
+  "name": "SHA3-512",
+  "kind": "hash",
+  "functions": [
+    "hashing"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {
+    "outputBits": 512
+  },
+  "aliases": [
+    "SHA3-512",
+    "sha3_512"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Allowed only for internal hardware functions, such as boot-up integrity checks.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt",
+      "scope": "internal hardware functionality"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved under FIPS 202.",
+      "locator": "Table 8",
+      "verification": "primary"
+    }
+  ]
+}

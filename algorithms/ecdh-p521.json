@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ecdh-p521",
+  "name": "ECDH on P-521",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {
+    "curve": "P-521",
+    "classicalSecurityBits": 256
+  },
+  "aliases": [
+    "P-521",
+    "secp521r1",
+    "ecdh-sha2-nistp521"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "not-flagged",
+      "basis": "explicit",
+      "statement": "Action 1's flag list for ECDH names elliptic curves other than P-384 or P-521, which explicitly leaves P-521 out. Being left off a flag list is not an approval.",
+      "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+      "locator": "Action 1 (Inventory)",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "deprecated",
+      "basis": "explicit",
+      "start": "2031-01-01",
+      "asWritten": "Deprecated after 2030",
+      "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+      "locator": "Sec. 4.1.2, Table 4",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "disallowed",
+      "basis": "explicit",
+      "start": "2036-01-01",
+      "asWritten": "Disallowed after 2035",
+      "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+      "locator": "Sec. 4.1.2, Table 4",
+      "verification": "primary"
+    }
+  ],
+  "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
+}

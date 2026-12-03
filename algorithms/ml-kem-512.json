@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ml-kem-512",
+  "name": "ML-KEM-512",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {
+    "parameterSet": "ML-KEM-512",
+    "nistCategory": 1
+  },
+  "aliases": [
+    "ML-KEM-512",
+    "mlkem512"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved in FIPS 203 (category 1).",
+      "locator": "Sec. 4.1.2, Table 5",
+      "verification": "primary"
+    }
+  ]
+}

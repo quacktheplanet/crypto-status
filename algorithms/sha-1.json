@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sha-1",
+  "name": "SHA-1",
+  "kind": "hash",
+  "functions": [
+    "hashing"
+  ],
+  "quantumVulnerable": false,
+  "quantumNote": "Not a quantum problem: SHA-1's weakness is classical (collisions).",
+  "parameters": {
+    "outputBits": 160
+  },
+  "aliases": [
+    "SHA-1",
+    "sha1",
+    "SHA1"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 requires SHA-384 or SHA-512.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "Collision strength below 80 bits. Deprecated for all remaining technical applications.",
+      "locator": "Table 8",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "disallowed",
+      "basis": "explicit",
+      "start": "2031-01-01",
+      "asWritten": "Disallowed in FIPS-validated modules after 2030",
+      "scope": "FIPS 140 validated modules",
+      "statement": "Disallowed in FIPS-validated cryptographic modules after 2030.",
+      "locator": "Table 8, footnote",
+      "verification": "primary"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "0.1",
+  "id": "aes-128",
+  "name": "AES-128",
+  "kind": "symmetric",
+  "functions": [
+    "encryption"
+  ],
+  "quantumVulnerable": false,
+  "quantumNote": "Grover's algorithm weakens symmetric keys in theory; NIST still places AES-128 at category 1 and plans no transition.",
+  "parameters": {
+    "keyBits": 128,
+    "nistCategory": 1
+  },
+  "aliases": [
+    "AES-128",
+    "aes128",
+    "AES_128_GCM"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 requires 256-bit AES keys at all classification levels.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Category 1. NIST does not expect to transition away from AES.",
+      "locator": "Sec. 4.1.3, Table 6",
+      "verification": "primary"
+    }
+  ]
+}

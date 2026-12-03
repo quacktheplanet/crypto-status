@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ml-dsa-65",
+  "name": "ML-DSA-65",
+  "kind": "public-key",
+  "functions": [
+    "signature"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {
+    "parameterSet": "ML-DSA-65",
+    "nistCategory": 3
+  },
+  "aliases": [
+    "ML-DSA-65",
+    "mldsa65"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved in FIPS 204 (category 3).",
+      "locator": "Sec. 4.1.1, Table 3",
+      "verification": "primary"
+    }
+  ]
+}

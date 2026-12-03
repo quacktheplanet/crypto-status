@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sha-384",
+  "name": "SHA-384",
+  "kind": "hash",
+  "functions": [
+    "hashing"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {
+    "outputBits": 384,
+    "nistCategory": 4
+  },
+  "aliases": [
+    "SHA-384",
+    "sha384",
+    "SHA2-384"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved at all classification levels.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved (category 4).",
+      "locator": "Table 8",
+      "verification": "primary"
+    }
+  ]
+}

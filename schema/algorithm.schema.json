@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/quacktheplanet/crypto-status/schema/algorithm.schema.json",
+  "title": "Algorithm record",
+  "description": "One algorithm or parameter set, and what each authority currently says about it. See SCHEMA.md for meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "kind", "functions", "quantumVulnerable", "parameters", "aliases", "positions"],
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["public-key", "symmetric", "hash"] },
+    "functions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["key-establishment", "signature", "encryption", "hashing"] }
+    },
+    "quantumVulnerable": {
+      "type": "boolean",
+      "description": "True when a large enough quantum computer running Shor's algorithm breaks it. A statement about the class of algorithm, not about any recent discovery."
+    },
+    "quantumNote": { "type": "string" },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "curve": { "type": "string" },
+        "keyBits": { "type": "integer", "minimum": 1 },
+        "outputBits": { "type": "integer", "minimum": 1 },
+        "parameterSet": { "type": "string" },
+        "classicalSecurityBits": { "type": "integer", "minimum": 1 },
+        "nistCategory": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Names a scanner or config file may use. An alias may appear on more than one record (P-256 names both ECDH and ECDSA)."
+    },
+    "positions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/position" }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "status", "basis", "statement", "locator", "verification"],
+      "properties": {
+        "source": { "type": "string", "description": "id of a record in sources/" },
+        "status": {
+          "enum": ["approved", "restricted", "interim", "not-flagged", "flagged", "not-approved", "deprecated", "disallowed"]
+        },
+        "basis": {
+          "enum": ["explicit", "category", "list-membership"],
+          "description": "explicit: the source names this algorithm. category: the source names a class that contains it. list-membership: the source publishes an allow-list or minimum, and this algorithm is on or off it."
+        },
+        "scope": { "type": "string", "description": "Narrows the position to a use, such as 'roots of trust'. Absent means the source's whole scope." },
+        "start": { "type": "string", "format": "date", "description": "First day the status applies. Absent means from the source's publication." },
+        "asWritten": { "type": "string", "description": "The source's own wording of a date, so 'after 2030' is never silently reinterpreted." },
+        "statement": { "type": "string", "minLength": 1, "description": "What the source says, in this registry's words." },
+        "quote": { "type": "string", "maxLength": 200, "description": "A short exact excerpt, when the exact words matter." },
+        "locator": { "type": "string", "minLength": 1, "description": "Where in the source: section, table, action, page." },
+        "verification": { "enum": ["primary", "primary-excerpt", "secondary"] },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["start"] },
+          "then": { "required": ["asWritten"] }
+        }
+      ]
+    }
+  }
+}

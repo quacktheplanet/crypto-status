@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1",
+  "id": "dsa",
+  "name": "DSA",
+  "kind": "public-key",
+  "functions": [
+    "signature"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {},
+  "aliases": [
+    "DSA",
+    "ssh-dss"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "flagged",
+      "basis": "explicit",
+      "statement": "Action 1 names DSA among the algorithms to flag because it is not approved in CNSA 2.0 or CNSA 1.0.",
+      "quote": "DSA",
+      "locator": "Action 1 (Inventory)",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    }
+  ],
+  "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
+}

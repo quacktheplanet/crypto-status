@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1",
+  "id": "xmss",
+  "name": "XMSS / XMSS^MT (stateful hash-based signatures)",
+  "kind": "public-key",
+  "functions": [
+    "signature"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {},
+  "aliases": [
+    "XMSS",
+    "XMSS^MT",
+    "XMSSMT"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Allowed for signing firmware and software.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt",
+      "scope": "firmware and software signing"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Approved under SP 800-208. Stateful hash-based schemes are not intended for general use but may suit software and firmware signing.",
+      "locator": "Sec. 2.1.1; Sec. 4.1.1, Table 3",
+      "verification": "primary",
+      "scope": "firmware and software signing"
+    }
+  ]
+}

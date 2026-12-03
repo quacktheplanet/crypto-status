@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.1",
+  "id": "nsa-pp-26-4956",
+  "title": "Immediate Actions to Push Toward Post-Quantum",
+  "publisher": "U.S. National Security Agency",
+  "documentNumber": "PP-26-4956",
+  "version": "1.0",
+  "published": "2026-12-01",
+  "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+  "scope": "us-national-security-systems",
+  "scopeNote": "Addressed to owners, operators and vendors of U.S. National Security Systems. Released with an NSA press release on 2026-12-02.",
+  "summary": "Six ordered actions: inventory cryptography, move TLS to 1.3, stand up post-quantum certificate authorities and roots of trust, replace certificates and re-sign code, update software and firmware, and contain systems that cannot be upgraded. Sets no new deadline. Does not say any algorithm has been broken.",
+  "verification": "secondary",
+  "verificationNote": "The PDF could not be opened from the environment this record was written in. Every position citing this source was checked against independent outlets that quote the advisory identically. Upgrade to 'primary' only after reading the PDF itself.",
+  "secondaryReferences": [
+    "https://zpravy.kurzy.cz/884313-immediate-actions-to-push-toward-post-quantum/",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-nsa-immediate-pqc-directive-private-disclo/",
+    "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html",
+    "https://vanja.io/post-quantum-joint-statement/",
+    "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+  ]
+}

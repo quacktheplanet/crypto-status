@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1",
+  "id": "lms",
+  "name": "LMS / HSS (stateful hash-based signatures)",
+  "kind": "public-key",
+  "functions": [
+    "signature"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {},
+  "aliases": [
+    "LMS",
+    "HSS",
+    "Leighton-Micali"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Allowed for signing firmware and software. All parameters approved; LMS with SHA-256/192 is recommended.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt",
+      "scope": "firmware and software signing"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Approved under SP 800-208. Stateful hash-based schemes are not intended for general use but may suit software and firmware signing.",
+      "locator": "Sec. 2.1.1; Sec. 4.1.1, Table 3",
+      "verification": "primary",
+      "scope": "firmware and software signing"
+    }
+  ],
+  "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."
+}

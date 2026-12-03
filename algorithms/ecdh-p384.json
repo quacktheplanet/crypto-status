@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ecdh-p384",
+  "name": "ECDH on P-384",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {
+    "curve": "P-384",
+    "classicalSecurityBits": 192
+  },
+  "aliases": [
+    "P-384",
+    "secp384r1",
+    "ecdh-sha2-nistp384"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "not-flagged",
+      "basis": "explicit",
+      "statement": "Action 1's flag list for ECDH names elliptic curves other than P-384 or P-521, which explicitly leaves P-384 out. Being left off a flag list is not an approval.",
+      "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+      "locator": "Action 1 (Inventory)",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "interim",
+      "basis": "explicit",
+      "statement": "For systems that cannot yet be upgraded, Action 6 gives moving to CNSA 1.0 algorithms as an interim option. The advisory's Table II (CNSA 1.0, CNSS Policy 15, October 2016) lists ECDH on P-384.",
+      "locator": "Action 6; Appendix Table II",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "deprecated",
+      "basis": "explicit",
+      "start": "2031-01-01",
+      "asWritten": "Deprecated after 2030",
+      "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+      "locator": "Sec. 4.1.2, Table 4",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "disallowed",
+      "basis": "explicit",
+      "start": "2036-01-01",
+      "asWritten": "Disallowed after 2035",
+      "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+      "locator": "Sec. 4.1.2, Table 4",
+      "verification": "primary"
+    }
+  ]
+}

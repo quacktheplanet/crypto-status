@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sha-512",
+  "name": "SHA-512",
+  "kind": "hash",
+  "functions": [
+    "hashing"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {
+    "outputBits": 512,
+    "nistCategory": 5
+  },
+  "aliases": [
+    "SHA-512",
+    "sha512",
+    "SHA2-512"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved at all classification levels.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved (category 5).",
+      "locator": "Table 8",
+      "verification": "primary"
+    }
+  ]
+}

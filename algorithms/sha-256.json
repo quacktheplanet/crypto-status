@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sha-256",
+  "name": "SHA-256",
+  "kind": "hash",
+  "functions": [
+    "hashing"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {
+    "outputBits": 256,
+    "nistCategory": 2
+  },
+  "aliases": [
+    "SHA-256",
+    "sha256",
+    "SHA2-256"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 requires SHA-384 or SHA-512 for general hashing. LMS with SHA-256/192 is separately recommended for firmware signing.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved: category 2 for collisions, category 5 for preimages.",
+      "locator": "Table 8",
+      "verification": "primary"
+    }
+  ]
+}

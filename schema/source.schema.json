@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/quacktheplanet/crypto-status/schema/source.schema.json",
+  "title": "Source record",
+  "description": "One official document that algorithm positions cite.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "publisher", "published", "url", "scope", "summary", "verification", "verificationNote"],
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "publisher": { "type": "string", "minLength": 1 },
+    "documentNumber": { "type": "string" },
+    "version": { "type": "string" },
+    "published": { "type": "string", "format": "date" },
+    "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "scope": {
+      "enum": ["us-national-security-systems", "nist-standards"],
+      "description": "Who the document binds. The list grows when a new authority is added."
+    },
+    "scopeNote": { "type": "string" },
+    "summary": { "type": "string", "minLength": 1 },
+    "verification": {
+      "enum": ["primary", "primary-excerpt", "secondary"],
+      "description": "How the document itself was read. Each position carries its own level too."
+    },
+    "verificationNote": { "type": "string", "minLength": 1 },
+    "secondaryReferences": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri", "pattern": "^https://" }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "description", "verification", "reference"],
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "description": { "type": "string" },
+          "verification": { "enum": ["primary", "primary-excerpt", "secondary"] },
+          "reference": { "type": "string", "format": "uri", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}

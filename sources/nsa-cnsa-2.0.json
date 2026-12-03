@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.1",
+  "id": "nsa-cnsa-2.0",
+  "title": "Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)",
+  "publisher": "U.S. National Security Agency",
+  "documentNumber": "CNSS Policy 15 (March 2025); CNSA 2.0 FAQ",
+  "published": "2025-03-01",
+  "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+  "scope": "us-national-security-systems",
+  "scopeNote": "An allow-list: the quantum-resistant algorithms and parameters approved for U.S. National Security Systems. Anything not listed, or listed with smaller parameters, is not approved for NSS.",
+  "summary": "AES-256; ML-KEM-1024; ML-DSA-87; SHA-384 or SHA-512; LMS and XMSS for firmware and software signing; SHA3-384 or SHA3-512 for internal hardware functions only.",
+  "verification": "primary-excerpt",
+  "verificationNote": "Algorithm table read as excerpts of the official FAQ PDF, and matches Table I of PP-26-4956 as reprinted by secondary sources. The 'published' date is CNSS Policy 15's month, recorded as the first of the month.",
+  "milestones": [
+    {
+      "date": "2027-01-01",
+      "description": "From 2027, new commercial National Security Systems must support quantum-resistant algorithms (CNSS Policy 15).",
+      "verification": "secondary",
+      "reference": "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+    },
+    {
+      "date": "2030-12-31",
+      "description": "Legacy National Security Systems that cannot support quantum-resistant algorithms are to be phased out by 2030 (CNSS Policy 15).",
+      "verification": "secondary",
+      "reference": "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+    }
+  ]
+}

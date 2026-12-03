@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "0.1",
+  "id": "rsa-2048",
+  "name": "RSA, 2048-bit",
+  "kind": "public-key",
+  "functions": [
+    "signature",
+    "key-establishment"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {
+    "keyBits": 2048,
+    "classicalSecurityBits": 112
+  },
+  "aliases": [
+    "RSA-2048",
+    "rsa2048"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "flagged",
+      "basis": "list-membership",
+      "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0. RSA is not in its list of examples, but 2048-bit RSA is below CNSA 1.0's 3072-bit minimum (Table II).",
+      "locator": "Action 1; Appendix Table II",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "interim",
+      "basis": "explicit",
+      "scope": "roots of trust, legacy support only",
+      "statement": "A footnote to Action 3 says 2048-bit keys may be required for legacy support in certain instances.",
+      "locator": "Action 3, footnote",
+      "verification": "secondary",
+      "note": "Reproductions render the footnote as '2K'. Read as 2048-bit by several outlets; confirm against the PDF."
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else. CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "deprecated",
+      "basis": "explicit",
+      "start": "2031-01-01",
+      "asWritten": "Deprecated after 2030",
+      "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Deprecated after 2030.",
+      "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "disallowed",
+      "basis": "explicit",
+      "start": "2036-01-01",
+      "asWritten": "Disallowed after 2035",
+      "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Disallowed after 2035.",
+      "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+      "verification": "primary"
+    }
+  ]
+}

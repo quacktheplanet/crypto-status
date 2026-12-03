@@ -1,0 +1,1552 @@
+{
+  "feedVersion": "0.1.0",
+  "schemaVersion": "0.1",
+  "statusVocabulary": [
+    "disallowed",
+    "deprecated",
+    "not-approved",
+    "flagged",
+    "not-flagged",
+    "interim",
+    "restricted",
+    "approved"
+  ],
+  "sources": [
+    {
+      "schemaVersion": "0.1",
+      "id": "nist-ir-8547",
+      "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547)",
+      "publisher": "U.S. National Institute of Standards and Technology",
+      "documentNumber": "NIST IR 8547",
+      "version": "final",
+      "published": "2026-10-27",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "scope": "nist-standards",
+      "scopeNote": "Status under NIST standards and guidelines, which bind U.S. federal agencies and FIPS 140 validation and are widely adopted beyond them.",
+      "summary": "Every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035, whatever the key size. Approves ML-KEM, ML-DSA, SLH-DSA, LMS and XMSS. Plans no transition away from AES or SHA-2/SHA-3. Allows hybrids as a temporary measure.",
+      "verification": "primary",
+      "verificationNote": "Read from the official PDF through automated text extraction (cover date October 2026; approved by the NIST Editorial Review Board 2026-10-21). The extraction did not render Table 4's RSA key-establishment row cleanly; that row is recorded from the document's statement that all quantum-vulnerable key establishment follows the same 2030/2035 schedule. Publication date 2026-10-27 per the Cloud Security Alliance research note on the final release.",
+      "secondaryReferences": [
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/"
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "nsa-cnsa-2.0",
+      "title": "Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)",
+      "publisher": "U.S. National Security Agency",
+      "documentNumber": "CNSS Policy 15 (March 2025); CNSA 2.0 FAQ",
+      "published": "2025-03-01",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+      "scope": "us-national-security-systems",
+      "scopeNote": "An allow-list: the quantum-resistant algorithms and parameters approved for U.S. National Security Systems. Anything not listed, or listed with smaller parameters, is not approved for NSS.",
+      "summary": "AES-256; ML-KEM-1024; ML-DSA-87; SHA-384 or SHA-512; LMS and XMSS for firmware and software signing; SHA3-384 or SHA3-512 for internal hardware functions only.",
+      "verification": "primary-excerpt",
+      "verificationNote": "Algorithm table read as excerpts of the official FAQ PDF, and matches Table I of PP-26-4956 as reprinted by secondary sources. The 'published' date is CNSS Policy 15's month, recorded as the first of the month.",
+      "milestones": [
+        {
+          "date": "2027-01-01",
+          "description": "From 2027, new commercial National Security Systems must support quantum-resistant algorithms (CNSS Policy 15).",
+          "verification": "secondary",
+          "reference": "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+        },
+        {
+          "date": "2030-12-31",
+          "description": "Legacy National Security Systems that cannot support quantum-resistant algorithms are to be phased out by 2030 (CNSS Policy 15).",
+          "verification": "secondary",
+          "reference": "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "nsa-pp-26-4956",
+      "title": "Immediate Actions to Push Toward Post-Quantum",
+      "publisher": "U.S. National Security Agency",
+      "documentNumber": "PP-26-4956",
+      "version": "1.0",
+      "published": "2026-12-01",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "scope": "us-national-security-systems",
+      "scopeNote": "Addressed to owners, operators and vendors of U.S. National Security Systems. Released with an NSA press release on 2026-12-02.",
+      "summary": "Six ordered actions: inventory cryptography, move TLS to 1.3, stand up post-quantum certificate authorities and roots of trust, replace certificates and re-sign code, update software and firmware, and contain systems that cannot be upgraded. Sets no new deadline. Does not say any algorithm has been broken.",
+      "verification": "secondary",
+      "verificationNote": "The PDF could not be opened from the environment this record was written in. Every position citing this source was checked against independent outlets that quote the advisory identically. Upgrade to 'primary' only after reading the PDF itself.",
+      "secondaryReferences": [
+        "https://zpravy.kurzy.cz/884313-immediate-actions-to-push-toward-post-quantum/",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-nsa-immediate-pqc-directive-private-disclo/",
+        "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html",
+        "https://vanja.io/post-quantum-joint-statement/",
+        "https://dev.to/axrisi/nsa-post-quantum-advisory-what-it-requires-and-what-to-change-jid"
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "schemaVersion": "0.1",
+      "id": "aes-128",
+      "name": "AES-128",
+      "kind": "symmetric",
+      "functions": [
+        "encryption"
+      ],
+      "quantumVulnerable": false,
+      "quantumNote": "Grover's algorithm weakens symmetric keys in theory; NIST still places AES-128 at category 1 and plans no transition.",
+      "parameters": {
+        "keyBits": 128,
+        "nistCategory": 1
+      },
+      "aliases": [
+        "AES-128",
+        "aes128",
+        "AES_128_GCM"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 requires 256-bit AES keys at all classification levels.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Category 1. NIST does not expect to transition away from AES.",
+          "locator": "Sec. 4.1.3, Table 6",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "aes-256",
+      "name": "AES-256",
+      "kind": "symmetric",
+      "functions": [
+        "encryption"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "keyBits": 256,
+        "nistCategory": 5
+      },
+      "aliases": [
+        "AES-256",
+        "aes256",
+        "AES_256_GCM"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved with 256-bit keys at all classification levels.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Category 5. NIST does not expect to transition away from AES.",
+          "locator": "Sec. 4.1.3, Table 6",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "dsa",
+      "name": "DSA",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {},
+      "aliases": [
+        "DSA",
+        "ssh-dss"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "explicit",
+          "statement": "Action 1 names DSA among the algorithms to flag because it is not approved in CNSA 2.0 or CNSA 1.0.",
+          "quote": "DSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        }
+      ],
+      "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ecdh-p256",
+      "name": "ECDH on P-256",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "P-256",
+        "classicalSecurityBits": 128
+      },
+      "aliases": [
+        "P-256",
+        "secp256r1",
+        "prime256v1",
+        "ecdh-sha2-nistp256",
+        "secp256r1 ECDHE"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "category",
+          "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and gives elliptic curves other than P-384 or P-521 for ECDH as an example. This curve is not named; it falls in that class. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ecdh-p384",
+      "name": "ECDH on P-384",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "P-384",
+        "classicalSecurityBits": 192
+      },
+      "aliases": [
+        "P-384",
+        "secp384r1",
+        "ecdh-sha2-nistp384"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "not-flagged",
+          "basis": "explicit",
+          "statement": "Action 1's flag list for ECDH names elliptic curves other than P-384 or P-521, which explicitly leaves P-384 out. Being left off a flag list is not an approval.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "interim",
+          "basis": "explicit",
+          "statement": "For systems that cannot yet be upgraded, Action 6 gives moving to CNSA 1.0 algorithms as an interim option. The advisory's Table II (CNSA 1.0, CNSS Policy 15, October 2016) lists ECDH on P-384.",
+          "locator": "Action 6; Appendix Table II",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ecdh-p521",
+      "name": "ECDH on P-521",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "P-521",
+        "classicalSecurityBits": 256
+      },
+      "aliases": [
+        "P-521",
+        "secp521r1",
+        "ecdh-sha2-nistp521"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "not-flagged",
+          "basis": "explicit",
+          "statement": "Action 1's flag list for ECDH names elliptic curves other than P-384 or P-521, which explicitly leaves P-521 out. Being left off a flag list is not an approval.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 4 (elliptic curve DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        }
+      ],
+      "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ecdsa-p256",
+      "name": "ECDSA on P-256",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "P-256",
+        "classicalSecurityBits": 128
+      },
+      "aliases": [
+        "P-256",
+        "secp256r1",
+        "prime256v1",
+        "ES256",
+        "ecdsa-sha2-nistp256"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "category",
+          "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and gives elliptic curves other than P-384 or P-521 for ECDSA as an example. This curve is not named; it falls in that class. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ecdsa-p384",
+      "name": "ECDSA on P-384",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "P-384",
+        "classicalSecurityBits": 192
+      },
+      "aliases": [
+        "P-384",
+        "secp384r1",
+        "ES384",
+        "ecdsa-sha2-nistp384"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "not-flagged",
+          "basis": "explicit",
+          "statement": "Action 1's flag list for ECDSA names elliptic curves other than P-384 or P-521, which explicitly leaves P-384 out. Being left off a flag list is not an approval.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "interim",
+          "basis": "explicit",
+          "scope": "roots of trust",
+          "statement": "Action 3 says to verify the use of RSA 3072 or P-384 as the base size for roots when updating certificate infrastructure.",
+          "locator": "Action 3 (PQC certificate authorities and roots of trust)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "interim",
+          "basis": "explicit",
+          "statement": "For systems that cannot yet be upgraded, Action 6 gives moving to CNSA 1.0 algorithms as an interim option. The advisory's Table II (CNSA 1.0, CNSS Policy 15, October 2016) lists ECDSA on P-384.",
+          "locator": "Action 6; Appendix Table II",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ecdsa-p521",
+      "name": "ECDSA on P-521",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "P-521",
+        "classicalSecurityBits": 256
+      },
+      "aliases": [
+        "P-521",
+        "secp521r1",
+        "ES512",
+        "ecdsa-sha2-nistp521"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "not-flagged",
+          "basis": "explicit",
+          "statement": "Action 1's flag list for ECDSA names elliptic curves other than P-384 or P-521, which explicitly leaves P-521 out. Being left off a flag list is not an approval.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 2 (ECDSA) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ed25519",
+      "name": "Ed25519 (EdDSA on edwards25519)",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "edwards25519",
+        "classicalSecurityBits": 128
+      },
+      "aliases": [
+        "Ed25519",
+        "EdDSA",
+        "ssh-ed25519"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "category",
+          "statement": "Action 1 lists EdDSA among the algorithms to flag because it is not approved in CNSA 2.0 or CNSA 1.0. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ed448",
+      "name": "Ed448 (EdDSA on edwards448)",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "edwards448",
+        "classicalSecurityBits": 224
+      },
+      "aliases": [
+        "Ed448",
+        "EdDSA",
+        "ssh-ed448"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "category",
+          "statement": "Action 1 lists EdDSA among the algorithms to flag because it is not approved in CNSA 2.0 or CNSA 1.0. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ffdh-2048",
+      "name": "Finite-field Diffie-Hellman, 2048-bit",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "keyBits": 2048,
+        "classicalSecurityBits": 112
+      },
+      "aliases": [
+        "DH-2048",
+        "ffdhe2048",
+        "MODP-2048",
+        "IKE group 14"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "list-membership",
+          "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and lists deprecated Diffie-Hellman groups as an example. 2048-bit Diffie-Hellman is below CNSA 1.0's 3072-bit minimum (Table II), so it is not a CNSA 1.0 interim option either.",
+          "locator": "Action 1; Appendix Table II",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ffdh-3072",
+      "name": "Finite-field Diffie-Hellman, 3072-bit or larger",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "keyBits": 3072,
+        "classicalSecurityBits": 128
+      },
+      "aliases": [
+        "DH-3072",
+        "ffdhe3072",
+        "MODP-3072",
+        "IKE group 15"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "interim",
+          "basis": "explicit",
+          "statement": "For systems that cannot yet be upgraded, Action 6 gives moving to CNSA 1.0 algorithms as an interim option. The advisory's Table II (CNSA 1.0, CNSS Policy 15, October 2016) lists Diffie-Hellman with a minimum 3072-bit modulus.",
+          "locator": "Action 6; Appendix Table II",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.2, Table 4",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "lms",
+      "name": "LMS / HSS (stateful hash-based signatures)",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {},
+      "aliases": [
+        "LMS",
+        "HSS",
+        "Leighton-Micali"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Allowed for signing firmware and software. All parameters approved; LMS with SHA-256/192 is recommended.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt",
+          "scope": "firmware and software signing"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Approved under SP 800-208. Stateful hash-based schemes are not intended for general use but may suit software and firmware signing.",
+          "locator": "Sec. 2.1.1; Sec. 4.1.1, Table 3",
+          "verification": "primary",
+          "scope": "firmware and software signing"
+        }
+      ],
+      "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ml-dsa-44",
+      "name": "ML-DSA-44",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "parameterSet": "ML-DSA-44",
+        "nistCategory": 2
+      },
+      "aliases": [
+        "ML-DSA-44",
+        "mldsa44"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved in FIPS 204 (category 2).",
+          "locator": "Sec. 4.1.1, Table 3",
+          "verification": "primary"
+        }
+      ],
+      "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ml-dsa-65",
+      "name": "ML-DSA-65",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "parameterSet": "ML-DSA-65",
+        "nistCategory": 3
+      },
+      "aliases": [
+        "ML-DSA-65",
+        "mldsa65"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved in FIPS 204 (category 3).",
+          "locator": "Sec. 4.1.1, Table 3",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ml-dsa-87",
+      "name": "ML-DSA-87",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "parameterSet": "ML-DSA-87",
+        "nistCategory": 5
+      },
+      "aliases": [
+        "ML-DSA-87",
+        "mldsa87"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved for signatures at all classification levels, in any use including firmware and software signing.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved in FIPS 204 (category 5).",
+          "locator": "Sec. 4.1.1, Table 3",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ml-kem-1024",
+      "name": "ML-KEM-1024",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "parameterSet": "ML-KEM-1024",
+        "nistCategory": 5
+      },
+      "aliases": [
+        "ML-KEM-1024",
+        "mlkem1024"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved for key establishment at all classification levels.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved in FIPS 203 (category 5).",
+          "locator": "Sec. 4.1.2, Table 5",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ml-kem-512",
+      "name": "ML-KEM-512",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "parameterSet": "ML-KEM-512",
+        "nistCategory": 1
+      },
+      "aliases": [
+        "ML-KEM-512",
+        "mlkem512"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved in FIPS 203 (category 1).",
+          "locator": "Sec. 4.1.2, Table 5",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ml-kem-768",
+      "name": "ML-KEM-768",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "parameterSet": "ML-KEM-768",
+        "nistCategory": 3
+      },
+      "aliases": [
+        "ML-KEM-768",
+        "mlkem768"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved in FIPS 203 (category 3). NIST recommends ML-KEM-768 as the default parameter set.",
+          "locator": "Sec. 4.1.2, Table 5",
+          "verification": "primary"
+        }
+      ],
+      "notes": "Used inside the hybrid TLS group X25519MLKEM768, which is not yet recorded as its own entry."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "rsa-2048",
+      "name": "RSA, 2048-bit",
+      "kind": "public-key",
+      "functions": [
+        "signature",
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "keyBits": 2048,
+        "classicalSecurityBits": 112
+      },
+      "aliases": [
+        "RSA-2048",
+        "rsa2048"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "list-membership",
+          "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0. RSA is not in its list of examples, but 2048-bit RSA is below CNSA 1.0's 3072-bit minimum (Table II).",
+          "locator": "Action 1; Appendix Table II",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "interim",
+          "basis": "explicit",
+          "scope": "roots of trust, legacy support only",
+          "statement": "A footnote to Action 3 says 2048-bit keys may be required for legacy support in certain instances.",
+          "locator": "Action 3, footnote",
+          "verification": "secondary",
+          "note": "Reproductions render the footnote as '2K'. Read as 2048-bit by several outlets; confirm against the PDF."
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else. CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "rsa-3072",
+      "name": "RSA, 3072-bit or larger",
+      "kind": "public-key",
+      "functions": [
+        "signature",
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "keyBits": 3072,
+        "classicalSecurityBits": 128
+      },
+      "aliases": [
+        "RSA-3072",
+        "rsa3072",
+        "RSA 3K"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "interim",
+          "basis": "explicit",
+          "scope": "roots of trust",
+          "statement": "Action 3 says to verify the use of RSA 3072 or P-384 as the base size for roots when updating certificate infrastructure.",
+          "locator": "Action 3 (PQC certificate authorities and roots of trust)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "interim",
+          "basis": "explicit",
+          "statement": "For systems that cannot yet be upgraded, Action 6 gives moving to CNSA 1.0 algorithms as an interim option. The advisory's Table II (CNSA 1.0, CNSS Policy 15, October 2016) lists RSA with a minimum 3072-bit modulus for key establishment and signatures.",
+          "locator": "Action 6; Appendix Table II",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else. CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Deprecated after 2030",
+          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2036-01-01",
+          "asWritten": "Disallowed after 2035",
+          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "sha-1",
+      "name": "SHA-1",
+      "kind": "hash",
+      "functions": [
+        "hashing"
+      ],
+      "quantumVulnerable": false,
+      "quantumNote": "Not a quantum problem: SHA-1's weakness is classical (collisions).",
+      "parameters": {
+        "outputBits": 160
+      },
+      "aliases": [
+        "SHA-1",
+        "sha1",
+        "SHA1"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 requires SHA-384 or SHA-512.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "Collision strength below 80 bits. Deprecated for all remaining technical applications.",
+          "locator": "Table 8",
+          "verification": "primary"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "disallowed",
+          "basis": "explicit",
+          "start": "2031-01-01",
+          "asWritten": "Disallowed in FIPS-validated modules after 2030",
+          "scope": "FIPS 140 validated modules",
+          "statement": "Disallowed in FIPS-validated cryptographic modules after 2030.",
+          "locator": "Table 8, footnote",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "sha-256",
+      "name": "SHA-256",
+      "kind": "hash",
+      "functions": [
+        "hashing"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "outputBits": 256,
+        "nistCategory": 2
+      },
+      "aliases": [
+        "SHA-256",
+        "sha256",
+        "SHA2-256"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 requires SHA-384 or SHA-512 for general hashing. LMS with SHA-256/192 is separately recommended for firmware signing.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved: category 2 for collisions, category 5 for preimages.",
+          "locator": "Table 8",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "sha-384",
+      "name": "SHA-384",
+      "kind": "hash",
+      "functions": [
+        "hashing"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "outputBits": 384,
+        "nistCategory": 4
+      },
+      "aliases": [
+        "SHA-384",
+        "sha384",
+        "SHA2-384"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved at all classification levels.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved (category 4).",
+          "locator": "Table 8",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "sha-512",
+      "name": "SHA-512",
+      "kind": "hash",
+      "functions": [
+        "hashing"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "outputBits": 512,
+        "nistCategory": 5
+      },
+      "aliases": [
+        "SHA-512",
+        "sha512",
+        "SHA2-512"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved at all classification levels.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved (category 5).",
+          "locator": "Table 8",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "sha3-384",
+      "name": "SHA3-384",
+      "kind": "hash",
+      "functions": [
+        "hashing"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "outputBits": 384
+      },
+      "aliases": [
+        "SHA3-384",
+        "sha3_384"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Allowed only for internal hardware functions, such as boot-up integrity checks.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt",
+          "scope": "internal hardware functionality"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved under FIPS 202.",
+          "locator": "Table 8",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "sha3-512",
+      "name": "SHA3-512",
+      "kind": "hash",
+      "functions": [
+        "hashing"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {
+        "outputBits": 512
+      },
+      "aliases": [
+        "SHA3-512",
+        "sha3_512"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Allowed only for internal hardware functions, such as boot-up integrity checks.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt",
+          "scope": "internal hardware functionality"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved under FIPS 202.",
+          "locator": "Table 8",
+          "verification": "primary"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "slh-dsa",
+      "name": "SLH-DSA (all parameter sets)",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {},
+      "aliases": [
+        "SLH-DSA",
+        "SPHINCS+"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Approved in FIPS 205, at 128-, 192- and 256-bit strength.",
+          "locator": "Sec. 4.1.1, Table 3",
+          "verification": "primary"
+        }
+      ],
+      "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "x25519",
+      "name": "X25519 (ECDH on Curve25519)",
+      "kind": "public-key",
+      "functions": [
+        "key-establishment"
+      ],
+      "quantumVulnerable": true,
+      "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+      "parameters": {
+        "curve": "Curve25519",
+        "classicalSecurityBits": 128
+      },
+      "aliases": [
+        "Curve25519",
+        "X25519",
+        "ecdh-x25519",
+        "curve25519-sha256"
+      ],
+      "positions": [
+        {
+          "source": "nsa-pp-26-4956",
+          "status": "flagged",
+          "basis": "category",
+          "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and gives elliptic curves other than P-384 or P-521 for ECDH as an example. This curve is not named; it falls in that class. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+          "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+          "locator": "Action 1 (Inventory)",
+          "verification": "secondary"
+        },
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment in National Security Systems.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt"
+        }
+      ],
+      "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate and not yet recorded."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "xmss",
+      "name": "XMSS / XMSS^MT (stateful hash-based signatures)",
+      "kind": "public-key",
+      "functions": [
+        "signature"
+      ],
+      "quantumVulnerable": false,
+      "parameters": {},
+      "aliases": [
+        "XMSS",
+        "XMSS^MT",
+        "XMSSMT"
+      ],
+      "positions": [
+        {
+          "source": "nsa-cnsa-2.0",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Allowed for signing firmware and software.",
+          "locator": "CNSA 2.0 algorithm table",
+          "verification": "primary-excerpt",
+          "scope": "firmware and software signing"
+        },
+        {
+          "source": "nist-ir-8547",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Approved under SP 800-208. Stateful hash-based schemes are not intended for general use but may suit software and firmware signing.",
+          "locator": "Sec. 2.1.1; Sec. 4.1.1, Table 3",
+          "verification": "primary",
+          "scope": "firmware and software signing"
+        }
+      ]
+    }
+  ]
+}

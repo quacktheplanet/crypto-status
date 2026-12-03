@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ml-kem-1024",
+  "name": "ML-KEM-1024",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": false,
+  "parameters": {
+    "parameterSet": "ML-KEM-1024",
+    "nistCategory": 5
+  },
+  "aliases": [
+    "ML-KEM-1024",
+    "mlkem1024"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved for key establishment at all classification levels.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved in FIPS 203 (category 5).",
+      "locator": "Sec. 4.1.2, Table 5",
+      "verification": "primary"
+    }
+  ]
+}

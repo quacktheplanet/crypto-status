@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ed448",
+  "name": "Ed448 (EdDSA on edwards448)",
+  "kind": "public-key",
+  "functions": [
+    "signature"
+  ],
+  "quantumVulnerable": true,
+  "quantumNote": "Broken by Shor's algorithm on a large enough quantum computer.",
+  "parameters": {
+    "curve": "edwards448",
+    "classicalSecurityBits": 224
+  },
+  "aliases": [
+    "Ed448",
+    "EdDSA",
+    "ssh-ed448"
+  ],
+  "positions": [
+    {
+      "source": "nsa-pp-26-4956",
+      "status": "flagged",
+      "basis": "category",
+      "statement": "Action 1 lists EdDSA among the algorithms to flag because it is not approved in CNSA 2.0 or CNSA 1.0. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
+      "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
+      "locator": "Action 1 (Inventory)",
+      "verification": "secondary"
+    },
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves ML-DSA-87 for signatures, plus LMS and XMSS for firmware and software signing. Nothing else.",
+      "locator": "CNSA 2.0 algorithm table",
+      "verification": "primary-excerpt"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "deprecated",
+      "basis": "explicit",
+      "start": "2031-01-01",
+      "asWritten": "Deprecated after 2030",
+      "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Deprecated after 2030.",
+      "locator": "Sec. 4.1.1, Table 2",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "disallowed",
+      "basis": "explicit",
+      "start": "2036-01-01",
+      "asWritten": "Disallowed after 2035",
+      "statement": "Listed in Table 2 (EdDSA) as quantum-vulnerable. Disallowed after 2035.",
+      "locator": "Sec. 4.1.1, Table 2",
+      "verification": "primary"
+    }
+  ]
+}
