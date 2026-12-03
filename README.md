@@ -69,7 +69,8 @@ CI.
 | `algorithms/` | One file per algorithm or parameter set, with its positions. |
 | `schema/` | JSON Schemas. [SCHEMA.md](SCHEMA.md) says what the fields mean. |
 | `feed/crypto-status.json` | Generated. Never edit by hand. |
-| `tools/` | `validate.py`, `build_feed.py`, `status.py`. Standard library apart from `jsonschema`. |
+| `tools/` | `validate.py`, `build_feed.py`, `status.py`, `watch.py`. Standard library apart from `jsonschema`. |
+| `watch/` | What each source looked like when last read. A daily Action opens an issue when one changes. |
 
 ## Sources so far
 

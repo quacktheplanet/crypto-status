@@ -1,0 +1,50 @@
+{
+  "about": "What tools/watch.py checks each day. 'expect' is what the document looked like when it was last read for this registry; update it in the same pull request that updates the positions. A change only means 'someone should read this again', never that a position changed.",
+  "watches": [
+    {
+      "id": "nist-ir-8547-pdf",
+      "source": "nist-ir-8547",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "kind": "sha256",
+      "expect": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280"
+    },
+    {
+      "id": "bsi-tr-02102-1-pdf",
+      "source": "bsi-tr-02102-1",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile",
+      "kind": "sha256",
+      "expect": "f601cdf25c000b431573a307a3c125f3c51d301897089e7e63dde0449367a62a"
+    },
+    {
+      "id": "bsi-tr-02102-1-version",
+      "source": "bsi-tr-02102-1",
+      "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html",
+      "kind": "pattern",
+      "pattern": "TR-02102-1 &#034;[^&]*&#034; Version: (\\d{4}-\\d{2})",
+      "expect": "2026-01"
+    },
+    {
+      "id": "cnsa2-tls-profile-draft",
+      "source": "nsa-cnsa-2.0",
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/draft-becker-cnsa2-tls-profile/?format=json",
+      "kind": "pattern",
+      "pattern": "\"rev\":\\s*\"(\\d+)\"",
+      "expect": "06",
+      "note": "NSA's CNSA 2.0 TLS profile. A new revision, or publication as an RFC, may change the CNSA 2.0 TLS positions."
+    },
+    {
+      "id": "nsa-pp-26-4956-pdf",
+      "source": "nsa-pp-26-4956",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "kind": "manual",
+      "note": "media.defense.gov and nsa.gov refuse scripted requests. Check NSA's Cybersecurity Advisories & Guidance page in a browser."
+    },
+    {
+      "id": "nsa-cnsa-2.0-faq-pdf",
+      "source": "nsa-cnsa-2.0",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_v2.2.PDF",
+      "kind": "manual",
+      "note": "media.defense.gov refuses scripted requests. Check for a FAQ version after 2.2 in a browser."
+    }
+  ]
+}

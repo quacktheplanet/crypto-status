@@ -92,6 +92,30 @@ def check(release: bool = False) -> list[str]:
     if not feed_path.exists() or feed_path.read_text(encoding="utf-8") != build_feed.render(build_feed.build()):
         errors.append("feed/crypto-status.json is stale: run python tools/build_feed.py --write")
 
+    # Every source is watched, and every watch is well formed.
+    import re
+    import watch
+    watched = set()
+    for w in watch.load_watchlist():
+        where = f"watch/watchlist.json: {w.get('id')}"
+        watched.add(w.get("source"))
+        if w.get("source") not in sources:
+            errors.append(f"{where}: unknown source '{w.get('source')}'")
+        if w.get("kind") not in watch.KINDS:
+            errors.append(f"{where}: kind must be one of {watch.KINDS}")
+        elif w["kind"] == "sha256" and not re.fullmatch(r"[0-9a-f]{64}", w.get("expect", "")):
+            errors.append(f"{where}: expect must be a full lowercase SHA-256")
+        elif w["kind"] == "pattern":
+            try:
+                if re.compile(w.get("pattern", "")).groups != 1 or not w.get("expect"):
+                    errors.append(f"{where}: pattern needs exactly one group and an expect value")
+            except re.error as exc:
+                errors.append(f"{where}: bad pattern ({exc})")
+        if not str(w.get("url", "")).startswith("https://"):
+            errors.append(f"{where}: url must be https")
+    for sid in sorted(set(sources) - watched):
+        errors.append(f"sources/{sid}.json: no entry in watch/watchlist.json")
+
     if release:
         errors += [f"{u}: still 'secondary'; confirm against the official document first" for u in unconfirmed]
     else:
