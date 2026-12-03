@@ -36,7 +36,7 @@ def main() -> int:
     text = render(build())
     if "--write" in sys.argv:
         FEED.parent.mkdir(parents=True, exist_ok=True)
-        FEED.write_text(text, encoding="utf-8")
+        FEED.write_text(text, encoding="utf-8", newline="\n")
         print(f"wrote {FEED.relative_to(ROOT)}")
         return 0
     current = FEED.exists() and FEED.read_text(encoding="utf-8") == text
