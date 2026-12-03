@@ -25,7 +25,7 @@
       "scopeNote": "Status under NIST standards and guidelines, which bind U.S. federal agencies and FIPS 140 validation and are widely adopted beyond them.",
       "summary": "Every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035, whatever the key size. Approves ML-KEM, ML-DSA, SLH-DSA, LMS and XMSS. Plans no transition away from AES or SHA-2/SHA-3. Allows hybrids as a temporary measure.",
       "verification": "primary",
-      "verificationNote": "Read from the official PDF through automated text extraction (cover date October 2026; approved by the NIST Editorial Review Board 2026-10-21). The extraction did not render Table 4's RSA key-establishment row cleanly; that row is recorded from the document's statement that all quantum-vulnerable key establishment follows the same 2030/2035 schedule. Publication date 2026-10-27 per the Cloud Security Alliance research note on the final release.",
+      "verificationNote": "Read from the official PDF (34 pages, cover date October 2026; approved by the NIST Editorial Review Board 2026-10-21). Tables 1 to 8 checked by eye on 2026-12-03, including Table 4's RSA key-establishment row (SP 800-56B, at least 112 bits, deprecated after 2030, disallowed after 2035), which automated extraction had not rendered cleanly. Publication date 2026-10-27 per the Cloud Security Alliance research note on the final release; the PDF itself gives only the month.",
       "secondaryReferences": [
         "https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/"
       ]
@@ -120,7 +120,7 @@
           "source": "nist-ir-8547",
           "status": "approved",
           "basis": "explicit",
-          "statement": "Category 1. NIST does not expect to transition away from AES.",
+          "statement": "Table 6 lists AES-128 at category 1, with no transition date. Sec. 4.1.3 says NIST-approved symmetric primitives of at least 128 bits classical security are believed to meet category 1 or higher.",
           "locator": "Sec. 4.1.3, Table 6",
           "verification": "primary"
         }
@@ -157,7 +157,7 @@
           "source": "nist-ir-8547",
           "status": "approved",
           "basis": "explicit",
-          "statement": "Category 5. NIST does not expect to transition away from AES.",
+          "statement": "Table 6 lists AES-256 at category 5, with no transition date. Sec. 4.1.3 says NIST-approved symmetric primitives of at least 128 bits classical security are believed to meet category 1 or higher.",
           "locator": "Sec. 4.1.3, Table 6",
           "verification": "primary"
         }
@@ -893,7 +893,8 @@
           "basis": "explicit",
           "statement": "Approved in FIPS 204 (category 2).",
           "locator": "Sec. 4.1.1, Table 3",
-          "verification": "primary"
+          "verification": "primary",
+          "note": "Table 3, footnote 2: the category drops to 1 if an approved RBG with less than 192 bits of security is used."
         }
       ],
       "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."
@@ -1133,8 +1134,8 @@
           "basis": "explicit",
           "start": "2031-01-01",
           "asWritten": "Deprecated after 2030",
-          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Deprecated after 2030.",
-          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
           "verification": "primary"
         },
         {
@@ -1143,8 +1144,8 @@
           "basis": "explicit",
           "start": "2036-01-01",
           "asWritten": "Disallowed after 2035",
-          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Disallowed after 2035.",
-          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
           "verification": "primary"
         }
       ]
@@ -1202,8 +1203,8 @@
           "basis": "explicit",
           "start": "2031-01-01",
           "asWritten": "Deprecated after 2030",
-          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Deprecated after 2030.",
-          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Deprecated after 2030.",
+          "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
           "verification": "primary"
         },
         {
@@ -1212,8 +1213,8 @@
           "basis": "explicit",
           "start": "2036-01-01",
           "asWritten": "Disallowed after 2035",
-          "statement": "Listed in Table 2 (RSA) as quantum-vulnerable. Disallowed after 2035.",
-          "locator": "Sec. 4.1.1, Table 2 (signatures); Sec. 4.1.2 (key establishment)",
+          "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Disallowed after 2035.",
+          "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
           "verification": "primary"
         }
       ]
@@ -1334,7 +1335,7 @@
           "source": "nist-ir-8547",
           "status": "approved",
           "basis": "explicit",
-          "statement": "Approved (category 4).",
+          "statement": "Approved: category 4 for collisions, category 5 for preimages.",
           "locator": "Table 8",
           "verification": "primary"
         }
@@ -1371,7 +1372,7 @@
           "source": "nist-ir-8547",
           "status": "approved",
           "basis": "explicit",
-          "statement": "Approved (category 5).",
+          "statement": "Approved: category 5 for collisions and for preimages.",
           "locator": "Table 8",
           "verification": "primary"
         }

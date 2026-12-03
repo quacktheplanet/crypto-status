@@ -29,7 +29,7 @@
       "source": "nist-ir-8547",
       "status": "approved",
       "basis": "explicit",
-      "statement": "Approved (category 5).",
+      "statement": "Approved: category 5 for collisions and for preimages.",
       "locator": "Table 8",
       "verification": "primary"
     }

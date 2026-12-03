@@ -30,7 +30,8 @@
       "basis": "explicit",
       "statement": "Approved in FIPS 204 (category 2).",
       "locator": "Sec. 4.1.1, Table 3",
-      "verification": "primary"
+      "verification": "primary",
+      "note": "Table 3, footnote 2: the category drops to 1 if an approved RBG with less than 192 bits of security is used."
     }
   ],
   "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."

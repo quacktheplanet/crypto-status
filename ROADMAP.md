@@ -20,8 +20,10 @@
       (2031-12-31, CNSA 2.0 mandated for use). The policy text is still unread: cnss.gov's
       certificate chain is rejected by standard trust stores. Read it if a trusted copy turns up.
 - [x] Read the full CNSA 2.0 FAQ (v2.2, October 2026, 31 pages) and upgrade those positions.
-- [ ] Spot-check NIST IR 8547 Tables 2 to 8 by eye. They were read through automated text
-      extraction, and Table 4's RSA row did not extract cleanly.
+- [x] Spot-check NIST IR 8547 Tables 2 to 8 by eye (2026-12-03). All rows match; Table 4's
+      RSA row is clear (SP 800-56B, deprecated after 2030, disallowed after 2035). Fixed: the
+      AES statement ("does not expect to transition away from AES") is not in the final text
+      and was restated from Sec. 4.1.3; SHA-384/512 categories made exact; ML-DSA-44 footnote added.
 - [ ] Turn on branch protection and signed tags.
 - [x] `python tools/validate.py --release` passes (2026-12-03).
 
