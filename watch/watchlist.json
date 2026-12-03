@@ -124,6 +124,14 @@
       "url": "https://www.cyber.gov.au/ism",
       "kind": "manual",
       "note": "cyber.gov.au does not answer scripted requests. The ISM is released quarterly; check in a browser for a release after December 2026 (its URL would be /ism/2027-03 or later)."
+    },
+    {
+      "id": "eu-pqc-roadmap-pdf",
+      "source": "eu-pqc-roadmap",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+      "kind": "sha256",
+      "expect": "e76b0ea3abe5606e71d49c154a2fe1422413b5c31d0cc8dbf87a74263ead00ea",
+      "note": "Later parts of the roadmap, with technical recommendations, are planned; check the EU digital-strategy library page for them."
     }
   ]
 }

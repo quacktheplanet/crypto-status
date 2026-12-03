@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "0.1",
+  "id": "eu-pqc-roadmap",
+  "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1 (EU NIS Cooperation Group)",
+  "publisher": "NIS Cooperation Group PQC work stream (EU Member States, supported by the European Commission)",
+  "version": "1.1",
+  "published": "2025-06-23",
+  "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+  "scope": "eu-member-states",
+  "scopeNote": "A recommended timeline for EU Member States, aimed at public administrations and critical infrastructure, notably entities under NIS2. Sets milestones, not statuses for individual algorithms; no detailed technical recommendations yet. It recommends standardised hybrids where feasible and says quantum-vulnerable public-key mechanisms should not be used stand-alone after the end of 2030 for high-risk use cases and after the end of 2035 for medium-risk ones; those depend on a use case's risk class, so they are not recorded as algorithm positions.",
+  "summary": "By the end of 2026: national PQC transition roadmaps and first steps in every Member State. By the end of 2030: high-risk use cases migrated, quantum-safe software and firmware upgrades on by default. By the end of 2035: medium-risk use cases migrated, low-risk as far as feasible.",
+  "verification": "primary",
+  "verificationNote": "Read from the official PDF (Part 1, version 1.1, dated 11.06.2025, published 2025-06-23; 17 pages) through text extraction on 2026-12-03, sections 1-5. The NIS Cooperation Group FAQ of 15.04.2026 repeats the same dates.",
+  "milestones": [
+    {
+      "date": "2026-12-31",
+      "description": "By 31.12.2026: every Member State has implemented the First Steps and an initial national PQC transition roadmap, and has started planning and pilots for high- and medium-risk use cases.",
+      "verification": "primary",
+      "reference": "https://ec.europa.eu/newsroom/dae/redirection/document/117507"
+    },
+    {
+      "date": "2030-12-31",
+      "description": "By 31.12.2030: the PQC transition of high-risk use cases is complete, Next Steps are implemented, and quantum-safe software and firmware upgrades are enabled by default.",
+      "verification": "primary",
+      "reference": "https://ec.europa.eu/newsroom/dae/redirection/document/117507"
+    },
+    {
+      "date": "2035-12-31",
+      "description": "By 31.12.2035: the PQC transition of medium-risk use cases is complete, and of low-risk use cases as far as feasible.",
+      "verification": "primary",
+      "reference": "https://ec.europa.eu/newsroom/dae/redirection/document/117507"
+    }
+  ]
+}
