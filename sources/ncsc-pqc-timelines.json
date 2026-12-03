@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ncsc-pqc-timelines",
+  "title": "Timelines for migration to post-quantum cryptography (NCSC guidance)",
+  "publisher": "National Cyber Security Centre (NCSC), United Kingdom",
+  "version": "1.0",
+  "published": "2025-03-20",
+  "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+  "scope": "uk-ncsc-guidance",
+  "scopeNote": "Indicative target dates for UK industry, government and regulators, aimed mainly at large organisations, critical national infrastructure and bespoke IT. Sets milestones for organisations, not statuses for individual algorithms.",
+  "summary": "By 2028: define goals, complete discovery, build an initial plan. By 2031: complete the highest-priority migrations. By 2035: complete migration to PQC of all systems, services and products.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official web page (version 1.0, published 2025-03-20) on 2026-12-03. The page writes 'By 2028', 'By 2031', 'By 2035'; milestone dates use 1 January of each year because NCSC's CEO, in a 2026-12-02 statement, gave the 2031 milestone as 1st January 2031.",
+  "milestones": [
+    {
+      "date": "2028-01-01",
+      "description": "By 2028: define migration goals, carry out a full discovery exercise, and build an initial migration plan.",
+      "verification": "primary",
+      "reference": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    },
+    {
+      "date": "2031-01-01",
+      "description": "By 2031: carry out the early, highest-priority PQC migration activities and refine the roadmap for completing migration.",
+      "verification": "primary",
+      "reference": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    },
+    {
+      "date": "2035-01-01",
+      "description": "By 2035: complete migration to PQC of all systems, services and products, with a small tail of rarely used technologies that may take longer.",
+      "verification": "primary",
+      "reference": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    }
+  ]
+}

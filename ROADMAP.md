@@ -40,7 +40,8 @@
   Brainpool curves, ECGDSA, TLS versions or cipher suites. BSI says it will recommend
   SecP256r1MLKEM768 and SecP384r1MLKEM1024 once their RFC is out; the watcher covers its
   next edition.
-- United Kingdom, NCSC post-quantum migration timelines and TLS profiles.
+- [x] United Kingdom, NCSC: PQC white paper, migration timelines, TLS guidance (added 2026-12-03).
+  Open: NCSC's cryptographic agility blog (2026-12-03) is a blog post, not guidance.
 - France, ANSSI; Canada, CCCS; Australia, ASD ISM cryptography controls.
 - EU coordinated post-quantum roadmap.
 

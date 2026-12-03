@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ncsc-pqc-next-steps",
+  "title": "Next steps in preparing for post-quantum cryptography (NCSC white paper)",
+  "publisher": "National Cyber Security Centre (NCSC), United Kingdom",
+  "version": "2.0",
+  "published": "2024-08-14",
+  "url": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+  "scope": "uk-ncsc-guidance",
+  "scopeNote": "Guidance for UK system and risk owners in enterprise, public sector and critical national infrastructure; written to cover personal, enterprise and OFFICIAL-tier government information.",
+  "summary": "Recommends ML-KEM and ML-DSA for general use (ML-KEM-768 and ML-DSA-65 for most cases, all parameter sets acceptable), and SLH-DSA, LMS and XMSS for uses such as firmware and software signing. AES with 128-bit keys or more and hashes such as SHA-256 can continue to be used. Hybrids, if chosen, are an interim measure.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official web page (version 2.0, published 2024-08-14, originally November 2023) on 2026-12-03. On 2026-12-01 NCSC's CTO stated publicly that its PQC advice remains unchanged."
+}

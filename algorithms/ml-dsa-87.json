@@ -41,6 +41,14 @@
       "locator": "Sec. 5.3.4; Sec. 5.3.4.2, Table 5.7",
       "verification": "primary",
       "scope": "hybrid with a classical signature"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; the highest level may suit long-lived keys such as a root of trust.",
+      "locator": "Choosing algorithms and parameters for your use cases",
+      "verification": "primary"
     }
   ]
 }

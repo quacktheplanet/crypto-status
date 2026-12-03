@@ -61,6 +61,30 @@
       "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_v2.2.PDF",
       "kind": "manual",
       "note": "media.defense.gov refuses scripted requests. Check for a FAQ version after 2.2 in a browser."
+    },
+    {
+      "id": "ncsc-pqc-next-steps-version",
+      "source": "ncsc-pqc-next-steps",
+      "url": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+      "kind": "pattern",
+      "pattern": ">Version</h4>\\s*([0-9.]+)<",
+      "expect": "2.0"
+    },
+    {
+      "id": "ncsc-pqc-timelines-version",
+      "source": "ncsc-pqc-timelines",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      "kind": "pattern",
+      "pattern": ">Version</h4>\\s*([0-9.]+)<",
+      "expect": "1.0"
+    },
+    {
+      "id": "ncsc-tls-guidance-version",
+      "source": "ncsc-tls-guidance",
+      "url": "https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data",
+      "kind": "pattern",
+      "pattern": ">Version</h4>\\s*([0-9.]+)<",
+      "expect": "1.2"
     }
   ]
 }

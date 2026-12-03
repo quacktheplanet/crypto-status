@@ -39,6 +39,14 @@
       "statement": "Only ML-KEM-768 and ML-KEM-1024 (NIST categories 3 and 5) are recommended.",
       "locator": "Sec. 2.4.3, Table 2.7",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "All ML-KEM parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters, such as constrained devices.",
+      "locator": "Choosing algorithms and parameters for your use cases",
+      "verification": "primary"
     }
   ]
 }

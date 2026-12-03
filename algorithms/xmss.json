@@ -41,6 +41,15 @@
       "locator": "Sec. 5.3.4.3, Table 5.8",
       "verification": "primary",
       "scope": "where state management is guaranteed, e.g. software and firmware updates"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Recommended for use cases such as signing firmware and software, and only where state can be managed in a trusted manner for the lifetime of the key.",
+      "locator": "Choosing algorithms and parameters; Hash-based signatures",
+      "verification": "primary",
+      "scope": "firmware/software signing with trusted state management"
     }
   ]
 }

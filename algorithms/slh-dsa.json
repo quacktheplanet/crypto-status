@@ -38,6 +38,15 @@
       "locator": "Sec. 5.3.4; Sec. 5.3.4.1, Table 5.6",
       "verification": "primary",
       "scope": "192- and 256-bit parameter sets, hedged variant"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Recommended for use cases such as signing firmware and software; not for general use (large, slow signatures). A more robust choice than LMS/XMSS where state cannot be managed.",
+      "locator": "Choosing algorithms and parameters; Hash-based signatures",
+      "verification": "primary",
+      "scope": "use cases such as signing firmware and software"
     }
   ],
   "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."

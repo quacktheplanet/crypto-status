@@ -40,6 +40,14 @@
       "statement": "Recommended hash function (Table 4.1).",
       "locator": "Sec. 4, Table 4.1",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Hash functions such as SHA-256 are not significantly affected by quantum computers and can continue to be used.",
+      "locator": "Understanding the threat",
+      "verification": "primary"
     }
   ]
 }
