@@ -35,5 +35,5 @@
       "verification": "primary"
     }
   ],
-  "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4587 (0x11EB), IANA Recommended: N. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here."
+  "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4587 (0x11EB), IANA Recommended: N. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
 }

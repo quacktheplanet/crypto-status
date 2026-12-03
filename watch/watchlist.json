@@ -24,6 +24,22 @@
       "expect": "2026-01"
     },
     {
+      "id": "bsi-tr-02102-2-pdf",
+      "source": "bsi-tr-02102-2",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-2.pdf?__blob=publicationFile",
+      "kind": "sha256",
+      "expect": "a7f55c3403d45719287415d2698bf51e629aafe841e2e9867e8afe8749d238e5"
+    },
+    {
+      "id": "bsi-tr-02102-2-version",
+      "source": "bsi-tr-02102-2",
+      "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html",
+      "kind": "pattern",
+      "pattern": "TR-02102-2 &#034;[^&]*&#034; Version: (\\d{4}-\\d{2})",
+      "expect": "2026-01",
+      "note": "BSI said it will add SecP256r1MLKEM768 and SecP384r1MLKEM1024 once their RFC is adopted (RFC 10024 now is). A new edition likely does that."
+    },
+    {
       "id": "cnsa2-tls-profile-draft",
       "source": "nsa-cnsa-2.0",
       "url": "https://datatracker.ietf.org/api/v1/doc/document/draft-becker-cnsa2-tls-profile/?format=json",

@@ -72,6 +72,15 @@
       "statement": "Below the recommended minimum modulus of 3000 bits, for both encryption/key transport and signatures.",
       "locator": "Sec. 2.3.2; Sec. 5.3.1; Table 2.2",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-2",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "Below the 3000-bit minimum for RSA keys in the TLS handshake.",
+      "locator": "Sec. 3.6.1, Table 14",
+      "scope": "TLS",
+      "verification": "primary"
     }
   ]
 }

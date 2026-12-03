@@ -104,6 +104,25 @@
       "scope": "signatures",
       "start": "2036-01-01",
       "asWritten": "only recommended until the end of 2035"
+    },
+    {
+      "source": "bsi-tr-02102-2",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "RSA-PSS signature schemes (rsa_pss_rsae_*, rsa_pss_pss_*) are recommended for TLS 1.3 with no end date (2032+), with keys of at least 3000 bits.",
+      "locator": "Sec. 3.4.3, Tables 11-12; Sec. 3.6.1, Table 14",
+      "scope": "TLS signatures, PSS padding",
+      "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-2",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Signatures with PKCS #1 v1.5 padding (TLS 1.2 'rsa', TLS 1.3 rsa_pkcs1_*) were recommended only up to 2025.",
+      "locator": "Sec. 3.3.3, Table 7 and note; Sec. 3.4.3, Table 12 and note",
+      "scope": "TLS signatures, PKCS #1 v1.5 padding",
+      "verification": "primary",
+      "quote": "recommended only up to 2025, because they use the PKCS #1 v1.5 padding scheme"
     }
   ]
 }

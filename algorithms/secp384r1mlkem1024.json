@@ -45,5 +45,5 @@
       "verification": "primary"
     }
   ],
-  "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4589 (0x11ED), IANA Recommended: N. NSA's draft CNSA 2.0 TLS profile (draft-becker-cnsa2-tls-profile-06, an Internet-Draft, not recorded as a source) specifies pure ML-KEM-1024 (0x0202) for CNSA-compliant TLS."
+  "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4589 (0x11ED), IANA Recommended: N. NSA's draft CNSA 2.0 TLS profile (draft-becker-cnsa2-tls-profile-06, an Internet-Draft, not recorded as a source) specifies pure ML-KEM-1024 (0x0202) for CNSA-compliant TLS. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
 }

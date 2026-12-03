@@ -35,9 +35,11 @@
 
 ## Next sources
 
-- [x] Germany, BSI TR-02102-1 version 2026-01 (added 2026-12-03). Open: TR-02102-2 (TLS),
-  which may differ on NIST curves and X25519 in TLS; FrodoKEM, Classic McEliece, Brainpool
-  and ECGDSA have no records yet.
+- [x] Germany, BSI TR-02102-1 and TR-02102-2 (TLS), both version 2026-01 (added 2026-12-03).
+  Open: TR-02102-3 (IPsec) and -4 (SSH); no records yet for FrodoKEM, Classic McEliece,
+  Brainpool curves, ECGDSA, TLS versions or cipher suites. BSI says it will recommend
+  SecP256r1MLKEM768 and SecP384r1MLKEM1024 once their RFC is out; the watcher covers its
+  next edition.
 - United Kingdom, NCSC post-quantum migration timelines and TLS profiles.
 - France, ANSSI; Canada, CCCS; Australia, ASD ISM cryptography controls.
 - EU coordinated post-quantum roadmap.
