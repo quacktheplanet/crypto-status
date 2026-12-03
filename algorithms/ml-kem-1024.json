@@ -31,6 +31,15 @@
       "statement": "Approved in FIPS 203 (category 5).",
       "locator": "Sec. 4.1.2, Table 5",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Recommended (Table 2.7), but only in hybrid use with a classical mechanism, combined with CatKDF or KeyCombine.",
+      "locator": "Sec. 2.2; Sec. 2.4.3, Table 2.7",
+      "verification": "primary",
+      "scope": "hybrid with a classical key agreement"
     }
   ]
 }

@@ -9,7 +9,7 @@
   "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
   "scope": "nist-standards",
   "scopeNote": "Status under NIST standards and guidelines, which bind U.S. federal agencies and FIPS 140 validation and are widely adopted beyond them.",
-  "summary": "Every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035, whatever the key size. Approves ML-KEM, ML-DSA, SLH-DSA, LMS and XMSS. Plans no transition away from AES or SHA-2/SHA-3. Allows hybrids as a temporary measure.",
+  "summary": "Every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035, whatever the key size. Approves ML-KEM, ML-DSA, SLH-DSA, LMS and XMSS. Sets no transition date for AES or for SHA-2/SHA-3 at 128 bits and above; its few 112-bit symmetric standards are disallowed in 2030. Allows hybrids as a temporary measure.",
   "verification": "primary",
   "verificationNote": "Read from the official PDF (34 pages, cover date October 2026; approved by the NIST Editorial Review Board 2026-10-21). Tables 1 to 8 checked by eye on 2026-12-03, including Table 4's RSA key-establishment row (SP 800-56B, at least 112 bits, deprecated after 2030, disallowed after 2035), which automated extraction had not rendered cleanly. Publication date 2026-10-27 per the Cloud Security Alliance research note on the final release; the PDF itself gives only the month.",
   "secondaryReferences": [

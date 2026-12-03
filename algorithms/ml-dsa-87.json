@@ -32,6 +32,15 @@
       "statement": "Approved in FIPS 204 (category 5).",
       "locator": "Sec. 4.1.1, Table 3",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Recommended in the hedged variant (Table 5.7), but quantum-safe signatures only in combination with a classical signature.",
+      "locator": "Sec. 5.3.4; Sec. 5.3.4.2, Table 5.7",
+      "verification": "primary",
+      "scope": "hybrid with a classical signature"
     }
   ]
 }

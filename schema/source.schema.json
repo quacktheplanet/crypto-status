@@ -16,7 +16,7 @@
     "published": { "type": "string", "format": "date" },
     "url": { "type": "string", "format": "uri", "pattern": "^https://" },
     "scope": {
-      "enum": ["us-national-security-systems", "nist-standards"],
+      "enum": ["us-national-security-systems", "nist-standards", "bsi-recommendations"],
       "description": "Who the document binds. The list grows when a new authority is added."
     },
     "scopeNote": { "type": "string" },

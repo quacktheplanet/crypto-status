@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "bsi-tr-02102-1",
+  "title": "Cryptographic Mechanisms: Recommendations and Key Lengths (BSI TR-02102-1)",
+  "publisher": "Federal Office for Information Security (BSI), Germany",
+  "documentNumber": "BSI TR-02102-1",
+  "version": "2026-01",
+  "published": "2026-01-23",
+  "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile",
+  "scope": "bsi-recommendations",
+  "scopeNote": "Recommendations, not requirements, addressed mainly to developers of new cryptographic systems from 2026 on, with predictions limited to the end of 2032. BSI states that mechanisms it does not list are not necessarily insecure, so 'not-approved' here means 'not on BSI's recommended list'. TLS, IPsec and SSH are covered by the separate TR-02102-2/-3/-4.",
+  "summary": "Recommends 3000-bit RSA and DH and 250-bit EC (Brainpool curves) for classical schemes, but sole use of classical key agreement only until the end of 2031 and classical signatures only until the end of 2035. Post-quantum: ML-KEM-768/1024, FrodoKEM and Classic McEliece for key agreement, and ML-DSA-65/87, all only in hybrid use; SLH-DSA (category 3/5 sets), LMS/HSS and XMSS/XMSS^MT, which may be used alone. AES-128/192/256; SHA-2 and SHA-3 at 256 bits and above; never SHA-1.",
+  "verification": "primary",
+  "verificationNote": "Read from the official English PDF, Version 2026-01 (As of January 23, 2026; 92 pages) through text extraction on 2026-12-03. Chapters 1 to 5 and Annex B.3 read in full; chapters 6 to 8 and the other annexes not used for any position."
+}

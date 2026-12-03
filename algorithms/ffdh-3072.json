@@ -54,6 +54,25 @@
       "statement": "Listed in Table 4 (finite field DH and MQV, SP 800-56A) as quantum-vulnerable. Disallowed after 2035.",
       "locator": "Sec. 4.1.2, Table 4",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "approved",
+      "basis": "list-membership",
+      "statement": "Meets the 3000-bit minimum. Sole use of classical key agreement is recommended only until the end of 2031.",
+      "locator": "Sec. 2.1; Sec. 2.3; Table 2.2",
+      "verification": "primary",
+      "scope": "sole use, until the end of 2031"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "From 2032, classical Diffie-Hellman is recommended only in hybrid use, combined with a quantum-safe KEM and a recommended key derivation.",
+      "locator": "Sec. 2.3",
+      "verification": "primary",
+      "start": "2032-01-01",
+      "asWritten": "only recommended until the end of 2031"
     }
   ]
 }

@@ -32,6 +32,14 @@
       "statement": "Table 6 lists AES-256 at category 5, with no transition date. Sec. 4.1.3 says NIST-approved symmetric primitives of at least 128 bits classical security are believed to meet category 1 or higher.",
       "locator": "Sec. 4.1.3, Table 6",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended block cipher (Table 3.1). For data needing long-term confidentiality, BSI suggests the strongest recommended mechanisms, for example AES-256.",
+      "locator": "Sec. 1.2; Sec. 3.1, Table 3.1",
+      "verification": "primary"
     }
   ]
 }

@@ -64,6 +64,46 @@
       "statement": "Listed as quantum-vulnerable in Table 2 (RSA signatures, FIPS 186) and Table 4 (RSA key establishment, SP 800-56B), at 112 bits of classical security and above. Disallowed after 2035.",
       "locator": "Sec. 4.1.1, Table 2; Sec. 4.1.2, Table 4",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "approved",
+      "basis": "list-membership",
+      "statement": "Meets the 3000-bit minimum. For key exchange, sole use is recommended only until the end of 2031.",
+      "locator": "Sec. 2.3.2; Table 2.2",
+      "verification": "primary",
+      "scope": "key exchange"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "From 2032, RSA key exchange is recommended only combined with a quantum-safe KEM.",
+      "locator": "Sec. 2.3; Sec. 5.3.1",
+      "verification": "primary",
+      "scope": "key exchange, hybrid with a quantum-safe KEM",
+      "start": "2032-01-01",
+      "asWritten": "only recommended until the end of 2031"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "approved",
+      "basis": "list-membership",
+      "statement": "Meets the 3000-bit minimum for signatures (EMSA-PSS or DS 2/3 padding). Classical signatures are recommended only until the end of 2035.",
+      "locator": "Sec. 5.3.1; Sec. 2.1",
+      "verification": "primary",
+      "scope": "signatures"
+    },
+    {
+      "source": "bsi-tr-02102-1",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Classical signature mechanisms are recommended only until the end of 2035, following the EU roadmap.",
+      "locator": "Sec. 2.1; Sec. 5.3.1",
+      "verification": "primary",
+      "scope": "signatures",
+      "start": "2036-01-01",
+      "asWritten": "only recommended until the end of 2035"
     }
   ]
 }

@@ -64,6 +64,16 @@ class Dates(unittest.TestCase):
             self.assertEqual(self.nist(alg_id, "2040-01-01")["scheduled"], [], alg_id)
 
 
+    def bsi(self, alg_id, on):
+        return headline(positions_as_of(ALGS[alg_id], date.fromisoformat(on), SOURCES)["bsi-tr-02102-1"]["inForce"])
+
+    def test_bsi_end_of_recommendation_dates(self):
+        self.assertEqual(self.bsi("ffdh-3072", "2031-12-31"), "approved")
+        self.assertEqual(self.bsi("ffdh-3072", "2032-01-01"), "restricted")
+        self.assertEqual(self.bsi("dsa", "2029-12-31"), "approved")
+        self.assertEqual(self.bsi("dsa", "2030-01-01"), "not-approved")
+
+
 class Content(unittest.TestCase):
     def test_flagged_is_never_recorded_as_broken(self):
         # The registry records guidance, not cryptanalysis rumours. A flag must say so.
