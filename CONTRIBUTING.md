@@ -38,7 +38,7 @@ source distinguishes its parameter sets.
 Give it the `aliases` scanners and config files actually use (`secp256r1`, `ES256`,
 `ssh-ed25519`). Aliases may repeat across records when one name covers several uses.
 
-## Before going public
+## Before a release
 
-`python tools/validate.py --release` must pass. Today it fails on purpose: the NSA
-advisory's positions are `secondary`.
+`python tools/validate.py --release` must pass: every position, source and milestone
+checked against its official document, none left `secondary`.

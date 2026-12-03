@@ -22,9 +22,8 @@ When an authority publishes guidance in response, that guidance can be recorded 
 
 ## Integrity
 
-Tools may act on this feed, so a wrong or tampered entry does real harm. Before the
-repository goes public, `main` will require pull requests with review, and tagged
-releases will be signed. If you believe an entry is wrong, open an issue with the
+Tools may act on this feed, so a wrong or tampered entry does real harm. Changes to `main`
+go through pull requests that must pass validation, and releases are tagged. If you believe an entry is wrong, open an issue with the
 document and locator that contradicts it.
 
 ## What this registry is not

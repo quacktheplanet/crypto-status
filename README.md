@@ -1,9 +1,9 @@
 # crypto-status
 
-**Status: early experiment, private. 3 sources, 31 algorithms, 92 positions. Positions from
-the NSA advisory are marked `secondary` until someone reads the official PDF and confirms
-them; `python tools/validate.py --release` fails until they are. Read
-[ROADMAP.md](ROADMAP.md) before relying on any of it.**
+**Status: early, v0.1.0. 3 sources, 31 algorithms, 92 positions, each checked against the
+official document it cites (CNSS Policy 15 itself is read through NSA's CNSA 2.0 FAQ; see
+[ROADMAP.md](ROADMAP.md)). Maintained by one person. Corrections and new sources are
+welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.**
 
 ## In plain terms
 
@@ -44,9 +44,9 @@ python tools/status.py P-256
 ```
 ECDSA on P-256  (ecdsa-p256, quantum-vulnerable)  as of 2026-12-03
   Immediate Actions to Push Toward Post-Quantum (applies to U.S. National Security Systems)
-    now:   FLAGGED [secondary - unconfirmed]
+    now:   FLAGGED
   Commercial National Security Algorithm Suite 2.0 (CNSA 2.0) (applies to U.S. National Security Systems)
-    now:   NOT-APPROVED [excerpt]
+    now:   NOT-APPROVED
   Transition to Post-Quantum Cryptography Standards (NIST IR 8547) (applies under NIST standards)
     now:   no position recorded
     later: DEPRECATED from 2031-01-01 ('Deprecated after 2030')
