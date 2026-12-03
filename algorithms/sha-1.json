@@ -60,6 +60,15 @@
       "statement": "Does not conform: it fails the 256-bit digest rule and the collision-resistance rule.",
       "locator": "Sec. 2.1.4, RègleHachage.1-2 (non-conforming examples)",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "No longer recommended. Must not be used for signatures or anything needing collision resistance, and should be phased out of HMAC, KDF and RBG use.",
+      "locator": "Sec. 7.1",
+      "verification": "primary",
+      "quote": "must not be used with digital signature schemes or with any applications that require collision resistance"
     }
   ]
 }

@@ -57,6 +57,14 @@
       "statement": "Conforms to the rules (128-bit minimum key and block). Does not meet the post-quantum recommendation of keys of at least 192 bits.",
       "locator": "Sec. 2.1.1, RègleTailleCléSym/RecoPQTailleCléSym; Sec. 2.1.2.1, RèglePrimChiffBloc/RecoPQPrimChiffBloc",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended (AES with 128-, 192- or 256-bit keys).",
+      "locator": "Sec. 3.1",
+      "verification": "primary"
     }
   ]
 }

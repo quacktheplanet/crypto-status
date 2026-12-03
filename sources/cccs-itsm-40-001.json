@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.1",
+  "id": "cccs-itsm-40-001",
+  "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (CCCS ITSM.40.001)",
+  "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
+  "documentNumber": "ITSM.40.001",
+  "version": "1",
+  "published": "2025-06-23",
+  "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+  "scope": "ca-cccs-guidance",
+  "scopeNote": "Milestones for federal departments and agencies migrating non-classified IT systems. Sets milestones, not statuses for individual algorithms; the algorithm list is ITSP.40.111.",
+  "summary": "April 2026: initial departmental PQC migration plan, then annual progress reports. End of 2031: high-priority systems migrated. End of 2035: remaining systems migrated. Completion means quantum-vulnerable algorithms are disabled, isolated or tunnelled.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official web page (first release, effective 2025-06-23) on 2026-12-03.",
+  "milestones": [
+    {
+      "date": "2026-04-01",
+      "description": "April 2026: each federal department develops an initial PQC migration plan, and reports progress annually from then on.",
+      "verification": "primary",
+      "reference": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+    },
+    {
+      "date": "2031-12-31",
+      "description": "End of 2031: PQC migration of high-priority systems complete, meaning quantum-vulnerable algorithms are disabled, isolated or tunnelled.",
+      "verification": "primary",
+      "reference": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+    },
+    {
+      "date": "2035-12-31",
+      "description": "End of 2035: PQC migration of the remaining systems complete.",
+      "verification": "primary",
+      "reference": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+    }
+  ]
+}

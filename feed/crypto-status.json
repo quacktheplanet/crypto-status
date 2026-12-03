@@ -59,6 +59,56 @@
     },
     {
       "schemaVersion": "0.1",
+      "id": "cccs-itsm-40-001",
+      "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (CCCS ITSM.40.001)",
+      "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
+      "documentNumber": "ITSM.40.001",
+      "version": "1",
+      "published": "2025-06-23",
+      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+      "scope": "ca-cccs-guidance",
+      "scopeNote": "Milestones for federal departments and agencies migrating non-classified IT systems. Sets milestones, not statuses for individual algorithms; the algorithm list is ITSP.40.111.",
+      "summary": "April 2026: initial departmental PQC migration plan, then annual progress reports. End of 2031: high-priority systems migrated. End of 2035: remaining systems migrated. Completion means quantum-vulnerable algorithms are disabled, isolated or tunnelled.",
+      "verification": "primary",
+      "verificationNote": "Read in full from the official web page (first release, effective 2025-06-23) on 2026-12-03.",
+      "milestones": [
+        {
+          "date": "2026-04-01",
+          "description": "April 2026: each federal department develops an initial PQC migration plan, and reports progress annually from then on.",
+          "verification": "primary",
+          "reference": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+        },
+        {
+          "date": "2031-12-31",
+          "description": "End of 2031: PQC migration of high-priority systems complete, meaning quantum-vulnerable algorithms are disabled, isolated or tunnelled.",
+          "verification": "primary",
+          "reference": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+        },
+        {
+          "date": "2035-12-31",
+          "description": "End of 2035: PQC migration of the remaining systems complete.",
+          "verification": "primary",
+          "reference": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "cccs-itsp-40-111",
+      "title": "Cryptographic algorithms for UNCLASSIFIED, PROTECTED A, and PROTECTED B information (CCCS ITSP.40.111)",
+      "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
+      "documentNumber": "ITSP.40.111",
+      "version": "5",
+      "published": "2026-05-29",
+      "url": "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111",
+      "scope": "ca-cccs-guidance",
+      "scopeNote": "Recommended algorithms for Government of Canada UNCLASSIFIED, PROTECTED A and PROTECTED B information (medium injury), also offered to any organisation. 'Phase out by the end of YEAR' is recorded as a status starting 1 January of the next year. Protocol configurations, including hybrid TLS groups, are in the separate ITSP.40.062, not recorded here.",
+      "summary": "Recommends AES, SHA-2, SHA-3, RSA/FFC at 2048 bits rising to 3072 by the end of 2030, NIST P-curves, EdDSA on Edwards25519/448, ML-KEM and ML-DSA at every parameter set, and SLH-DSA; stateful hash-based signatures only with managed state. Version 5 adds phase-out by the end of 2035 for every quantum-vulnerable key establishment and signature scheme used without a post-quantum scheme. DSA ends in 2030; SHA-1 no longer recommended.",
+      "verification": "primary",
+      "verificationNote": "Read in full from the official web page (version 5, effective 2026-05-29) on 2026-12-03."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "ncsc-pqc-next-steps",
       "title": "Next steps in preparing for post-quantum cryptography (NCSC white paper)",
       "publisher": "National Cyber Security Centre (NCSC), United Kingdom",
@@ -254,6 +304,14 @@
           "statement": "Conforms to the rules (128-bit minimum key and block). Does not meet the post-quantum recommendation of keys of at least 192 bits.",
           "locator": "Sec. 2.1.1, RègleTailleCléSym/RecoPQTailleCléSym; Sec. 2.1.2.1, RèglePrimChiffBloc/RecoPQPrimChiffBloc",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended (AES with 128-, 192- or 256-bit keys).",
+          "locator": "Sec. 3.1",
+          "verification": "primary"
         }
       ]
     },
@@ -314,6 +372,14 @@
           "basis": "explicit",
           "statement": "Conforms to the rules and to the post-quantum recommendations.",
           "locator": "Sec. 2.1.1; Sec. 2.1.2.1",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended (AES with 128-, 192- or 256-bit keys).",
+          "locator": "Sec. 3.1",
           "verification": "primary"
         }
       ]
@@ -389,6 +455,24 @@
           "verification": "primary",
           "start": "2030-01-01",
           "asWritten": "recommended only up to 2029"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "No longer recommended for new applications; existing applications must use a field size of at least 2048 bits.",
+          "locator": "Sec. 6.2",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "DSA should be phased out by the end of 2030.",
+          "locator": "Sec. 6.2",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "should be phased out by the end of 2030"
         }
       ],
       "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
@@ -507,6 +591,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "P-256 is a recommended curve for ECC CDH/MQV key agreement (SP 800-56A, SP 800-186).",
+          "locator": "Sec. 5.3",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of ECC CDH and ECC MQV without a post-quantum key establishment scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 5.3",
+          "verification": "primary",
+          "scope": "combined with a post-quantum key establishment scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -630,6 +733,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "P-384 is a recommended curve for ECC CDH/MQV key agreement (SP 800-56A, SP 800-186).",
+          "locator": "Sec. 5.3",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of ECC CDH and ECC MQV without a post-quantum key establishment scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 5.3",
+          "verification": "primary",
+          "scope": "combined with a post-quantum key establishment scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -736,6 +858,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "P-521 is a recommended curve for ECC CDH/MQV key agreement (SP 800-56A, SP 800-186).",
+          "locator": "Sec. 5.3",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of ECC CDH and ECC MQV without a post-quantum key establishment scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 5.3",
+          "verification": "primary",
+          "scope": "combined with a post-quantum key establishment scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ],
       "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
@@ -843,6 +984,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA and deterministic ECDSA (FIPS 186-5) on P-256 are recommended.",
+          "locator": "Sec. 6.3",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of ECDSA without a post-quantum digital signature scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 6.3",
+          "verification": "primary",
+          "scope": "combined with a post-quantum digital signature scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -957,6 +1117,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA and deterministic ECDSA (FIPS 186-5) on P-384 are recommended.",
+          "locator": "Sec. 6.3",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of ECDSA without a post-quantum digital signature scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 6.3",
+          "verification": "primary",
+          "scope": "combined with a post-quantum digital signature scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -1053,6 +1232,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA and deterministic ECDSA (FIPS 186-5) on P-521 are recommended.",
+          "locator": "Sec. 6.3",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of ECDSA without a post-quantum digital signature scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 6.3",
+          "verification": "primary",
+          "scope": "combined with a post-quantum digital signature scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -1129,6 +1327,25 @@
           "locator": "Sec. 3.4.3, Tables 11-12",
           "scope": "TLS",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "EdDSA (FIPS 186-5) on Edwards25519 is recommended; the prehash HashEdDSA is not.",
+          "locator": "Sec. 6.4",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of EdDSA without a post-quantum digital signature scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 6.4",
+          "verification": "primary",
+          "scope": "combined with a post-quantum digital signature scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -1205,6 +1422,25 @@
           "locator": "Sec. 3.4.3, Tables 11-12",
           "scope": "TLS",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "EdDSA (FIPS 186-5) on Edwards448 is recommended; the prehash HashEdDSA is not.",
+          "locator": "Sec. 6.4",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of EdDSA without a post-quantum digital signature scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 6.4",
+          "verification": "primary",
+          "scope": "combined with a post-quantum digital signature scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -1309,6 +1545,24 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "Pour une utilisation à partir de l'année 2031, la taille minimale"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended FFC DH/MQV key agreement (SP 800-56A) with a field size of at least 2048 bits.",
+          "locator": "Sec. 5.2",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "The FFC field size should be increased to at least 3072 bits by the end of 2030.",
+          "locator": "Sec. 5.2",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "should be increased to at least 3072 bits by the end of 2030"
         }
       ]
     },
@@ -1437,6 +1691,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended FFC DH/MQV key agreement (SP 800-56A).",
+          "locator": "Sec. 5.2",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of FFC DH and FFC MQV without a post-quantum key establishment scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 5.2",
+          "verification": "primary",
+          "scope": "combined with a post-quantum key establishment scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -1492,6 +1765,15 @@
           "locator": "Choosing algorithms and parameters; Hash-based signatures",
           "verification": "primary",
           "scope": "firmware/software signing with trusted state management"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "LMS and HSS (SP 800-208) may still be used, but only when the signer need not produce signatures rapidly and can protect and manage private-key state; ML-DSA and SLH-DSA suit most situations.",
+          "locator": "Sec. 6.7",
+          "verification": "primary",
+          "scope": "signer can manage state and need not sign rapidly"
         }
       ],
       "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."
@@ -1555,6 +1837,14 @@
           "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (examples)",
           "verification": "primary",
           "scope": "hybrid with a classical signature"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
+          "locator": "Sec. 6.5",
+          "verification": "primary"
         }
       ],
       "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."
@@ -1618,6 +1908,14 @@
           "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (examples)",
           "verification": "primary",
           "scope": "hybrid with a classical signature"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
+          "locator": "Sec. 6.5",
+          "verification": "primary"
         }
       ]
     },
@@ -1681,6 +1979,14 @@
           "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (examples)",
           "verification": "primary",
           "scope": "hybrid with a classical signature"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
+          "locator": "Sec. 6.5",
+          "verification": "primary"
         }
       ]
     },
@@ -1752,6 +2058,14 @@
           "locator": "Sec. 2.2.2 (non-conforming example); Sec. 2.2, RègleSécuAsym; Sec. 2.2.1.3",
           "verification": "primary",
           "scope": "hybrid with a classical mechanism"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
+          "locator": "Sec. 5.4",
+          "verification": "primary"
         }
       ]
     },
@@ -1813,6 +2127,14 @@
           "locator": "Sec. 2.2.2 (conforming and non-conforming examples); Sec. 2.2, RègleSécuAsym",
           "verification": "primary",
           "scope": "hybrid with a classical mechanism"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
+          "locator": "Sec. 5.4",
+          "verification": "primary"
         }
       ]
     },
@@ -1885,6 +2207,14 @@
           "locator": "Sec. 2.2.2 (conforming and non-conforming examples); Sec. 2.2, RègleSécuAsym",
           "verification": "primary",
           "scope": "hybrid with a classical mechanism"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
+          "locator": "Sec. 5.4",
+          "verification": "primary"
         }
       ],
       "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."
@@ -1999,6 +2329,24 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "Pour une utilisation à partir de l'année 2031, la taille minimale"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended for key transport/agreement (SP 800-56B) and signatures (PKCS1-v1.5 or PSS) with a modulus of at least 2048 bits.",
+          "locator": "Sec. 5.1; Sec. 6.1",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "The RSA modulus length should be increased to at least 3072 bits by the end of 2030.",
+          "locator": "Sec. 5.1; Sec. 6.1",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "should be increased to at least 3072 bits by the end of 2030"
         }
       ]
     },
@@ -2146,6 +2494,25 @@
           "scope": "hybrid with a post-quantum mechanism (recommendation)",
           "start": "2030-01-01",
           "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended for key transport/agreement (SP 800-56B) and signatures (PKCS1-v1.5 or PSS).",
+          "locator": "Sec. 5.1; Sec. 6.1",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Use of RSA without a post-quantum key establishment or signature scheme should be phased out by the end of 2035.",
+          "locator": "Sec. 5.1; Sec. 6.1",
+          "verification": "primary",
+          "scope": "combined with a post-quantum key establishment or signature scheme",
+          "start": "2036-01-01",
+          "asWritten": "should be phased out by the end of 2035"
         }
       ]
     },
@@ -2333,6 +2700,15 @@
           "statement": "Does not conform: it fails the 256-bit digest rule and the collision-resistance rule.",
           "locator": "Sec. 2.1.4, RègleHachage.1-2 (non-conforming examples)",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "No longer recommended. Must not be used for signatures or anything needing collision resistance, and should be phased out of HMAC, KDF and RBG use.",
+          "locator": "Sec. 7.1",
+          "verification": "primary",
+          "quote": "must not be used with digital signature schemes or with any applications that require collision resistance"
         }
       ]
     },
@@ -2394,6 +2770,14 @@
           "statement": "SHA2-256 conforms to the hash rules (digests of at least 256 bits). Does not meet the post-quantum recommendation of digests of at least 384 bits.",
           "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended (SHA-2).",
+          "locator": "Sec. 7.2",
+          "verification": "primary"
         }
       ]
     },
@@ -2446,6 +2830,14 @@
           "basis": "category",
           "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
           "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended (SHA-2).",
+          "locator": "Sec. 7.2",
           "verification": "primary"
         }
       ]
@@ -2500,6 +2892,14 @@
           "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
           "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended (SHA-2).",
+          "locator": "Sec. 7.2",
+          "verification": "primary"
         }
       ]
     },
@@ -2552,6 +2952,14 @@
           "statement": "Conforms to the hash rules and to the post-quantum recommendation.",
           "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended (SHA-3).",
+          "locator": "Sec. 7.3",
+          "verification": "primary"
         }
       ]
     },
@@ -2603,6 +3011,14 @@
           "basis": "category",
           "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
           "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended (SHA-3).",
+          "locator": "Sec. 7.3",
           "verification": "primary"
         }
       ]
@@ -2664,6 +3080,14 @@
           "statement": "Conforms to both the classical and post-quantum rules because its security rests on its hash function; it can be used as is after 2030, with hybridisation optional.",
           "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (conforming example)",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended post-quantum signature (FIPS 205), all twelve 128-, 192- and 256-bit SHA2 and SHAKE parameter sets.",
+          "locator": "Sec. 6.6",
+          "verification": "primary"
         }
       ],
       "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."
@@ -2721,6 +3145,14 @@
           "statement": "x25519 is not among the recommended TLS 1.2 or 1.3 groups (Tables 6 and 10). BSI says unlisted mechanisms are not necessarily insecure.",
           "locator": "Sec. 3.3.2, Table 6; Sec. 3.4.2, Table 10",
           "scope": "TLS",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "The recommended curves for ECC key agreement are P-224 (until 2030), P-256, P-384 and P-521; Curve25519 is not among them.",
+          "locator": "Sec. 5.3",
           "verification": "primary"
         }
       ],
@@ -2835,6 +3267,15 @@
           "locator": "Choosing algorithms and parameters; Hash-based signatures",
           "verification": "primary",
           "scope": "firmware/software signing with trusted state management"
+        },
+        {
+          "source": "cccs-itsp-40-111",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "XMSS and XMSS^MT (SP 800-208) may still be used, but only when the signer need not produce signatures rapidly and can protect and manage private-key state; ML-DSA and SLH-DSA suit most situations.",
+          "locator": "Sec. 6.7",
+          "verification": "primary",
+          "scope": "signer can manage state and need not sign rapidly"
         }
       ]
     }

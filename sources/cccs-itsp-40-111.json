@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "cccs-itsp-40-111",
+  "title": "Cryptographic algorithms for UNCLASSIFIED, PROTECTED A, and PROTECTED B information (CCCS ITSP.40.111)",
+  "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
+  "documentNumber": "ITSP.40.111",
+  "version": "5",
+  "published": "2026-05-29",
+  "url": "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111",
+  "scope": "ca-cccs-guidance",
+  "scopeNote": "Recommended algorithms for Government of Canada UNCLASSIFIED, PROTECTED A and PROTECTED B information (medium injury), also offered to any organisation. 'Phase out by the end of YEAR' is recorded as a status starting 1 January of the next year. Protocol configurations, including hybrid TLS groups, are in the separate ITSP.40.062, not recorded here.",
+  "summary": "Recommends AES, SHA-2, SHA-3, RSA/FFC at 2048 bits rising to 3072 by the end of 2030, NIST P-curves, EdDSA on Edwards25519/448, ML-KEM and ML-DSA at every parameter set, and SLH-DSA; stateful hash-based signatures only with managed state. Version 5 adds phase-out by the end of 2035 for every quantum-vulnerable key establishment and signature scheme used without a post-quantum scheme. DSA ends in 2030; SHA-1 no longer recommended.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official web page (version 5, effective 2026-05-29) on 2026-12-03."
+}

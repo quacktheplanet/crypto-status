@@ -67,6 +67,14 @@
       "locator": "Sec. 2.2.2 (conforming and non-conforming examples); Sec. 2.2, RègleSécuAsym",
       "verification": "primary",
       "scope": "hybrid with a classical mechanism"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
+      "locator": "Sec. 5.4",
+      "verification": "primary"
     }
   ],
   "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."

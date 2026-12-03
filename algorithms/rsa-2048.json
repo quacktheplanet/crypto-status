@@ -108,6 +108,24 @@
       "verification": "primary",
       "start": "2031-01-01",
       "asWritten": "Pour une utilisation à partir de l'année 2031, la taille minimale"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended for key transport/agreement (SP 800-56B) and signatures (PKCS1-v1.5 or PSS) with a modulus of at least 2048 bits.",
+      "locator": "Sec. 5.1; Sec. 6.1",
+      "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "The RSA modulus length should be increased to at least 3072 bits by the end of 2030.",
+      "locator": "Sec. 5.1; Sec. 6.1",
+      "verification": "primary",
+      "start": "2031-01-01",
+      "asWritten": "should be increased to at least 3072 bits by the end of 2030"
     }
   ]
 }

@@ -47,6 +47,14 @@
       "statement": "Conforms to the hash rules and to the post-quantum recommendation.",
       "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended (SHA-3).",
+      "locator": "Sec. 7.3",
+      "verification": "primary"
     }
   ]
 }

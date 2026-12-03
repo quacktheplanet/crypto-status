@@ -48,6 +48,14 @@
       "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
       "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended (SHA-2).",
+      "locator": "Sec. 7.2",
+      "verification": "primary"
     }
   ]
 }
