@@ -1,0 +1,37 @@
+name: watch sources
+
+# Once a day, check whether any official document behind the registry has changed,
+# and open one issue per change. It never edits the registry: a change means
+# "read this again", and the update goes through a pull request like any other.
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "watch/**"
+      - "tools/watch.py"
+      - ".github/workflows/watch.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch-sources
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check sources (report only on pull requests)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/watch.py ${{ github.event_name != 'pull_request' && '--issues' || '' }}

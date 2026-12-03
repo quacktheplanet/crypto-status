@@ -28,6 +28,11 @@
 - [x] Turn on branch protection (2026-12-03). Signed tags still open.
 - [x] `python tools/validate.py --release` passes (2026-12-03).
 
+## Keeping current
+
+- [x] Daily source watcher (GitHub Action, opens issues; added 2026-12-03). NSA documents
+  are `manual`: media.defense.gov and nsa.gov refuse scripted requests.
+
 ## Next sources
 
 - [x] Germany, BSI TR-02102-1 version 2026-01 (added 2026-12-03). Open: TR-02102-2 (TLS),
