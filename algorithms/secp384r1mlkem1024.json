@@ -60,6 +60,15 @@
       "statement": "Hybridising a classical KEM with a post-quantum KEM through a well-chosen key derivation is ANSSI's most desirable way to meet both rules; P-384 and ML-KEM-1024 are each conforming components.",
       "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.1.2; Sec. 2.2.2",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "restricted",
+      "basis": "category",
+      "statement": "ASD does not recommend post-quantum/traditional hybrids but does not prohibit them; if one is used, at least one component must be an ASD-approved algorithm (ISM-1996). ML-KEM-1024 stays approved after 2030, so this hybrid keeps an approved component.",
+      "locator": "Cryptographic algorithms: Post-quantum traditional hybrid schemes (ISM-1996)",
+      "verification": "primary",
+      "scope": "permitted, not recommended"
     }
   ],
   "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4589 (0x11ED), IANA Recommended: N. NSA's draft CNSA 2.0 TLS profile (draft-becker-cnsa2-tls-profile-06, an Internet-Draft, not recorded as a source) specifies pure ML-KEM-1024 (0x0202) for CNSA-compliant TLS. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."

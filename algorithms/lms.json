@@ -59,6 +59,14 @@
       "locator": "Sec. 6.7",
       "verification": "primary",
       "scope": "signer can manage state and need not sign rapidly"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; LMS is not among them.",
+      "locator": "Cryptographic algorithms: Context",
+      "verification": "primary"
     }
   ],
   "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."

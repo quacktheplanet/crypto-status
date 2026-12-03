@@ -120,6 +120,25 @@
       "scope": "combined with a post-quantum digital signature scheme",
       "start": "2036-01-01",
       "asWritten": "should be phased out by the end of 2035"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "ECDSA on P-256; not permitted for TOP SECRET.",
+      "locator": "Cryptographic algorithms: Using ECDSA (ISM-0475, ISM-1763, ISM-1764, ISM-1446)",
+      "verification": "primary",
+      "scope": "up to SECRET"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Taking into account projected advances in quantum computing, ECDSA will not be approved beyond 2030.",
+      "locator": "Cryptographic algorithms: Using ECDSA",
+      "verification": "primary",
+      "start": "2031-01-01",
+      "asWritten": "will not be approved beyond 2030"
     }
   ]
 }

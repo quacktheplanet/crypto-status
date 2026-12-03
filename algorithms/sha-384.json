@@ -56,6 +56,14 @@
       "statement": "Recommended (SHA-2).",
       "locator": "Sec. 7.2",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Approved and preferred SHA-2 output size at every classification.",
+      "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768); ISM-1917",
+      "verification": "primary"
     }
   ]
 }

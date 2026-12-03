@@ -64,6 +64,14 @@
       "statement": "Recommended general-purpose post-quantum key establishment (FIPS 203).",
       "locator": "Sec. 5.4",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Only ML-KEM-768 and ML-KEM-1024 are approved.",
+      "locator": "Cryptographic algorithms: Using ML-KEM (ISM-1995)",
+      "verification": "primary"
     }
   ]
 }

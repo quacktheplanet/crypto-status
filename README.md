@@ -1,6 +1,6 @@
 # crypto-status
 
-**Status: early. 11 sources, 34 algorithms, 260 positions, each checked against the
+**Status: early. 12 sources, 34 algorithms, 309 positions, each checked against the
 official document it cites (CNSS Policy 15 itself is read through NSA's CNSA 2.0 FAQ; see
 [ROADMAP.md](ROADMAP.md)). Maintained by one person. Corrections and new sources are
 welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.**
@@ -87,6 +87,7 @@ CI.
 | ANSSI-PG-083, *Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques* v3.00 (Mar 2026) | French ANSSI rules and recommendations | The official French PDF, paraphrased in English |
 | CCCS ITSP.40.111, *Cryptographic algorithms for UNCLASSIFIED, PROTECTED A, and PROTECTED B information* v5 (May 2026) | Canadian Cyber Centre guidance | The official web page |
 | CCCS ITSM.40.001, *Roadmap for the migration to post-quantum cryptography for the Government of Canada* (Jun 2025) | Canadian Cyber Centre guidance (milestones only) | The official web page |
+| ASD, *Information Security Manual: Guidelines for cryptography*, December 2026 | Australian ISM | The official web page, read in a browser |
 
 ## How this relates to other work
 

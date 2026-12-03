@@ -65,6 +65,14 @@
       "statement": "Recommended general-purpose post-quantum signature (FIPS 204).",
       "locator": "Sec. 6.5",
       "verification": "primary"
+    },
+    {
+      "source": "asd-ism-cryptography",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Only ML-DSA-65 and ML-DSA-87 are approved.",
+      "locator": "Cryptographic algorithms: Using ML-DSA (ISM-1991)",
+      "verification": "primary"
     }
   ],
   "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."
