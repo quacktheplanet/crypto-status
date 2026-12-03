@@ -52,6 +52,14 @@
       "locator": "Sec. 4, Remark 4.2",
       "verification": "primary",
       "quote": "SHA1 should therefore never be used as a secure cryptographic hash function."
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "Does not conform: it fails the 256-bit digest rule and the collision-resistance rule.",
+      "locator": "Sec. 2.1.4, RègleHachage.1-2 (non-conforming examples)",
+      "verification": "primary"
     }
   ]
 }

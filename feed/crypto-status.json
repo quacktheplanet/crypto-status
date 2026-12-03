@@ -14,6 +14,21 @@
   "sources": [
     {
       "schemaVersion": "0.1",
+      "id": "anssi-pg-083",
+      "title": "Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques (ANSSI-PG-083)",
+      "publisher": "Agence nationale de la sécurité des systèmes d'information (ANSSI), France",
+      "documentNumber": "ANSSI-PG-083",
+      "version": "3.00",
+      "published": "2026-03-20",
+      "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf",
+      "scope": "fr-anssi-guidance",
+      "scopeNote": "ANSSI's general rules (règles) and recommendations (recommandations) for choosing and sizing cryptographic mechanisms. A mechanism meeting the rules is 'conforme au référentiel', recorded here as approved; recommendations are stated as such. Not normative unless a regulation says so. Names algorithms only as examples; ANSSI's detailed list is its separate 2021 selection guide (ANSSI-PA-079), not recorded here.",
+      "summary": "RSA and finite-field DH: 2048 bits only for use ending by 2030, 3072 bits from 2031. P-256, P-384, P-521 conform. ML-KEM and ML-DSA conform only in hybrid with a classical mechanism, whatever the parameter set; SLH-DSA may be used alone. Post-quantum security is recommended for any use planned beyond 1 January 2030. Symmetric keys and hashes: 128 and 256 bits minimum, 192 and 384 recommended for post-quantum security. SHA-1 does not conform.",
+      "verification": "primary",
+      "verificationNote": "Read from the official French PDF (version 3.00, 2026-03-20, 81 pages) through text extraction on 2026-12-03: sections 1 and 2 in full. Positions are English paraphrases; no French text is quoted except the asWritten date phrases. cyber.gouv.fr blocks scripted requests; the PDF is served from ANSSI's messervices.cyber.gouv.fr portal."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "bsi-tr-02102-1",
       "title": "Cryptographic Mechanisms: Recommendations and Key Lengths (BSI TR-02102-1)",
       "publisher": "Federal Office for Information Security (BSI), Germany",
@@ -231,6 +246,14 @@
           "statement": "Symmetric algorithms with at least 128-bit keys, such as AES, can continue to be used; quantum computers do not significantly affect them.",
           "locator": "Understanding the threat",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Conforms to the rules (128-bit minimum key and block). Does not meet the post-quantum recommendation of keys of at least 192 bits.",
+          "locator": "Sec. 2.1.1, RègleTailleCléSym/RecoPQTailleCléSym; Sec. 2.1.2.1, RèglePrimChiffBloc/RecoPQPrimChiffBloc",
+          "verification": "primary"
         }
       ]
     },
@@ -283,6 +306,14 @@
           "basis": "category",
           "statement": "Symmetric algorithms with at least 128-bit keys, such as AES, can continue to be used; quantum computers do not significantly affect them.",
           "locator": "Understanding the threat",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Conforms to the rules and to the post-quantum recommendations.",
+          "locator": "Sec. 2.1.1; Sec. 2.1.2.1",
           "verification": "primary"
         }
       ]
@@ -457,6 +488,25 @@
           "locator": "Recommended traditional cryptography profiles for TLS 1.3; Recommended Profiles for TLS 1.2; Using the recommended profiles",
           "verification": "primary",
           "scope": "TLS key exchange, for compatibility while PQC is not supported"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "P-256 (FIPS 186-5) is a conforming curve.",
+          "locator": "Sec. 2.2.1.2, RègleCourbeElliptiqueGFp (conforming examples)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.1.2",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ]
     },
@@ -561,6 +611,25 @@
           "locator": "OpenSSL Configuration",
           "verification": "primary",
           "scope": "TLS 1.3 key exchange, for compatibility while PQC is not supported"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "P-384 (FIPS 186-5) is a conforming curve.",
+          "locator": "Sec. 2.2.1.2, RègleCourbeElliptiqueGFp (conforming examples)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.1.2",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ]
     },
@@ -648,6 +717,25 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of (EC)DH is only recommended until the end of 2031"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "P-521 (FIPS 186-5) is a conforming curve.",
+          "locator": "Sec. 2.2.1.2, RègleCourbeElliptiqueGFp (conforming examples)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.1.2",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ],
       "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
@@ -736,6 +824,25 @@
           "locator": "Recommended profiles for TLS 1.3 and 1.2; Recommended certificate parameters; Planning for PQC",
           "verification": "primary",
           "scope": "TLS authentication and certificates"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA (FIPS 186-5) on P-256 conforms. ANSSI notes ECDSA lacks strong unforgeability, so it does not suit protocols that require it; it cites SSH as one.",
+          "locator": "Sec. 2.2.3 (conforming examples; Information)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.3",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ]
     },
@@ -831,6 +938,25 @@
           "locator": "Sec. 3.3.3, Table 7; Sec. 3.4.3, Tables 11-12; Sec. 3.6.2",
           "scope": "TLS signatures, if Brainpool curves are unavailable",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA (FIPS 186-5) on P-384 conforms. ANSSI notes ECDSA lacks strong unforgeability, so it does not suit protocols that require it; it cites SSH as one.",
+          "locator": "Sec. 2.2.3 (conforming examples; Information)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.3",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ]
     },
@@ -908,6 +1034,25 @@
           "locator": "Sec. 3.3.3, Table 7; Sec. 3.4.3, Tables 11-12; Sec. 3.6.2",
           "scope": "TLS signatures, if Brainpool curves are unavailable",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA (FIPS 186-5) on P-521 conforms. ANSSI notes ECDSA lacks strong unforgeability, so it does not suit protocols that require it; it cites SSH as one.",
+          "locator": "Sec. 2.2.3 (conforming examples; Information)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.3",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ]
     },
@@ -1146,6 +1291,24 @@
           "locator": "Legacy Profiles for TLS 1.1 and 1.0",
           "verification": "primary",
           "scope": "legacy TLS 1.0/1.1 only, where they cannot be disabled"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Discrete-log rules allow a 2048-bit prime modulus for use not extending past the end of 2030, though ANSSI recommends at least 3072 bits even before then.",
+          "locator": "Sec. 2.2.1.2, RègleLogDiscretGFp.1, RecoLogDiscretGFp.1",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "not-approved",
+          "basis": "category",
+          "statement": "For use from 2031, the minimum prime modulus is 3072 bits.",
+          "locator": "Sec. 2.2.1.2, RègleLogDiscretGFp.2",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "Pour une utilisation à partir de l'année 2031, la taille minimale"
         }
       ]
     },
@@ -1255,6 +1418,25 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of (EC)DH is only recommended until the end of 2031"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Meets the discrete-log modulus rules for use before and after 2031 (with a subgroup order that is a multiple of a prime of at least 250 bits).",
+          "locator": "Sec. 2.2.1.2, RègleLogDiscretGFp",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.1.2",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ]
     },
@@ -1364,6 +1546,15 @@
           "statement": "All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters.",
           "locator": "Choosing algorithms and parameters for your use cases",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "ML-DSA alone does not conform, whatever the parameter set; it must be hybridised with a classical signature (for example, concatenation or signing the message-and-ML-DSA-signature pair with ECDSA).",
+          "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (examples)",
+          "verification": "primary",
+          "scope": "hybrid with a classical signature"
         }
       ],
       "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."
@@ -1418,6 +1609,15 @@
           "statement": "Recommended for most use cases. All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information.",
           "locator": "Choosing algorithms and parameters for your use cases",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "ML-DSA alone does not conform, whatever the parameter set; it must be hybridised with a classical signature (for example, concatenation or signing the message-and-ML-DSA-signature pair with ECDSA).",
+          "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (examples)",
+          "verification": "primary",
+          "scope": "hybrid with a classical signature"
         }
       ]
     },
@@ -1472,6 +1672,15 @@
           "statement": "All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; the highest level may suit long-lived keys such as a root of trust.",
           "locator": "Choosing algorithms and parameters for your use cases",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "ML-DSA alone does not conform, whatever the parameter set; it must be hybridised with a classical signature (for example, concatenation or signing the message-and-ML-DSA-signature pair with ECDSA).",
+          "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (examples)",
+          "verification": "primary",
+          "scope": "hybrid with a classical signature"
         }
       ]
     },
@@ -1534,6 +1743,15 @@
           "locator": "Post-quantum key exchange in TLS; OpenSSL Configuration",
           "verification": "primary",
           "scope": "TLS 1.3 key exchange"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "ML-KEM alone does not conform, whatever the parameter set; it must be hybridised with a classical mechanism.",
+          "locator": "Sec. 2.2.2 (non-conforming example); Sec. 2.2, RègleSécuAsym; Sec. 2.2.1.3",
+          "verification": "primary",
+          "scope": "hybrid with a classical mechanism"
         }
       ]
     },
@@ -1586,6 +1804,15 @@
           "statement": "All ML-KEM parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters, such as constrained devices.",
           "locator": "Choosing algorithms and parameters for your use cases",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Conforms only when hybridised with a classical mechanism; ANSSI prefers the higher level, ML-KEM-768. ML-KEM alone does not conform, whatever the parameter set.",
+          "locator": "Sec. 2.2.2 (conforming and non-conforming examples); Sec. 2.2, RègleSécuAsym",
+          "verification": "primary",
+          "scope": "hybrid with a classical mechanism"
         }
       ]
     },
@@ -1649,6 +1876,15 @@
           "locator": "Post-quantum cryptography in TLS; Recommended post-quantum cryptography profiles for TLS 1.3",
           "verification": "primary",
           "scope": "TLS 1.3 key exchange"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Conforms only when hybridised with a classical mechanism, and is ANSSI's preferred level over ML-KEM-512. ML-KEM alone does not conform, whatever the parameter set.",
+          "locator": "Sec. 2.2.2 (conforming and non-conforming examples); Sec. 2.2, RègleSécuAsym",
+          "verification": "primary",
+          "scope": "hybrid with a classical mechanism"
         }
       ],
       "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."
@@ -1745,6 +1981,24 @@
           "locator": "Recommended profiles for TLS 1.3 and 1.2; Recommended certificate parameters; Planning for PQC",
           "verification": "primary",
           "scope": "TLS authentication and certificates"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "The rules allow a 2048-bit modulus for use not extending past the end of 2030, though ANSSI recommends at least 3072 bits even before then.",
+          "locator": "Sec. 2.2.1.1, RègleFactorisation.1, RecoFactorisation.1",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "For use from 2031, the minimum RSA modulus is 3072 bits.",
+          "locator": "Sec. 2.2.1.1, RègleFactorisation.2",
+          "verification": "primary",
+          "start": "2031-01-01",
+          "asWritten": "Pour une utilisation à partir de l'année 2031, la taille minimale"
         }
       ]
     },
@@ -1873,6 +2127,25 @@
           "scope": "TLS signatures, PKCS #1 v1.5 padding",
           "verification": "primary",
           "quote": "recommended only up to 2025, because they use the PKCS #1 v1.5 padding scheme"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Meets the modulus rules for use before and after 2031. RSA-OAEP and RSA-PSS are the conforming examples; PKCS #1 v1.5 encryption does not conform where a padding oracle exists.",
+          "locator": "Sec. 2.2.1.1, RègleFactorisation; Sec. 2.2.2-2.2.3 (examples)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "restricted",
+          "basis": "category",
+          "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+          "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.1.1",
+          "verification": "primary",
+          "scope": "hybrid with a post-quantum mechanism (recommendation)",
+          "start": "2030-01-01",
+          "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
         }
       ]
     },
@@ -1920,6 +2193,14 @@
           "locator": "Post-quantum key exchange in TLS; Recommended post-quantum cryptography profiles for TLS 1.3",
           "verification": "primary",
           "scope": "TLS 1.3 key exchange"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Hybridising a classical KEM with a post-quantum KEM through a well-chosen key derivation is ANSSI's most desirable way to meet both rules; P-256 and ML-KEM-768 are each conforming components.",
+          "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.1.2; Sec. 2.2.2",
+          "verification": "primary"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4587 (0x11EB), IANA Recommended: N. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
@@ -1978,6 +2259,14 @@
           "locator": "Post-quantum key exchange in TLS; OpenSSL Configuration",
           "verification": "primary",
           "scope": "TLS 1.3 key exchange"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Hybridising a classical KEM with a post-quantum KEM through a well-chosen key derivation is ANSSI's most desirable way to meet both rules; P-384 and ML-KEM-1024 are each conforming components.",
+          "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.1.2; Sec. 2.2.2",
+          "verification": "primary"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4589 (0x11ED), IANA Recommended: N. NSA's draft CNSA 2.0 TLS profile (draft-becker-cnsa2-tls-profile-06, an Internet-Draft, not recorded as a source) specifies pure ML-KEM-1024 (0x0202) for CNSA-compliant TLS. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
@@ -2036,6 +2325,14 @@
           "locator": "Sec. 4, Remark 4.2",
           "verification": "primary",
           "quote": "SHA1 should therefore never be used as a secure cryptographic hash function."
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "Does not conform: it fails the 256-bit digest rule and the collision-resistance rule.",
+          "locator": "Sec. 2.1.4, RègleHachage.1-2 (non-conforming examples)",
+          "verification": "primary"
         }
       ]
     },
@@ -2089,6 +2386,14 @@
           "statement": "Hash functions such as SHA-256 are not significantly affected by quantum computers and can continue to be used.",
           "locator": "Understanding the threat",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA2-256 conforms to the hash rules (digests of at least 256 bits). Does not meet the post-quantum recommendation of digests of at least 384 bits.",
+          "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+          "verification": "primary"
         }
       ]
     },
@@ -2133,6 +2438,14 @@
           "basis": "explicit",
           "statement": "Recommended hash function (Table 4.1).",
           "locator": "Sec. 4, Table 4.1",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
+          "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
           "verification": "primary"
         }
       ]
@@ -2179,6 +2492,14 @@
           "statement": "Recommended hash function (Table 4.1).",
           "locator": "Sec. 4, Table 4.1",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
+          "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+          "verification": "primary"
         }
       ]
     },
@@ -2223,6 +2544,14 @@
           "statement": "Recommended hash function (Table 4.1).",
           "locator": "Sec. 4, Table 4.1",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Conforms to the hash rules and to the post-quantum recommendation.",
+          "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+          "verification": "primary"
         }
       ]
     },
@@ -2266,6 +2595,14 @@
           "basis": "explicit",
           "statement": "Recommended hash function (Table 4.1).",
           "locator": "Sec. 4, Table 4.1",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
+          "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
           "verification": "primary"
         }
       ]
@@ -2319,6 +2656,14 @@
           "locator": "Choosing algorithms and parameters; Hash-based signatures",
           "verification": "primary",
           "scope": "use cases such as signing firmware and software"
+        },
+        {
+          "source": "anssi-pg-083",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Conforms to both the classical and post-quantum rules because its security rests on its hash function; it can be used as is after 2030, with hybridisation optional.",
+          "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (conforming example)",
+          "verification": "primary"
         }
       ],
       "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."

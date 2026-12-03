@@ -123,6 +123,25 @@
       "scope": "TLS signatures, PKCS #1 v1.5 padding",
       "verification": "primary",
       "quote": "recommended only up to 2025, because they use the PKCS #1 v1.5 padding scheme"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Meets the modulus rules for use before and after 2031. RSA-OAEP and RSA-PSS are the conforming examples; PKCS #1 v1.5 encryption does not conform where a padding oracle exists.",
+      "locator": "Sec. 2.2.1.1, RègleFactorisation; Sec. 2.2.2-2.2.3 (examples)",
+      "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "restricted",
+      "basis": "category",
+      "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+      "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.1.1",
+      "verification": "primary",
+      "scope": "hybrid with a post-quantum mechanism (recommendation)",
+      "start": "2030-01-01",
+      "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
     }
   ]
 }

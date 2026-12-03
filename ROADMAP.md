@@ -42,7 +42,10 @@
   next edition.
 - [x] United Kingdom, NCSC: PQC white paper, migration timelines, TLS guidance (added 2026-12-03).
   Open: NCSC's cryptographic agility blog (2026-12-03) is a blog post, not guidance.
-- France, ANSSI; Canada, CCCS; Australia, ASD ISM cryptography controls.
+- [x] France, ANSSI-PG-083 v3.00 (added 2026-12-03). Open: ANSSI's 2021 selection guide
+  (ANSSI-PA-079) lists Curve25519 and Curve448 as recommended but predates the quantum
+  revision; ANSSI's PQC position papers sit on cyber.gouv.fr, which blocks scripted requests.
+- Canada, CCCS; Australia, ASD ISM cryptography controls.
 - EU coordinated post-quantum roadmap.
 
 ## Next algorithms

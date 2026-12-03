@@ -24,7 +24,8 @@ MARK = {"primary": "", "primary-excerpt": " [excerpt]", "secondary": " [secondar
 SCOPE = {"us-national-security-systems": "applies to U.S. National Security Systems",
          "nist-standards": "applies under NIST standards",
          "bsi-recommendations": "German BSI recommendations",
-         "uk-ncsc-guidance": "UK NCSC guidance"}
+         "uk-ncsc-guidance": "UK NCSC guidance",
+         "fr-anssi-guidance": "French ANSSI rules and recommendations"}
 
 
 def main(argv: list[str] | None = None) -> int:

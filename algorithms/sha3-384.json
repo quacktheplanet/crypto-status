@@ -39,6 +39,14 @@
       "statement": "Recommended hash function (Table 4.1).",
       "locator": "Sec. 4, Table 4.1",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Conforms to the hash rules and to the post-quantum recommendation.",
+      "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+      "verification": "primary"
     }
   ]
 }

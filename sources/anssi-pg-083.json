@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "anssi-pg-083",
+  "title": "Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques (ANSSI-PG-083)",
+  "publisher": "Agence nationale de la sécurité des systèmes d'information (ANSSI), France",
+  "documentNumber": "ANSSI-PG-083",
+  "version": "3.00",
+  "published": "2026-03-20",
+  "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf",
+  "scope": "fr-anssi-guidance",
+  "scopeNote": "ANSSI's general rules (règles) and recommendations (recommandations) for choosing and sizing cryptographic mechanisms. A mechanism meeting the rules is 'conforme au référentiel', recorded here as approved; recommendations are stated as such. Not normative unless a regulation says so. Names algorithms only as examples; ANSSI's detailed list is its separate 2021 selection guide (ANSSI-PA-079), not recorded here.",
+  "summary": "RSA and finite-field DH: 2048 bits only for use ending by 2030, 3072 bits from 2031. P-256, P-384, P-521 conform. ML-KEM and ML-DSA conform only in hybrid with a classical mechanism, whatever the parameter set; SLH-DSA may be used alone. Post-quantum security is recommended for any use planned beyond 1 January 2030. Symmetric keys and hashes: 128 and 256 bits minimum, 192 and 384 recommended for post-quantum security. SHA-1 does not conform.",
+  "verification": "primary",
+  "verificationNote": "Read from the official French PDF (version 3.00, 2026-03-20, 81 pages) through text extraction on 2026-12-03: sections 1 and 2 in full. Positions are English paraphrases; no French text is quoted except the asWritten date phrases. cyber.gouv.fr blocks scripted requests; the PDF is served from ANSSI's messervices.cyber.gouv.fr portal."
+}

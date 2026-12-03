@@ -48,6 +48,14 @@
       "statement": "Hash functions such as SHA-256 are not significantly affected by quantum computers and can continue to be used.",
       "locator": "Understanding the threat",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "SHA2-256 conforms to the hash rules (digests of at least 256 bits). Does not meet the post-quantum recommendation of digests of at least 384 bits.",
+      "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+      "verification": "primary"
     }
   ]
 }
