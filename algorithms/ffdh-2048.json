@@ -136,6 +136,15 @@
       "verification": "primary",
       "start": "2031-01-01",
       "asWritten": "will not be approved beyond 2030"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "diffie-hellman-group14 (2048-bit) is not a recommended method, and group exchange needs a prime of at least 3000 bits.",
+      "locator": "Sec. 3.3, Table 2 and remark on no. 1",
+      "scope": "SSH",
+      "verification": "primary"
     }
   ]
 }

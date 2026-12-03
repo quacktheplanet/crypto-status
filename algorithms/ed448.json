@@ -98,6 +98,15 @@
       "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; EdDSA is not among them.",
       "locator": "Cryptographic algorithms: Context",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "ssh-ed448 is not among the recommended signature algorithms (Table 5). BSI says unlisted mechanisms are not necessarily insecure.",
+      "locator": "Sec. 3.6, Table 5; Sec. 3.7",
+      "scope": "SSH",
+      "verification": "primary"
     }
   ]
 }

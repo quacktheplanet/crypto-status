@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "bsi-tr-02102-4",
+  "title": "Cryptographic Mechanisms: Recommendations and Key Lengths, Part 4: Use of Secure Shell (SSH) (BSI TR-02102-4)",
+  "publisher": "Federal Office for Information Security (BSI), Germany",
+  "documentNumber": "BSI TR-02102-4",
+  "version": "2026-01",
+  "published": "2026-01-27",
+  "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-4.pdf?__blob=publicationFile",
+  "scope": "bsi-recommendations",
+  "scopeNote": "Recommendations for SSH only; every position here is scoped to SSH. Concretises TR-02102-1 for SSH; unlisted mechanisms are not necessarily insecure. Each entry has a 'use up to' year meaning the end of that year; '2032+' means no end is foreseen within the prediction period. BSI intends to recommend the hybrid methods mlkem768nistp256-sha256 and mlkem1024nistp384-sha384 (draft-ietf-sshm-mlkem-hybrid-kex) once their RFC is adopted; the registry's hybrid records are TLS groups, so no hybrid position is recorded here.",
+  "summary": "SSH-2 only. Key exchange: DH group exchange (prime of at least 3000 bits), group15/16-sha512 and ecdh-sha2-nistp256/384/521, sole use only until the end of 2031, then hybrid only. Encryption: AES-GCM and AES-CTR. MAC: hmac-sha2-256/512. Host and user keys: ECDSA on NIST curves with no end date; pgp-sign-dss until 2029. Not listed: curve25519-sha256, ssh-ed25519, RSA host and user keys, OpenSSH's sntrup761x25519 and mlkem768x25519 hybrids.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official English PDF, Version 2026-01 (2026-01-27; 12 pages) through text extraction on 2026-12-03."
+}

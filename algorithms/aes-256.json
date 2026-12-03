@@ -72,6 +72,15 @@
       "statement": "Approved and preferred at every classification. Not in ECB mode.",
       "locator": "Cryptographic algorithms: Using symmetric cryptographic algorithms (ISM-1769, ISM-1770, ISM-0479); ISM-1917",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "AEAD_AES_256_GCM and aes256-ctr are recommended with no end date (2032+).",
+      "locator": "Sec. 3.4, Table 3",
+      "scope": "SSH encryption",
+      "verification": "primary"
     }
   ]
 }

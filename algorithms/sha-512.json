@@ -64,6 +64,15 @@
       "statement": "Approved and preferred SHA-2 output size at every classification.",
       "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768); ISM-1917",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "hmac-sha2-512 is recommended with no end date (2032+); SHA-512 is also the hash for group15/16 and nistp521 key exchange.",
+      "locator": "Sec. 3.5, Table 4; Sec. 3.3, Table 2",
+      "scope": "SSH MAC and key exchange",
+      "verification": "primary"
     }
   ]
 }

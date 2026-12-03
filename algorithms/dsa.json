@@ -95,6 +95,26 @@
       "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; DSA is not among them.",
       "locator": "Cryptographic algorithms: Context",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "pgp-sign-dss, with a prime of at least 3000 bits, is recommended for server authentication until 2029. ssh-dss is not listed.",
+      "locator": "Sec. 3.6, Table 5 (no. 1) and remark",
+      "scope": "SSH signatures (pgp-sign-dss)",
+      "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "pgp-sign-dss is recommended only up to 2029: little used and no longer approved in FIPS 186-5.",
+      "locator": "Sec. 3.6, remark on no. 1",
+      "scope": "SSH signatures (pgp-sign-dss)",
+      "verification": "primary",
+      "start": "2030-01-01",
+      "asWritten": "recommended only up to 2029"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

@@ -77,6 +77,15 @@
       "statement": "SHA-2 is the only hash family approved for general-purpose use.",
       "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "hmac-sha1 was dropped in the 2020-01 edition; only hmac-sha2-256 and hmac-sha2-512 are recommended for MAC protection, and every key exchange method uses SHA-2.",
+      "locator": "Sec. 3.5, Table 4; Table 1 (document history)",
+      "scope": "SSH",
+      "verification": "primary"
     }
   ]
 }
