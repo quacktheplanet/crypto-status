@@ -123,6 +123,25 @@
       "scope": "hybrid with a post-quantum mechanism (recommendation)",
       "start": "2030-01-01",
       "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended FFC DH/MQV key agreement (SP 800-56A).",
+      "locator": "Sec. 5.2",
+      "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Use of FFC DH and FFC MQV without a post-quantum key establishment scheme should be phased out by the end of 2035.",
+      "locator": "Sec. 5.2",
+      "verification": "primary",
+      "scope": "combined with a post-quantum key establishment scheme",
+      "start": "2036-01-01",
+      "asWritten": "should be phased out by the end of 2035"
     }
   ]
 }

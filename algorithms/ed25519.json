@@ -71,6 +71,25 @@
       "locator": "Sec. 3.4.3, Tables 11-12",
       "scope": "TLS",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "EdDSA (FIPS 186-5) on Edwards25519 is recommended; the prehash HashEdDSA is not.",
+      "locator": "Sec. 6.4",
+      "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Use of EdDSA without a post-quantum digital signature scheme should be phased out by the end of 2035.",
+      "locator": "Sec. 6.4",
+      "verification": "primary",
+      "scope": "combined with a post-quantum digital signature scheme",
+      "start": "2036-01-01",
+      "asWritten": "should be phased out by the end of 2035"
     }
   ]
 }

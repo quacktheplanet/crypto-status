@@ -52,6 +52,14 @@
       "locator": "Sec. 3.3.2, Table 6; Sec. 3.4.2, Table 10",
       "scope": "TLS",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "The recommended curves for ECC key agreement are P-224 (until 2030), P-256, P-384 and P-521; Curve25519 is not among them.",
+      "locator": "Sec. 5.3",
+      "verification": "primary"
     }
   ],
   "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate records (see x25519mlkem768)."

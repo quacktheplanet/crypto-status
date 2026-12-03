@@ -55,6 +55,14 @@
       "statement": "Conforms to both the classical and post-quantum rules because its security rests on its hash function; it can be used as is after 2030, with hybridisation optional.",
       "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (conforming example)",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended post-quantum signature (FIPS 205), all twelve 128-, 192- and 256-bit SHA2 and SHAKE parameter sets.",
+      "locator": "Sec. 6.6",
+      "verification": "primary"
     }
   ],
   "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."

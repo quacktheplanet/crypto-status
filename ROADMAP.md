@@ -45,7 +45,9 @@
 - [x] France, ANSSI-PG-083 v3.00 (added 2026-12-03). Open: ANSSI's 2021 selection guide
   (ANSSI-PA-079) lists Curve25519 and Curve448 as recommended but predates the quantum
   revision; ANSSI's PQC position papers sit on cyber.gouv.fr, which blocks scripted requests.
-- Canada, CCCS; Australia, ASD ISM cryptography controls.
+- [x] Canada, CCCS ITSP.40.111 v5 and ITSM.40.001 (added 2026-12-03). Open: ITSP.40.062
+  (network protocol configuration, where hybrid TLS groups would appear).
+- Australia, ASD ISM cryptography controls.
 - EU coordinated post-quantum roadmap.
 
 ## Next algorithms

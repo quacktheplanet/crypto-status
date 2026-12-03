@@ -50,6 +50,15 @@
       "locator": "Choosing algorithms and parameters; Hash-based signatures",
       "verification": "primary",
       "scope": "firmware/software signing with trusted state management"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "LMS and HSS (SP 800-208) may still be used, but only when the signer need not produce signatures rapidly and can protect and manage private-key state; ML-DSA and SLH-DSA suit most situations.",
+      "locator": "Sec. 6.7",
+      "verification": "primary",
+      "scope": "signer can manage state and need not sign rapidly"
     }
   ],
   "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."

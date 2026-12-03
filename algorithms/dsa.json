@@ -69,6 +69,24 @@
       "verification": "primary",
       "start": "2030-01-01",
       "asWritten": "recommended only up to 2029"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "No longer recommended for new applications; existing applications must use a field size of at least 2048 bits.",
+      "locator": "Sec. 6.2",
+      "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "DSA should be phased out by the end of 2030.",
+      "locator": "Sec. 6.2",
+      "verification": "primary",
+      "start": "2031-01-01",
+      "asWritten": "should be phased out by the end of 2030"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

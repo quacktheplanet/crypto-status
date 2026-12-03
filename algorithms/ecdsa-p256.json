@@ -101,6 +101,25 @@
       "scope": "hybrid with a post-quantum mechanism (recommendation)",
       "start": "2030-01-01",
       "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "ECDSA and deterministic ECDSA (FIPS 186-5) on P-256 are recommended.",
+      "locator": "Sec. 6.3",
+      "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Use of ECDSA without a post-quantum digital signature scheme should be phased out by the end of 2035.",
+      "locator": "Sec. 6.3",
+      "verification": "primary",
+      "scope": "combined with a post-quantum digital signature scheme",
+      "start": "2036-01-01",
+      "asWritten": "should be phased out by the end of 2035"
     }
   ]
 }

@@ -101,6 +101,22 @@
       "pattern": "anssi-guide-mecanismes-crypto-([0-9.]+)\\.pdf",
       "expect": "3.00",
       "note": "A new version of PG-083 would appear here as a new PDF file name. The same page also links the 2021 selection guide (ANSSI-PA-079)."
+    },
+    {
+      "id": "cccs-itsp-40-111-modified",
+      "source": "cccs-itsp-40-111",
+      "url": "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111",
+      "kind": "pattern",
+      "pattern": "property=\"dateModified\"[^>]*>([0-9-]+)<",
+      "expect": "2026-05-29"
+    },
+    {
+      "id": "cccs-itsm-40-001-modified",
+      "source": "cccs-itsm-40-001",
+      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+      "kind": "pattern",
+      "pattern": "property=\"dateModified\"[^>]*>([0-9-]+)<",
+      "expect": "2025-06-24"
     }
   ]
 }

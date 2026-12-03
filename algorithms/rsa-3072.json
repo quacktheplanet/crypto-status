@@ -142,6 +142,25 @@
       "scope": "hybrid with a post-quantum mechanism (recommendation)",
       "start": "2030-01-01",
       "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended for key transport/agreement (SP 800-56B) and signatures (PKCS1-v1.5 or PSS).",
+      "locator": "Sec. 5.1; Sec. 6.1",
+      "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-111",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Use of RSA without a post-quantum key establishment or signature scheme should be phased out by the end of 2035.",
+      "locator": "Sec. 5.1; Sec. 6.1",
+      "verification": "primary",
+      "scope": "combined with a post-quantum key establishment or signature scheme",
+      "start": "2036-01-01",
+      "asWritten": "should be phased out by the end of 2035"
     }
   ]
 }
