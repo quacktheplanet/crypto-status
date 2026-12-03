@@ -23,7 +23,8 @@ from registry import headline, load_algorithms, load_sources, lookup, positions_
 MARK = {"primary": "", "primary-excerpt": " [excerpt]", "secondary": " [secondary - unconfirmed]"}
 SCOPE = {"us-national-security-systems": "applies to U.S. National Security Systems",
          "nist-standards": "applies under NIST standards",
-         "bsi-recommendations": "German BSI recommendations"}
+         "bsi-recommendations": "German BSI recommendations",
+         "uk-ncsc-guidance": "UK NCSC guidance"}
 
 
 def main(argv: list[str] | None = None) -> int:

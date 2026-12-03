@@ -73,6 +73,15 @@
       "locator": "Sec. 3.3.3, Table 7; Sec. 3.4.3, Tables 11-12; Sec. 3.6.2",
       "scope": "TLS signatures, if Brainpool curves are unavailable",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-tls-guidance",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "ECDSA with SHA-256 on P-256 is a recommended TLS authentication method and recommended certificate key type, until post-quantum authentication is standardised.",
+      "locator": "Recommended profiles for TLS 1.3 and 1.2; Recommended certificate parameters; Planning for PQC",
+      "verification": "primary",
+      "scope": "TLS authentication and certificates"
     }
   ]
 }

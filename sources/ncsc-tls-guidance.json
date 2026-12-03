@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ncsc-tls-guidance",
+  "title": "Using TLS to protect data (NCSC guidance)",
+  "publisher": "National Cyber Security Centre (NCSC), United Kingdom",
+  "version": "1.2",
+  "published": "2026-10-15",
+  "url": "https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data",
+  "scope": "uk-ncsc-guidance",
+  "scopeNote": "TLS configuration guidance; every position here is scoped to TLS. NCSC says the algorithms in its profiles are not the only ones it considers acceptable, so algorithms it does not mention (such as plain X25519) have no position here.",
+  "summary": "All three RFC 10024 hybrids and pure ML-KEM are suitable for TLS 1.3; hybrids are an interim measure. Recommended profiles use X25519MLKEM768 or SecP256r1MLKEM768 (or pure MLKEM768), with P-256 ECDHE kept for compatibility. Authentication stays ECDSA P-256 or 2048-bit RSA until post-quantum authentication is standardised. TLS 1.3 preferred; TLS 1.0/1.1 must be disabled except in a legacy profile.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official web page (version 1.2, published and reviewed 2026-10-15) on 2026-12-03."
+}

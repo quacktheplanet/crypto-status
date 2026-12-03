@@ -40,6 +40,14 @@
       "statement": "Recommended block cipher (Table 3.1). For data needing long-term confidentiality, BSI suggests the strongest recommended mechanisms, for example AES-256.",
       "locator": "Sec. 1.2; Sec. 3.1, Table 3.1",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "approved",
+      "basis": "category",
+      "statement": "Symmetric algorithms with at least 128-bit keys, such as AES, can continue to be used; quantum computers do not significantly affect them.",
+      "locator": "Understanding the threat",
+      "verification": "primary"
     }
   ]
 }

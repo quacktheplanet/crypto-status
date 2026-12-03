@@ -40,6 +40,14 @@
       "statement": "Only ML-DSA-65 and ML-DSA-87 (NIST categories 3 and 5) are recommended.",
       "locator": "Sec. 5.3.4.2, Table 5.7",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters.",
+      "locator": "Choosing algorithms and parameters for your use cases",
+      "verification": "primary"
     }
   ],
   "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."

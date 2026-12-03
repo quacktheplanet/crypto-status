@@ -40,6 +40,24 @@
       "locator": "Sec. 2.2; Sec. 2.4.3, Table 2.7",
       "verification": "primary",
       "scope": "hybrid with a classical key agreement"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Recommended for most use cases. All ML-KEM parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information.",
+      "locator": "Choosing algorithms and parameters for your use cases",
+      "verification": "primary",
+      "quote": "The NCSC recommends ML-KEM-768 and ML-DSA-65 as providing appropriate levels of security and efficiency for most use cases."
+    },
+    {
+      "source": "ncsc-tls-guidance",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Pure MLKEM768 is the key exchange of NCSC's recommended pure post-quantum TLS 1.3 profile.",
+      "locator": "Post-quantum cryptography in TLS; Recommended post-quantum cryptography profiles for TLS 1.3",
+      "verification": "primary",
+      "scope": "TLS 1.3 key exchange"
     }
   ],
   "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."

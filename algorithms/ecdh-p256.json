@@ -84,6 +84,15 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "the sole use of (EC)DH is only recommended until the end of 2031"
+    },
+    {
+      "source": "ncsc-tls-guidance",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "secp256r1 ECDHE is the key exchange of NCSC's recommended traditional TLS 1.3 profile and its TLS 1.2 profiles, kept for compatibility with systems that do not yet support PQC.",
+      "locator": "Recommended traditional cryptography profiles for TLS 1.3; Recommended Profiles for TLS 1.2; Using the recommended profiles",
+      "verification": "primary",
+      "scope": "TLS key exchange, for compatibility while PQC is not supported"
     }
   ]
 }

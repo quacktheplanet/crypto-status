@@ -90,6 +90,15 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "the sole use of (EC)DH is only recommended until the end of 2031"
+    },
+    {
+      "source": "ncsc-tls-guidance",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "secp384r1 is in NCSC's recommended OpenSSL group list for TLS 1.3 servers, after the post-quantum groups.",
+      "locator": "OpenSSL Configuration",
+      "verification": "primary",
+      "scope": "TLS 1.3 key exchange, for compatibility while PQC is not supported"
     }
   ]
 }

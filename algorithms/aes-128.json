@@ -41,6 +41,14 @@
       "statement": "Recommended block cipher (Table 3.1).",
       "locator": "Sec. 3.1, Table 3.1",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-pqc-next-steps",
+      "status": "approved",
+      "basis": "category",
+      "statement": "Symmetric algorithms with at least 128-bit keys, such as AES, can continue to be used; quantum computers do not significantly affect them.",
+      "locator": "Understanding the threat",
+      "verification": "primary"
     }
   ]
 }

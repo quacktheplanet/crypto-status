@@ -1,6 +1,6 @@
 # crypto-status
 
-**Status: early. 5 sources, 34 algorithms, 157 positions, each checked against the
+**Status: early. 8 sources, 34 algorithms, 179 positions, each checked against the
 official document it cites (CNSS Policy 15 itself is read through NSA's CNSA 2.0 FAQ; see
 [ROADMAP.md](ROADMAP.md)). Maintained by one person. Corrections and new sources are
 welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.**
@@ -81,6 +81,9 @@ CI.
 | NIST IR 8547 final (Oct 2026) | NIST standards | The official PDF |
 | BSI TR-02102-1, version 2026-01 (Jan 2026) | German BSI recommendations (advisory, not binding) | The official English PDF |
 | BSI TR-02102-2 (TLS), version 2026-01 (Jan 2026) | German BSI recommendations, TLS only | The official English PDF |
+| NCSC, *Next steps in preparing for post-quantum cryptography* v2.0 (Aug 2024) | UK NCSC guidance | The official web page |
+| NCSC, *Timelines for migration to post-quantum cryptography* v1.0 (Mar 2025) | UK NCSC guidance (milestones only) | The official web page |
+| NCSC, *Using TLS to protect data* v1.2 (Oct 2026) | UK NCSC guidance, TLS only | The official web page |
 
 ## How this relates to other work
 

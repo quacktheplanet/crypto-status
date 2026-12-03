@@ -81,6 +81,15 @@
       "locator": "Sec. 3.6.1, Table 14",
       "scope": "TLS",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-tls-guidance",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "2048-bit RSA with SHA-256 is a recommended TLS authentication method (PSS in TLS 1.3, PKCS #1 v1.5 in TLS 1.2) and recommended certificate key type, until post-quantum authentication is standardised.",
+      "locator": "Recommended profiles for TLS 1.3 and 1.2; Recommended certificate parameters; Planning for PQC",
+      "verification": "primary",
+      "scope": "TLS authentication and certificates"
     }
   ]
 }

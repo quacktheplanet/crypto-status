@@ -42,6 +42,15 @@
       "locator": "Sec. 3.4.2, Table 10 and note",
       "scope": "TLS 1.3 key exchange",
       "verification": "primary"
+    },
+    {
+      "source": "ncsc-tls-guidance",
+      "status": "interim",
+      "basis": "explicit",
+      "statement": "Standardised in RFC 10024, suitable for OFFICIAL-tier information, and in NCSC's recommended hybrid TLS 1.3 profile and client key shares. NCSC recommends hybrids as an interim measure on the way to PQC-only.",
+      "locator": "Post-quantum key exchange in TLS; Recommended post-quantum cryptography profiles for TLS 1.3; Client configuration",
+      "verification": "primary",
+      "scope": "TLS 1.3 key exchange"
     }
   ],
   "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4588 (0x11EC), IANA Recommended: Y. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521 and to remove weaker elliptic-curve options; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here."

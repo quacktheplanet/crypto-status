@@ -44,6 +44,68 @@
     },
     {
       "schemaVersion": "0.1",
+      "id": "ncsc-pqc-next-steps",
+      "title": "Next steps in preparing for post-quantum cryptography (NCSC white paper)",
+      "publisher": "National Cyber Security Centre (NCSC), United Kingdom",
+      "version": "2.0",
+      "published": "2024-08-14",
+      "url": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+      "scope": "uk-ncsc-guidance",
+      "scopeNote": "Guidance for UK system and risk owners in enterprise, public sector and critical national infrastructure; written to cover personal, enterprise and OFFICIAL-tier government information.",
+      "summary": "Recommends ML-KEM and ML-DSA for general use (ML-KEM-768 and ML-DSA-65 for most cases, all parameter sets acceptable), and SLH-DSA, LMS and XMSS for uses such as firmware and software signing. AES with 128-bit keys or more and hashes such as SHA-256 can continue to be used. Hybrids, if chosen, are an interim measure.",
+      "verification": "primary",
+      "verificationNote": "Read in full from the official web page (version 2.0, published 2024-08-14, originally November 2023) on 2026-12-03. On 2026-12-01 NCSC's CTO stated publicly that its PQC advice remains unchanged."
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ncsc-pqc-timelines",
+      "title": "Timelines for migration to post-quantum cryptography (NCSC guidance)",
+      "publisher": "National Cyber Security Centre (NCSC), United Kingdom",
+      "version": "1.0",
+      "published": "2025-03-20",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      "scope": "uk-ncsc-guidance",
+      "scopeNote": "Indicative target dates for UK industry, government and regulators, aimed mainly at large organisations, critical national infrastructure and bespoke IT. Sets milestones for organisations, not statuses for individual algorithms.",
+      "summary": "By 2028: define goals, complete discovery, build an initial plan. By 2031: complete the highest-priority migrations. By 2035: complete migration to PQC of all systems, services and products.",
+      "verification": "primary",
+      "verificationNote": "Read in full from the official web page (version 1.0, published 2025-03-20) on 2026-12-03. The page writes 'By 2028', 'By 2031', 'By 2035'; milestone dates use 1 January of each year because NCSC's CEO, in a 2026-12-02 statement, gave the 2031 milestone as 1st January 2031.",
+      "milestones": [
+        {
+          "date": "2028-01-01",
+          "description": "By 2028: define migration goals, carry out a full discovery exercise, and build an initial migration plan.",
+          "verification": "primary",
+          "reference": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+        },
+        {
+          "date": "2031-01-01",
+          "description": "By 2031: carry out the early, highest-priority PQC migration activities and refine the roadmap for completing migration.",
+          "verification": "primary",
+          "reference": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+        },
+        {
+          "date": "2035-01-01",
+          "description": "By 2035: complete migration to PQC of all systems, services and products, with a small tail of rarely used technologies that may take longer.",
+          "verification": "primary",
+          "reference": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1",
+      "id": "ncsc-tls-guidance",
+      "title": "Using TLS to protect data (NCSC guidance)",
+      "publisher": "National Cyber Security Centre (NCSC), United Kingdom",
+      "version": "1.2",
+      "published": "2026-10-15",
+      "url": "https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data",
+      "scope": "uk-ncsc-guidance",
+      "scopeNote": "TLS configuration guidance; every position here is scoped to TLS. NCSC says the algorithms in its profiles are not the only ones it considers acceptable, so algorithms it does not mention (such as plain X25519) have no position here.",
+      "summary": "All three RFC 10024 hybrids and pure ML-KEM are suitable for TLS 1.3; hybrids are an interim measure. Recommended profiles use X25519MLKEM768 or SecP256r1MLKEM768 (or pure MLKEM768), with P-256 ECDHE kept for compatibility. Authentication stays ECDSA P-256 or 2048-bit RSA until post-quantum authentication is standardised. TLS 1.3 preferred; TLS 1.0/1.1 must be disabled except in a legacy profile.",
+      "verification": "primary",
+      "verificationNote": "Read in full from the official web page (version 1.2, published and reviewed 2026-10-15) on 2026-12-03."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "nist-ir-8547",
       "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547)",
       "publisher": "U.S. National Institute of Standards and Technology",
@@ -161,6 +223,14 @@
           "statement": "Recommended block cipher (Table 3.1).",
           "locator": "Sec. 3.1, Table 3.1",
           "verification": "primary"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Symmetric algorithms with at least 128-bit keys, such as AES, can continue to be used; quantum computers do not significantly affect them.",
+          "locator": "Understanding the threat",
+          "verification": "primary"
         }
       ]
     },
@@ -205,6 +275,14 @@
           "basis": "explicit",
           "statement": "Recommended block cipher (Table 3.1). For data needing long-term confidentiality, BSI suggests the strongest recommended mechanisms, for example AES-256.",
           "locator": "Sec. 1.2; Sec. 3.1, Table 3.1",
+          "verification": "primary"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Symmetric algorithms with at least 128-bit keys, such as AES, can continue to be used; quantum computers do not significantly affect them.",
+          "locator": "Understanding the threat",
           "verification": "primary"
         }
       ]
@@ -370,6 +448,15 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of (EC)DH is only recommended until the end of 2031"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "secp256r1 ECDHE is the key exchange of NCSC's recommended traditional TLS 1.3 profile and its TLS 1.2 profiles, kept for compatibility with systems that do not yet support PQC.",
+          "locator": "Recommended traditional cryptography profiles for TLS 1.3; Recommended Profiles for TLS 1.2; Using the recommended profiles",
+          "verification": "primary",
+          "scope": "TLS key exchange, for compatibility while PQC is not supported"
         }
       ]
     },
@@ -465,6 +552,15 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of (EC)DH is only recommended until the end of 2031"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "secp384r1 is in NCSC's recommended OpenSSL group list for TLS 1.3 servers, after the post-quantum groups.",
+          "locator": "OpenSSL Configuration",
+          "verification": "primary",
+          "scope": "TLS 1.3 key exchange, for compatibility while PQC is not supported"
         }
       ]
     },
@@ -631,6 +727,15 @@
           "locator": "Sec. 3.3.3, Table 7; Sec. 3.4.3, Tables 11-12; Sec. 3.6.2",
           "scope": "TLS signatures, if Brainpool curves are unavailable",
           "verification": "primary"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ECDSA with SHA-256 on P-256 is a recommended TLS authentication method and recommended certificate key type, until post-quantum authentication is standardised.",
+          "locator": "Recommended profiles for TLS 1.3 and 1.2; Recommended certificate parameters; Planning for PQC",
+          "verification": "primary",
+          "scope": "TLS authentication and certificates"
         }
       ]
     },
@@ -1032,6 +1137,15 @@
           "locator": "Sec. 3.3.2, Table 6; Sec. 3.4.2, Table 10; Sec. 3.6.1, Table 14",
           "scope": "TLS",
           "verification": "primary"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "DH group 14 (2048-bit) appears only in a legacy profile for systems that cannot disable TLS 1.1 or 1.0; otherwise those versions must be disabled.",
+          "locator": "Legacy Profiles for TLS 1.1 and 1.0",
+          "verification": "primary",
+          "scope": "legacy TLS 1.0/1.1 only, where they cannot be disabled"
         }
       ]
     },
@@ -1187,6 +1301,15 @@
           "locator": "Sec. 5.3.4.3, Table 5.8",
           "verification": "primary",
           "scope": "where state management is guaranteed, e.g. software and firmware updates"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended for use cases such as signing firmware and software, and only where state can be managed in a trusted manner for the lifetime of the key.",
+          "locator": "Choosing algorithms and parameters; Hash-based signatures",
+          "verification": "primary",
+          "scope": "firmware/software signing with trusted state management"
         }
       ],
       "notes": "Stateful: a signer that ever reuses a one-time key loses security, which is why both sources limit it to controlled signing."
@@ -1232,6 +1355,14 @@
           "basis": "list-membership",
           "statement": "Only ML-DSA-65 and ML-DSA-87 (NIST categories 3 and 5) are recommended.",
           "locator": "Sec. 5.3.4.2, Table 5.7",
+          "verification": "primary"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters.",
+          "locator": "Choosing algorithms and parameters for your use cases",
           "verification": "primary"
         }
       ],
@@ -1279,6 +1410,14 @@
           "locator": "Sec. 5.3.4; Sec. 5.3.4.2, Table 5.7",
           "verification": "primary",
           "scope": "hybrid with a classical signature"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended for most use cases. All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information.",
+          "locator": "Choosing algorithms and parameters for your use cases",
+          "verification": "primary"
         }
       ]
     },
@@ -1325,6 +1464,14 @@
           "locator": "Sec. 5.3.4; Sec. 5.3.4.2, Table 5.7",
           "verification": "primary",
           "scope": "hybrid with a classical signature"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; the highest level may suit long-lived keys such as a root of trust.",
+          "locator": "Choosing algorithms and parameters for your use cases",
+          "verification": "primary"
         }
       ]
     },
@@ -1370,6 +1517,23 @@
           "locator": "Sec. 2.2; Sec. 2.4.3, Table 2.7",
           "verification": "primary",
           "scope": "hybrid with a classical key agreement"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "All ML-KEM parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; the highest level may suit long-lived keys or long-term secrets.",
+          "locator": "Choosing algorithms and parameters for your use cases",
+          "verification": "primary"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "NCSC considers pure MLKEM1024 acceptable for TLS 1.3 and includes it in its recommended OpenSSL group list.",
+          "locator": "Post-quantum key exchange in TLS; OpenSSL Configuration",
+          "verification": "primary",
+          "scope": "TLS 1.3 key exchange"
         }
       ]
     },
@@ -1413,6 +1577,14 @@
           "basis": "list-membership",
           "statement": "Only ML-KEM-768 and ML-KEM-1024 (NIST categories 3 and 5) are recommended.",
           "locator": "Sec. 2.4.3, Table 2.7",
+          "verification": "primary"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "All ML-KEM parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters, such as constrained devices.",
+          "locator": "Choosing algorithms and parameters for your use cases",
           "verification": "primary"
         }
       ]
@@ -1459,6 +1631,24 @@
           "locator": "Sec. 2.2; Sec. 2.4.3, Table 2.7",
           "verification": "primary",
           "scope": "hybrid with a classical key agreement"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Recommended for most use cases. All ML-KEM parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information.",
+          "locator": "Choosing algorithms and parameters for your use cases",
+          "verification": "primary",
+          "quote": "The NCSC recommends ML-KEM-768 and ML-DSA-65 as providing appropriate levels of security and efficiency for most use cases."
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Pure MLKEM768 is the key exchange of NCSC's recommended pure post-quantum TLS 1.3 profile.",
+          "locator": "Post-quantum cryptography in TLS; Recommended post-quantum cryptography profiles for TLS 1.3",
+          "verification": "primary",
+          "scope": "TLS 1.3 key exchange"
         }
       ],
       "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."
@@ -1546,6 +1736,15 @@
           "locator": "Sec. 3.6.1, Table 14",
           "scope": "TLS",
           "verification": "primary"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "2048-bit RSA with SHA-256 is a recommended TLS authentication method (PSS in TLS 1.3, PKCS #1 v1.5 in TLS 1.2) and recommended certificate key type, until post-quantum authentication is standardised.",
+          "locator": "Recommended profiles for TLS 1.3 and 1.2; Recommended certificate parameters; Planning for PQC",
+          "verification": "primary",
+          "scope": "TLS authentication and certificates"
         }
       ]
     },
@@ -1712,6 +1911,15 @@
           "quote": "as long as at least one of the inputs to an approved composite (i.e., hybrid) key-establishment technique comes from an approved key-establishment scheme",
           "locator": "Sec. 3.2, 3.2.1; Sec. 4.1.2 (after Table 5); Sec. 4.2",
           "verification": "primary"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "interim",
+          "basis": "explicit",
+          "statement": "Standardised in RFC 10024, suitable for OFFICIAL-tier information, and in NCSC's recommended hybrid TLS 1.3 profile. NCSC recommends hybrids as an interim measure on the way to PQC-only.",
+          "locator": "Post-quantum key exchange in TLS; Recommended post-quantum cryptography profiles for TLS 1.3",
+          "verification": "primary",
+          "scope": "TLS 1.3 key exchange"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4587 (0x11EB), IANA Recommended: N. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
@@ -1761,6 +1969,15 @@
           "quote": "as long as at least one of the inputs to an approved composite (i.e., hybrid) key-establishment technique comes from an approved key-establishment scheme",
           "locator": "Sec. 3.2, 3.2.1; Sec. 4.1.2 (after Table 5); Sec. 4.2",
           "verification": "primary"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "interim",
+          "basis": "explicit",
+          "statement": "Standardised in RFC 10024, suitable for OFFICIAL-tier information, and in NCSC's recommended OpenSSL group list. NCSC recommends hybrids as an interim measure on the way to PQC-only.",
+          "locator": "Post-quantum key exchange in TLS; OpenSSL Configuration",
+          "verification": "primary",
+          "scope": "TLS 1.3 key exchange"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4589 (0x11ED), IANA Recommended: N. NSA's draft CNSA 2.0 TLS profile (draft-becker-cnsa2-tls-profile-06, an Internet-Draft, not recorded as a source) specifies pure ML-KEM-1024 (0x0202) for CNSA-compliant TLS. BSI TR-02102-2 (2026-01) says BSI intends to recommend this group once its RFC is adopted. RFC 10024 has since been published, but no BSI edition recommending the group has appeared yet, so no BSI position is recorded."
@@ -1863,6 +2080,14 @@
           "basis": "explicit",
           "statement": "Recommended hash function (Table 4.1).",
           "locator": "Sec. 4, Table 4.1",
+          "verification": "primary"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "Hash functions such as SHA-256 are not significantly affected by quantum computers and can continue to be used.",
+          "locator": "Understanding the threat",
           "verification": "primary"
         }
       ]
@@ -2085,6 +2310,15 @@
           "locator": "Sec. 5.3.4; Sec. 5.3.4.1, Table 5.6",
           "verification": "primary",
           "scope": "192- and 256-bit parameter sets, hedged variant"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended for use cases such as signing firmware and software; not for general use (large, slow signatures). A more robust choice than LMS/XMSS where state cannot be managed.",
+          "locator": "Choosing algorithms and parameters; Hash-based signatures",
+          "verification": "primary",
+          "scope": "use cases such as signing firmware and software"
         }
       ],
       "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."
@@ -2191,6 +2425,15 @@
           "locator": "Sec. 3.4.2, Table 10 and note",
           "scope": "TLS 1.3 key exchange",
           "verification": "primary"
+        },
+        {
+          "source": "ncsc-tls-guidance",
+          "status": "interim",
+          "basis": "explicit",
+          "statement": "Standardised in RFC 10024, suitable for OFFICIAL-tier information, and in NCSC's recommended hybrid TLS 1.3 profile and client key shares. NCSC recommends hybrids as an interim measure on the way to PQC-only.",
+          "locator": "Post-quantum key exchange in TLS; Recommended post-quantum cryptography profiles for TLS 1.3; Client configuration",
+          "verification": "primary",
+          "scope": "TLS 1.3 key exchange"
         }
       ],
       "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4588 (0x11EC), IANA Recommended: Y. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521 and to remove weaker elliptic-curve options; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here."
@@ -2238,6 +2481,15 @@
           "locator": "Sec. 5.3.4.3, Table 5.8",
           "verification": "primary",
           "scope": "where state management is guaranteed, e.g. software and firmware updates"
+        },
+        {
+          "source": "ncsc-pqc-next-steps",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "Recommended for use cases such as signing firmware and software, and only where state can be managed in a trusted manner for the lifetime of the key.",
+          "locator": "Choosing algorithms and parameters; Hash-based signatures",
+          "verification": "primary",
+          "scope": "firmware/software signing with trusted state management"
         }
       ]
     }
