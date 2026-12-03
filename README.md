@@ -1,6 +1,6 @@
 # crypto-status
 
-**Status: early, v0.1.0. 3 sources, 31 algorithms, 92 positions, each checked against the
+**Status: early. 3 sources, 34 algorithms, 99 positions, each checked against the
 official document it cites (CNSS Policy 15 itself is read through NSA's CNSA 2.0 FAQ; see
 [ROADMAP.md](ROADMAP.md)). Maintained by one person. Corrections and new sources are
 welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.**

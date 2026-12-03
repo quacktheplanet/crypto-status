@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1",
+  "id": "x25519mlkem768",
+  "name": "X25519MLKEM768 (TLS 1.3 hybrid: ML-KEM-768 + X25519)",
+  "kind": "public-key",
+  "functions": [
+    "key-establishment"
+  ],
+  "quantumVulnerable": false,
+  "quantumNote": "A hybrid: it stays secure against a quantum computer as long as its ML-KEM half does, even though the elliptic-curve half does not.",
+  "parameters": {},
+  "aliases": [
+    "X25519MLKEM768",
+    "x25519mlkem768",
+    "X25519_MLKEM768",
+    "0x11EC",
+    "0x11ec"
+  ],
+  "positions": [
+    {
+      "source": "nsa-cnsa-2.0",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "CNSA 2.0 approves only ML-KEM-1024 for key establishment; this group uses ML-KEM-768. The FAQ adds that only hybrids NSA has identified count as CNSA 2.0 compliant.",
+      "locator": "CNSA 2.0 FAQ v2.2, algorithm table (pp. 7-8); Hybrids and composites (p. 28)",
+      "verification": "primary"
+    },
+    {
+      "source": "nist-ir-8547",
+      "status": "approved",
+      "basis": "category",
+      "statement": "NIST will accommodate hybrid key establishment in FIPS 140 validation when combined with a NIST-approved scheme. ML-KEM-768 (FIPS 203) is approved, so the combination can be validated even if the classical input is later disallowed. Sec. 4.2 names TLS 1.3 hybrids combining ML-KEM with classical algorithms as a near-term path.",
+      "quote": "as long as at least one of the inputs to an approved composite (i.e., hybrid) key-establishment technique comes from an approved key-establishment scheme",
+      "locator": "Sec. 3.2, 3.2.1; Sec. 4.1.2 (after Table 5); Sec. 4.2",
+      "verification": "primary"
+    }
+  ],
+  "notes": "Defined in RFC 10024 (Standards Track, August 2026), the hybrid key exchange RFC that NSA advisory PP-26-4956 cites for TLS. TLS supported-group codepoint 4588 (0x11EC), IANA Recommended: Y. NSA's advisory points to RFC 10024 for hybrids but also tells NSS owners to flag ECDH on curves other than P-384 or P-521 and to remove weaker elliptic-curve options; it does not say how that applies to the classical half of a hybrid, so no advisory position is recorded here."
+}

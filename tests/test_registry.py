@@ -34,8 +34,13 @@ class Lookup(unittest.TestCase):
         self.assertEqual(ids("ssh-ed25519"), {"ed25519"})
         self.assertEqual(ids("mlkem768"), {"ml-kem-768"})
 
+    def test_hybrid_tls_groups_by_name_and_codepoint(self):
+        self.assertEqual(ids("X25519MLKEM768"), {"x25519mlkem768"})
+        self.assertEqual(ids("0x11ED"), {"secp384r1mlkem1024"})
+        self.assertEqual(ids("SecP256r1MLKEM768"), {"secp256r1mlkem768"})
+
     def test_unknown_returns_nothing_rather_than_guessing(self):
-        self.assertEqual(ids("X25519MLKEM768"), set())
+        self.assertEqual(ids("X448MLKEM1024"), set())
         self.assertEqual(ids(""), set())
 
 
