@@ -47,6 +47,15 @@
       "statement": "All ML-KEM parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters, such as constrained devices.",
       "locator": "Choosing algorithms and parameters for your use cases",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Conforms only when hybridised with a classical mechanism; ANSSI prefers the higher level, ML-KEM-768. ML-KEM alone does not conform, whatever the parameter set.",
+      "locator": "Sec. 2.2.2 (conforming and non-conforming examples); Sec. 2.2, RègleSécuAsym",
+      "verification": "primary",
+      "scope": "hybrid with a classical mechanism"
     }
   ]
 }

@@ -47,6 +47,14 @@
       "locator": "Choosing algorithms and parameters; Hash-based signatures",
       "verification": "primary",
       "scope": "use cases such as signing firmware and software"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "Conforms to both the classical and post-quantum rules because its security rests on its hash function; it can be used as is after 2030, with hybridisation optional.",
+      "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (conforming example)",
+      "verification": "primary"
     }
   ],
   "notes": "A hash-based signature: its security rests on hash functions, not on lattices. Parameter sets are not yet split into separate entries."

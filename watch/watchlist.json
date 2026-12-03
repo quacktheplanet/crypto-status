@@ -85,6 +85,22 @@
       "kind": "pattern",
       "pattern": ">Version</h4>\\s*([0-9.]+)<",
       "expect": "1.2"
+    },
+    {
+      "id": "anssi-pg-083-pdf",
+      "source": "anssi-pg-083",
+      "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf",
+      "kind": "sha256",
+      "expect": "1baf13e8ae81bd476f09aed12885587850429a6925a182b6b8d5c76b31b288ec"
+    },
+    {
+      "id": "anssi-guides-page",
+      "source": "anssi-pg-083",
+      "url": "https://messervices.cyber.gouv.fr/guides/mecanismes-cryptographiques",
+      "kind": "pattern",
+      "pattern": "anssi-guide-mecanismes-crypto-([0-9.]+)\\.pdf",
+      "expect": "3.00",
+      "note": "A new version of PG-083 would appear here as a new PDF file name. The same page also links the 2021 selection guide (ANSSI-PA-079)."
     }
   ]
 }

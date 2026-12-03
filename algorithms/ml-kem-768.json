@@ -58,6 +58,15 @@
       "locator": "Post-quantum cryptography in TLS; Recommended post-quantum cryptography profiles for TLS 1.3",
       "verification": "primary",
       "scope": "TLS 1.3 key exchange"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "Conforms only when hybridised with a classical mechanism, and is ANSSI's preferred level over ML-KEM-512. ML-KEM alone does not conform, whatever the parameter set.",
+      "locator": "Sec. 2.2.2 (conforming and non-conforming examples); Sec. 2.2, RègleSécuAsym",
+      "verification": "primary",
+      "scope": "hybrid with a classical mechanism"
     }
   ],
   "notes": "Used inside the hybrid TLS group X25519MLKEM768, recorded as its own entry (x25519mlkem768)."

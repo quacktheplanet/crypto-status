@@ -40,6 +40,14 @@
       "statement": "Recommended hash function (Table 4.1).",
       "locator": "Sec. 4, Table 4.1",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "approved",
+      "basis": "category",
+      "statement": "Meets the hash rule (digests of at least 256 bits) and the post-quantum recommendation of at least 384 bits.",
+      "locator": "Sec. 2.1.4, RègleHachage/RecoPQHachage",
+      "verification": "primary"
     }
   ]
 }

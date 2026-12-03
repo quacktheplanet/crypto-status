@@ -48,6 +48,15 @@
       "statement": "All ML-DSA parameter sets are acceptable for personal, enterprise and OFFICIAL-tier government information; smaller sets suit cases where size or performance matters.",
       "locator": "Choosing algorithms and parameters for your use cases",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "ML-DSA alone does not conform, whatever the parameter set; it must be hybridised with a classical signature (for example, concatenation or signing the message-and-ML-DSA-signature pair with ECDSA).",
+      "locator": "Sec. 2.2, hybridisation modes; Sec. 2.2.3 (examples)",
+      "verification": "primary",
+      "scope": "hybrid with a classical signature"
     }
   ],
   "notes": "NIST notes ML-DSA-44 drops to category 1 under certain random-bit-generator conditions."

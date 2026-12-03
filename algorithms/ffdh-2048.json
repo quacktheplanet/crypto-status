@@ -81,6 +81,24 @@
       "locator": "Legacy Profiles for TLS 1.1 and 1.0",
       "verification": "primary",
       "scope": "legacy TLS 1.0/1.1 only, where they cannot be disabled"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "approved",
+      "basis": "category",
+      "statement": "Discrete-log rules allow a 2048-bit prime modulus for use not extending past the end of 2030, though ANSSI recommends at least 3072 bits even before then.",
+      "locator": "Sec. 2.2.1.2, RègleLogDiscretGFp.1, RecoLogDiscretGFp.1",
+      "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "not-approved",
+      "basis": "category",
+      "statement": "For use from 2031, the minimum prime modulus is 3072 bits.",
+      "locator": "Sec. 2.2.1.2, RègleLogDiscretGFp.2",
+      "verification": "primary",
+      "start": "2031-01-01",
+      "asWritten": "Pour une utilisation à partir de l'année 2031, la taille minimale"
     }
   ]
 }

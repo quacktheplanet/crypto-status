@@ -57,6 +57,15 @@
       "locator": "Post-quantum key exchange in TLS; OpenSSL Configuration",
       "verification": "primary",
       "scope": "TLS 1.3 key exchange"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "ML-KEM alone does not conform, whatever the parameter set; it must be hybridised with a classical mechanism.",
+      "locator": "Sec. 2.2.2 (non-conforming example); Sec. 2.2, RègleSécuAsym; Sec. 2.2.1.3",
+      "verification": "primary",
+      "scope": "hybrid with a classical mechanism"
     }
   ]
 }

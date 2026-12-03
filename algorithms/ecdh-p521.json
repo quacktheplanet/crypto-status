@@ -82,6 +82,25 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "the sole use of (EC)DH is only recommended until the end of 2031"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "P-521 (FIPS 186-5) is a conforming curve.",
+      "locator": "Sec. 2.2.1.2, RègleCourbeElliptiqueGFp (conforming examples)",
+      "verification": "primary"
+    },
+    {
+      "source": "anssi-pg-083",
+      "status": "restricted",
+      "basis": "category",
+      "statement": "ANSSI recommends (RecoSécuLongTerme, a recommendation rather than a rule) aiming for post-quantum security for any use planned beyond 1 January 2030, which for this algorithm means hybridising it with a post-quantum mechanism.",
+      "locator": "Sec. 2, RecoSécuLongTerme; Sec. 2.2, RègleSécuAsym/RèglePQSécuAsym; Sec. 2.2.1.2",
+      "verification": "primary",
+      "scope": "hybrid with a post-quantum mechanism (recommendation)",
+      "start": "2030-01-01",
+      "asWritten": "En cas d'utilisation prévue au-delà du 1er janvier 2030"
     }
   ],
   "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
