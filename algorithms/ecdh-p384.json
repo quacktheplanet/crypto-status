@@ -25,7 +25,7 @@
       "statement": "Action 1's flag list for ECDH names elliptic curves other than P-384 or P-521, which explicitly leaves P-384 out. Being left off a flag list is not an approval.",
       "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
       "locator": "Action 1 (Inventory)",
-      "verification": "secondary"
+      "verification": "primary"
     },
     {
       "source": "nsa-pp-26-4956",
@@ -33,7 +33,7 @@
       "basis": "explicit",
       "statement": "For systems that cannot yet be upgraded, Action 6 gives moving to CNSA 1.0 algorithms as an interim option. The advisory's Table II (CNSA 1.0, CNSS Policy 15, October 2016) lists ECDH on P-384.",
       "locator": "Action 6; Appendix Table II",
-      "verification": "secondary"
+      "verification": "primary"
     },
     {
       "source": "nsa-cnsa-2.0",

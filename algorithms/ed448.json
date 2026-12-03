@@ -25,7 +25,7 @@
       "statement": "Action 1 lists EdDSA among the algorithms to flag because it is not approved in CNSA 2.0 or CNSA 1.0. Flagging is an inventory instruction, not a statement that the algorithm is broken.",
       "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
       "locator": "Action 1 (Inventory)",
-      "verification": "secondary"
+      "verification": "primary"
     },
     {
       "source": "nsa-cnsa-2.0",

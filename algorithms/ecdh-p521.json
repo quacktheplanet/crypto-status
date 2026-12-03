@@ -25,7 +25,7 @@
       "statement": "Action 1's flag list for ECDH names elliptic curves other than P-384 or P-521, which explicitly leaves P-521 out. Being left off a flag list is not an approval.",
       "quote": "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA",
       "locator": "Action 1 (Inventory)",
-      "verification": "secondary"
+      "verification": "primary"
     },
     {
       "source": "nsa-cnsa-2.0",

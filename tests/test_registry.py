@@ -84,7 +84,11 @@ class Gates(unittest.TestCase):
 
     def test_release_gate_blocks_unconfirmed_items(self):
         errors = self.run_check(release=True)
-        self.assertTrue(any("nsa-pp-26-4956" in e for e in errors))
+        secondary = [s for s in SOURCES.values() if s.get("verification") == "secondary"]
+        secondary += [m for s in SOURCES.values() for m in s.get("milestones", []) if m.get("verification") == "secondary"]
+        secondary += [p for a in ALGS.values() for p in a["positions"] if p.get("verification") == "secondary"]
+        # Every unconfirmed item blocks the release, and nothing else does.
+        self.assertEqual(len(errors), len(secondary))
         self.assertTrue(all("secondary" in e for e in errors))
 
     def test_feed_is_in_sync(self):

@@ -25,7 +25,7 @@
       "basis": "explicit",
       "statement": "For systems that cannot yet be upgraded, Action 6 gives moving to CNSA 1.0 algorithms as an interim option. The advisory's Table II (CNSA 1.0, CNSS Policy 15, October 2016) lists Diffie-Hellman with a minimum 3072-bit modulus.",
       "locator": "Action 6; Appendix Table II",
-      "verification": "secondary"
+      "verification": "primary"
     },
     {
       "source": "nsa-cnsa-2.0",

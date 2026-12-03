@@ -25,7 +25,8 @@
       "basis": "list-membership",
       "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0, and lists deprecated Diffie-Hellman groups as an example. 2048-bit Diffie-Hellman is below CNSA 1.0's 3072-bit minimum (Table II), so it is not a CNSA 1.0 interim option either.",
       "locator": "Action 1; Appendix Table II",
-      "verification": "secondary"
+      "verification": "primary",
+      "note": "Action 2 separately tells TLS operators to remove deprecated DH options, giving IKE groups 22-24 as examples (the RFC 5114 groups, two of which are 2048-bit)."
     },
     {
       "source": "nsa-cnsa-2.0",

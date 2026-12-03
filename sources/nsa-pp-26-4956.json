@@ -10,8 +10,8 @@
   "scope": "us-national-security-systems",
   "scopeNote": "Addressed to owners, operators and vendors of U.S. National Security Systems. Released with an NSA press release on 2026-12-02.",
   "summary": "Six ordered actions: inventory cryptography, move TLS to 1.3, stand up post-quantum certificate authorities and roots of trust, replace certificates and re-sign code, update software and firmware, and contain systems that cannot be upgraded. Sets no new deadline. Does not say any algorithm has been broken.",
-  "verification": "secondary",
-  "verificationNote": "The PDF could not be opened from the environment this record was written in. Every position citing this source was checked against independent outlets that quote the advisory identically. Upgrade to 'primary' only after reading the PDF itself.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official PDF (7 pages, 192,974 bytes, footer 'PP-26- 4956 | December 2026 Ver 1.0') on 2026-12-03, opened in a browser because the CDN refuses command-line downloads. The secondary references below were the earlier basis and are kept for the record.",
   "secondaryReferences": [
     "https://zpravy.kurzy.cz/884313-immediate-actions-to-push-toward-post-quantum/",
     "https://labs.cloudsecurityalliance.org/research/csa-research-note-nsa-immediate-pqc-directive-private-disclo/",

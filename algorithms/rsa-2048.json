@@ -24,17 +24,18 @@
       "basis": "list-membership",
       "statement": "Action 1 says to flag algorithms not approved in CNSA 2.0 or CNSA 1.0. RSA is not in its list of examples, but 2048-bit RSA is below CNSA 1.0's 3072-bit minimum (Table II).",
       "locator": "Action 1; Appendix Table II",
-      "verification": "secondary"
+      "verification": "primary"
     },
     {
       "source": "nsa-pp-26-4956",
       "status": "interim",
       "basis": "explicit",
       "scope": "roots of trust, legacy support only",
-      "statement": "A footnote to Action 3 says 2048-bit keys may be required for legacy support in certain instances.",
+      "statement": "Footnote 3, attached to 'RSA 3K' in Action 3's roots-of-trust sentence, says 2K may be required for legacy support in certain instances.",
       "locator": "Action 3, footnote",
-      "verification": "secondary",
-      "note": "Reproductions render the footnote as '2K'. Read as 2048-bit by several outlets; confirm against the PDF."
+      "verification": "primary",
+      "note": "The PDF itself writes '2K', not '2048'. Read here as 2048-bit RSA by analogy with 'RSA 3K' in the sentence it annotates; the advisory does not spell the size out. Because the footnote hangs on the roots-of-trust sentence, it is scoped to roots.",
+      "quote": "2K may be required for legacy support in certain instances."
     },
     {
       "source": "nsa-cnsa-2.0",

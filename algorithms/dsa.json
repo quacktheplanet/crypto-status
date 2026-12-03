@@ -21,7 +21,7 @@
       "statement": "Action 1 names DSA among the algorithms to flag because it is not approved in CNSA 2.0 or CNSA 1.0.",
       "quote": "DSA",
       "locator": "Action 1 (Inventory)",
-      "verification": "secondary"
+      "verification": "primary"
     },
     {
       "source": "nsa-cnsa-2.0",

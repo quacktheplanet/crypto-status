@@ -2,13 +2,19 @@
 
 ## Before going public
 
-- [ ] Read NSA PP-26-4956 itself and upgrade its positions from `secondary`, or correct
-      them. Open questions to settle from the PDF:
-  - The Action 3 footnote reproduced as "2K": is it 2048-bit RSA, and does it apply only
-    to roots of trust?
-  - Is P-521 really absent from Table II (CNSA 1.0) while being excluded from the flag
-    list?
-  - The exact RFC the TLS action cites for hybrid key exchange.
+- [x] Read NSA PP-26-4956 itself and upgrade its positions from `secondary` (done
+      2026-12-03, all 7 pages; every quote matched). What the PDF settled:
+  - The PDF itself writes "2K" (and "RSA 3K" in the sentence the footnote hangs on). It
+    never spells out 2048; we read it as 2048-bit by analogy. The footnote is attached
+    to the roots-of-trust sentence, so it is scoped to roots.
+  - P-521 is absent from Table II: CNSA 1.0 lists only P-384 for ECDH and ECDSA. Action 1
+    still leaves P-521 off its flag list. Both recorded as-is; no interim position for it.
+  - Hybrid key exchange: "IETF RFC 10024 specifications" (reference [5], "Post-Quantum
+    Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3"). Not yet read by us.
+  - Also in the PDF, not yet used: Action 2 says to remove weaker EC and deprecated DH
+    options "(e.g., IKE groups 22-24)"; reference [4] is draft-becker-cnsa2-tls-profile;
+    reference [2] is the CNSA 2.0 FAQ dated October 2026 (v2.2) and [1] is CNSS Policy 15
+    dated March 2025, the targets for the next two items.
 - [ ] Confirm the CNSS Policy 15 milestones (2027 and 2030) from the policy itself.
 - [ ] Read the full CNSA 2.0 FAQ, not just excerpts, and upgrade those positions.
 - [ ] Spot-check NIST IR 8547 Tables 2 to 8 by eye. They were read through automated text
