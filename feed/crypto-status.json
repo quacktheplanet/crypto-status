@@ -73,6 +73,21 @@
     },
     {
       "schemaVersion": "0.1",
+      "id": "bsi-tr-02102-4",
+      "title": "Cryptographic Mechanisms: Recommendations and Key Lengths, Part 4: Use of Secure Shell (SSH) (BSI TR-02102-4)",
+      "publisher": "Federal Office for Information Security (BSI), Germany",
+      "documentNumber": "BSI TR-02102-4",
+      "version": "2026-01",
+      "published": "2026-01-27",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-4.pdf?__blob=publicationFile",
+      "scope": "bsi-recommendations",
+      "scopeNote": "Recommendations for SSH only; every position here is scoped to SSH. Concretises TR-02102-1 for SSH; unlisted mechanisms are not necessarily insecure. Each entry has a 'use up to' year meaning the end of that year; '2032+' means no end is foreseen within the prediction period. BSI intends to recommend the hybrid methods mlkem768nistp256-sha256 and mlkem1024nistp384-sha384 (draft-ietf-sshm-mlkem-hybrid-kex) once their RFC is adopted; the registry's hybrid records are TLS groups, so no hybrid position is recorded here.",
+      "summary": "SSH-2 only. Key exchange: DH group exchange (prime of at least 3000 bits), group15/16-sha512 and ecdh-sha2-nistp256/384/521, sole use only until the end of 2031, then hybrid only. Encryption: AES-GCM and AES-CTR. MAC: hmac-sha2-256/512. Host and user keys: ECDSA on NIST curves with no end date; pgp-sign-dss until 2029. Not listed: curve25519-sha256, ssh-ed25519, RSA host and user keys, OpenSSH's sntrup761x25519 and mlkem768x25519 hybrids.",
+      "verification": "primary",
+      "verificationNote": "Read in full from the official English PDF, Version 2026-01 (2026-01-27; 12 pages) through text extraction on 2026-12-03."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "cccs-itsm-40-001",
       "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (CCCS ITSM.40.001)",
       "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
@@ -379,6 +394,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "AEAD_AES_128_GCM and aes128-ctr are recommended with no end date (2032+).",
+          "locator": "Sec. 3.4, Table 3",
+          "scope": "SSH encryption",
+          "verification": "primary"
         }
       ]
     },
@@ -455,6 +479,15 @@
           "basis": "explicit",
           "statement": "Approved and preferred at every classification. Not in ECB mode.",
           "locator": "Cryptographic algorithms: Using symmetric cryptographic algorithms (ISM-1769, ISM-1770, ISM-0479); ISM-1917",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "AEAD_AES_256_GCM and aes256-ctr are recommended with no end date (2032+).",
+          "locator": "Sec. 3.4, Table 3",
+          "scope": "SSH encryption",
           "verification": "primary"
         }
       ]
@@ -556,6 +589,26 @@
           "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; DSA is not among them.",
           "locator": "Cryptographic algorithms: Context",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "pgp-sign-dss, with a prime of at least 3000 bits, is recommended for server authentication until 2029. ssh-dss is not listed.",
+          "locator": "Sec. 3.6, Table 5 (no. 1) and remark",
+          "scope": "SSH signatures (pgp-sign-dss)",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "explicit",
+          "statement": "pgp-sign-dss is recommended only up to 2029: little used and no longer approved in FIPS 186-5.",
+          "locator": "Sec. 3.6, remark on no. 1",
+          "scope": "SSH signatures (pgp-sign-dss)",
+          "verification": "primary",
+          "start": "2030-01-01",
+          "asWritten": "recommended only up to 2029"
         }
       ],
       "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
@@ -712,6 +765,26 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdh-sha2-nistp256 is recommended until the end of 2031 (with SHA-256).",
+          "locator": "Sec. 3.3, Table 2 (no. 4-6)",
+          "scope": "SSH key exchange, sole use",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "From 2032, classical (EC)DH key exchange in SSH is recommended only in hybrid use with a quantum-safe mechanism.",
+          "locator": "Sec. 3.1.3; Sec. 3.3, note to Table 2",
+          "scope": "SSH key exchange, hybrid only",
+          "verification": "primary",
+          "start": "2032-01-01",
+          "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
         }
       ]
     },
@@ -872,6 +945,26 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdh-sha2-nistp384 is recommended until the end of 2031 (with SHA-384).",
+          "locator": "Sec. 3.3, Table 2 (no. 4-6)",
+          "scope": "SSH key exchange, sole use",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "From 2032, classical (EC)DH key exchange in SSH is recommended only in hybrid use with a quantum-safe mechanism.",
+          "locator": "Sec. 3.1.3; Sec. 3.3, note to Table 2",
+          "scope": "SSH key exchange, hybrid only",
+          "verification": "primary",
+          "start": "2032-01-01",
+          "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
         }
       ]
     },
@@ -1015,6 +1108,26 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdh-sha2-nistp521 is recommended until the end of 2031 (with SHA-512).",
+          "locator": "Sec. 3.3, Table 2 (no. 4-6)",
+          "scope": "SSH key exchange, sole use",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "From 2032, classical (EC)DH key exchange in SSH is recommended only in hybrid use with a quantum-safe mechanism.",
+          "locator": "Sec. 3.1.3; Sec. 3.3, note to Table 2",
+          "scope": "SSH key exchange, hybrid only",
+          "verification": "primary",
+          "start": "2032-01-01",
+          "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
         }
       ],
       "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
@@ -1160,6 +1273,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdsa-sha2-nistp256 and x509v3-ecdsa-sha2-nistp256 are recommended for server and client authentication with no end date (2032+).",
+          "locator": "Sec. 3.6, Table 5 (no. 2-3); Sec. 3.7",
+          "scope": "SSH signatures",
+          "verification": "primary"
         }
       ]
     },
@@ -1311,6 +1433,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdsa-sha2-nistp384 and x509v3-ecdsa-sha2-nistp384 are recommended for server and client authentication with no end date (2032+).",
+          "locator": "Sec. 3.6, Table 5 (no. 2-3); Sec. 3.7",
+          "scope": "SSH signatures",
+          "verification": "primary"
         }
       ]
     },
@@ -1444,6 +1575,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdsa-sha2-nistp521 and x509v3-ecdsa-sha2-nistp521 are recommended for server and client authentication with no end date (2032+).",
+          "locator": "Sec. 3.6, Table 5 (no. 2-3); Sec. 3.7",
+          "scope": "SSH signatures",
+          "verification": "primary"
         }
       ]
     },
@@ -1547,6 +1687,15 @@
           "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; EdDSA is not among them.",
           "locator": "Cryptographic algorithms: Context",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "ssh-ed25519 is not among the recommended signature algorithms for server or client authentication (Table 5). BSI says unlisted mechanisms are not necessarily insecure.",
+          "locator": "Sec. 3.6, Table 5; Sec. 3.7",
+          "scope": "SSH",
+          "verification": "primary"
         }
       ]
     },
@@ -1649,6 +1798,15 @@
           "basis": "list-membership",
           "statement": "The approved asymmetric algorithms are DH, ECDH, ECDSA, ML-DSA, ML-KEM and RSA; EdDSA is not among them.",
           "locator": "Cryptographic algorithms: Context",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "ssh-ed448 is not among the recommended signature algorithms (Table 5). BSI says unlisted mechanisms are not necessarily insecure.",
+          "locator": "Sec. 3.6, Table 5; Sec. 3.7",
+          "scope": "SSH",
           "verification": "primary"
         }
       ]
@@ -1791,6 +1949,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "diffie-hellman-group14 (2048-bit) is not a recommended method, and group exchange needs a prime of at least 3000 bits.",
+          "locator": "Sec. 3.3, Table 2 and remark on no. 1",
+          "scope": "SSH",
+          "verification": "primary"
         }
       ]
     },
@@ -1956,6 +2123,26 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "diffie-hellman-group15-sha512 (3072-bit MODP) and diffie-hellman-group-exchange-sha256 with a prime of at least 3000 bits are recommended until the end of 2031.",
+          "locator": "Sec. 3.3, Table 2 (no. 1-2) and remark on no. 1",
+          "scope": "SSH key exchange, sole use",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "restricted",
+          "basis": "explicit",
+          "statement": "From 2032, classical (EC)DH key exchange in SSH is recommended only in hybrid use with a quantum-safe mechanism.",
+          "locator": "Sec. 3.1.3; Sec. 3.3, note to Table 2",
+          "scope": "SSH key exchange, hybrid only",
+          "verification": "primary",
+          "start": "2032-01-01",
+          "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
         }
       ]
     },
@@ -2688,6 +2875,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "No RSA signature algorithm (ssh-rsa, rsa-sha2-256, rsa-sha2-512) and no RSA key exchange is recommended for SSH; Table 5 lists only DSA and ECDSA. BSI says unlisted mechanisms are not necessarily insecure.",
+          "locator": "Sec. 3.3, Table 2; Sec. 3.6, Table 5; Sec. 3.7",
+          "scope": "SSH",
+          "verification": "primary"
         }
       ]
     },
@@ -2872,6 +3068,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "No RSA signature algorithm (ssh-rsa, rsa-sha2-256, rsa-sha2-512) and no RSA key exchange is recommended for SSH; Table 5 lists only DSA and ECDSA. BSI says unlisted mechanisms are not necessarily insecure.",
+          "locator": "Sec. 3.3, Table 2; Sec. 3.6, Table 5; Sec. 3.7",
+          "scope": "SSH",
+          "verification": "primary"
         }
       ]
     },
@@ -3104,6 +3309,15 @@
           "statement": "SHA-2 is the only hash family approved for general-purpose use.",
           "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
           "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "hmac-sha1 was dropped in the 2020-01 edition; only hmac-sha2-256 and hmac-sha2-512 are recommended for MAC protection, and every key exchange method uses SHA-2.",
+          "locator": "Sec. 3.5, Table 4; Table 1 (document history)",
+          "scope": "SSH",
+          "verification": "primary"
         }
       ]
     },
@@ -3192,6 +3406,15 @@
           "verification": "primary",
           "start": "2031-01-01",
           "asWritten": "will not be approved beyond 2030"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "hmac-sha2-256 is recommended with no end date (2032+); SHA-256 is also the hash for group-exchange and nistp256 key exchange.",
+          "locator": "Sec. 3.5, Table 4; Sec. 3.3, Table 2",
+          "scope": "SSH MAC and key exchange",
+          "verification": "primary"
         }
       ]
     },
@@ -3329,6 +3552,15 @@
           "basis": "explicit",
           "statement": "Approved and preferred SHA-2 output size at every classification.",
           "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768); ISM-1917",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "hmac-sha2-512 is recommended with no end date (2032+); SHA-512 is also the hash for group15/16 and nistp521 key exchange.",
+          "locator": "Sec. 3.5, Table 4; Sec. 3.3, Table 2",
+          "scope": "SSH MAC and key exchange",
           "verification": "primary"
         }
       ]
@@ -3608,6 +3840,15 @@
           "basis": "list-membership",
           "statement": "The recommended curves for ECC key agreement are P-224 (until 2030), P-256, P-384 and P-521; Curve25519 is not among them.",
           "locator": "Sec. 5.3",
+          "verification": "primary"
+        },
+        {
+          "source": "bsi-tr-02102-4",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "curve25519-sha256 is not among the recommended key exchange methods (Table 2), which list only DH groups and NIST P-curves. BSI says unlisted mechanisms are not necessarily insecure.",
+          "locator": "Sec. 3.3, Table 2",
+          "scope": "SSH",
           "verification": "primary"
         }
       ],

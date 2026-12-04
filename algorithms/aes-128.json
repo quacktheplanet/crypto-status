@@ -84,6 +84,15 @@
       "verification": "primary",
       "start": "2031-01-01",
       "asWritten": "will not be approved beyond 2030"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "AEAD_AES_128_GCM and aes128-ctr are recommended with no end date (2032+).",
+      "locator": "Sec. 3.4, Table 3",
+      "scope": "SSH encryption",
+      "verification": "primary"
     }
   ]
 }

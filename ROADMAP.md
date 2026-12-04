@@ -35,8 +35,9 @@
 
 ## Next sources
 
-- [x] Germany, BSI TR-02102-1 and TR-02102-2 (TLS), both version 2026-01 (added 2026-12-03).
-  Open: TR-02102-3 (IPsec) and -4 (SSH); no records yet for FrodoKEM, Classic McEliece,
+- [x] Germany, BSI TR-02102-1, -2 (TLS) and -4 (SSH), all version 2026-01 (added 2026-12-03).
+  Open: TR-02102-3 (IPsec); SSH hybrid methods (BSI intends to recommend the P-curve ones
+  once draft-ietf-sshm-mlkem-hybrid-kex is an RFC) have no records; no records yet for FrodoKEM, Classic McEliece,
   Brainpool curves, ECGDSA, TLS versions or cipher suites. BSI says it will recommend
   SecP256r1MLKEM768 and SecP384r1MLKEM1024 once their RFC is out; the watcher covers its
   next edition.

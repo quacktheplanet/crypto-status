@@ -145,6 +145,15 @@
       "verification": "primary",
       "start": "2031-01-01",
       "asWritten": "will not be approved beyond 2030"
+    },
+    {
+      "source": "bsi-tr-02102-4",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "No RSA signature algorithm (ssh-rsa, rsa-sha2-256, rsa-sha2-512) and no RSA key exchange is recommended for SSH; Table 5 lists only DSA and ECDSA. BSI says unlisted mechanisms are not necessarily insecure.",
+      "locator": "Sec. 3.3, Table 2; Sec. 3.6, Table 5; Sec. 3.7",
+      "scope": "SSH",
+      "verification": "primary"
     }
   ]
 }

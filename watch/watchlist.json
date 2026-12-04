@@ -132,6 +132,21 @@
       "kind": "sha256",
       "expect": "e76b0ea3abe5606e71d49c154a2fe1422413b5c31d0cc8dbf87a74263ead00ea",
       "note": "Later parts of the roadmap, with technical recommendations, are planned; check the EU digital-strategy library page for them."
+    },
+    {
+      "id": "bsi-tr-02102-4-pdf",
+      "source": "bsi-tr-02102-4",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-4.pdf?__blob=publicationFile",
+      "kind": "sha256",
+      "expect": "9338643a2c5019bf1c819c759b9c1e903203f0db79e5ecb087b0ace0613f4de8"
+    },
+    {
+      "id": "bsi-tr-02102-4-version",
+      "source": "bsi-tr-02102-4",
+      "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html",
+      "kind": "pattern",
+      "pattern": "TR-02102-4 &#034;[^&]*&#034; Version: (\\d{4}-\\d{2})",
+      "expect": "2026-01"
     }
   ]
 }
