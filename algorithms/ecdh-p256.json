@@ -179,6 +179,26 @@
       "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
       "scope": "TLS and SSH key exchange",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "The 256-bit random ECP group (IANA 19) is recommended for sole use until the end of 2031. BSI recommends Brainpool curves in general.",
+      "locator": "Sec. 3.2.4, Table 6 and Remark 5",
+      "scope": "IKEv2 key exchange, sole use",
+      "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "restricted",
+      "basis": "explicit",
+      "statement": "From 2032, the recommended (EC)DH groups are recommended for IKEv2 only in hybrid use with a quantum-safe mechanism (RFC 9370).",
+      "locator": "Sec. 3.1.3; Sec. 3.2.4, Table 6 and Remark 1",
+      "scope": "IKEv2 key exchange, hybrid only",
+      "verification": "primary",
+      "start": "2032-01-01",
+      "asWritten": "2031 (sole) / 2032+ (hybrid)"
     }
   ]
 }

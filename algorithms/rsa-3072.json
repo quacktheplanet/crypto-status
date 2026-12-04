@@ -206,6 +206,15 @@
       "locator": "Sec. 3.1, List 2 and following note",
       "scope": "TLS key transport",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "RSASSA-PSS with a key of at least 3000 bits and SHA-2 is recommended for authentication with no end date (2032+). RSA with PKCS #1 v1.5 and SHA-1 is not.",
+      "locator": "Sec. 3.2.5, Table 7 (no. 7) and Note 1",
+      "scope": "IKEv2 authentication (RSASSA-PSS)",
+      "verification": "primary"
     }
   ]
 }

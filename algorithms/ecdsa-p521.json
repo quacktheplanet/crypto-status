@@ -146,6 +146,15 @@
       "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
       "scope": "TLS and SSH signatures",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "ECDSA-512 with secp521r1 and SHA-512 is recommended for authentication with no end date (2032+). BSI recommends Brainpool curves in general.",
+      "locator": "Sec. 3.2.5, Table 7; Sec. 3.2.4, Remark 5",
+      "scope": "IKEv2 authentication",
+      "verification": "primary"
     }
   ]
 }

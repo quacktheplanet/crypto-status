@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "bsi-tr-02102-3",
+  "title": "Cryptographic Mechanisms: Recommendations and Key Lengths, Part 3: Use of Internet Protocol Security (IPsec) and Internet Key Exchange (IKEv2) (BSI TR-02102-3)",
+  "publisher": "Federal Office for Information Security (BSI), Germany",
+  "documentNumber": "BSI TR-02102-3",
+  "version": "2026-01",
+  "published": "2026-01-27",
+  "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-3.pdf?__blob=publicationFile",
+  "scope": "bsi-recommendations",
+  "scopeNote": "Recommendations for IPsec and IKEv2 only (nothing on IKEv1); every position here is scoped to them. Concretises TR-02102-1; unlisted mechanisms are not necessarily insecure. 'Use up to' years mean the end of that year; '2032+' means no end is foreseen. BSI intends to recommend ML-KEM-768 and ML-KEM-1024 for IKEv2 (draft-ietf-ipsecme-ikev2-mlkem), combined with a classical group via RFC 9370, once that RFC is adopted; no position is recorded for that intent.",
+  "summary": "IKEv2 only. Key exchange: MODP 3072/4096 and NIST or Brainpool ECP groups, sole use until the end of 2031, then hybrid only; Brainpool preferred. Authentication: ECDSA (NIST or Brainpool), ECGDSA, and RSASSA-PSS with at least 3000-bit keys, with no end date. AES in CBC, CTR, GCM and CCM; HMAC-SHA2 and AES-based PRFs and MACs. Not listed: 2048-bit MODP, Curve25519, EdDSA, DSS, SHA-1.",
+  "verification": "primary",
+  "verificationNote": "Read in full from the official English PDF, Version 2026-01 (2026-01-27; 18 pages) through text extraction on 2026-12-03."
+}

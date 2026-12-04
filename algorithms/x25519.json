@@ -78,6 +78,15 @@
       "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
       "scope": "TLS and SSH",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "Curve25519 (IANA 31) is not among the recommended key exchange groups (Table 6), which list MODP, NIST and Brainpool groups. BSI says unlisted mechanisms are not necessarily insecure.",
+      "locator": "Sec. 3.2.4, Table 6",
+      "scope": "IKEv2",
+      "verification": "primary"
     }
   ],
   "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate records (see x25519mlkem768)."

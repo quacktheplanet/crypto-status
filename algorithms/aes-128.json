@@ -102,6 +102,15 @@
       "locator": "Sec. 3.1, Lists 1-2; Sec. 5.4.1, List 14",
       "scope": "TLS and SSH encryption",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "AES-128 in CBC, CTR, GCM and CCM modes is recommended for IKE and ESP with no end date (2032+); AES-XCBC and AES-CMAC are recommended PRFs and integrity algorithms.",
+      "locator": "Sec. 3.2.1-3.2.3, Tables 3-5; Sec. 3.3, Tables 8-10",
+      "scope": "IPsec and IKEv2",
+      "verification": "primary"
     }
   ]
 }

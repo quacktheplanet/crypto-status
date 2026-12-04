@@ -116,6 +116,15 @@
       "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
       "scope": "TLS and SSH signatures",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "Ed25519 is not among the recommended authentication methods (Table 7). BSI says unlisted mechanisms are not necessarily insecure.",
+      "locator": "Sec. 3.2.5, Table 7",
+      "scope": "IKEv2",
+      "verification": "primary"
     }
   ]
 }
