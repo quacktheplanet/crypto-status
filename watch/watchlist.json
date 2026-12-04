@@ -156,6 +156,21 @@
       "pattern": "property=\"dateModified\"[^>]*>([0-9-]+)<",
       "expect": "2025-02-20",
       "note": "CCCS says it will add post-quantum configurations once the protocol standards are final; a new version is likely."
+    },
+    {
+      "id": "bsi-tr-02102-3-pdf",
+      "source": "bsi-tr-02102-3",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-3.pdf?__blob=publicationFile",
+      "kind": "sha256",
+      "expect": "ee6cf28a1b7fbc79b60dd2a913a905e99e3a246b0796cff894a41e22207d6bdc"
+    },
+    {
+      "id": "bsi-tr-02102-3-version",
+      "source": "bsi-tr-02102-3",
+      "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html",
+      "kind": "pattern",
+      "pattern": "TR-02102-3 &#034;[^&]*&#034; Version: (\\d{4}-\\d{2})",
+      "expect": "2026-01"
     }
   ]
 }

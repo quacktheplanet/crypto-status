@@ -95,6 +95,15 @@
       "locator": "Sec. 2; Sec. 3.1, List 2; Sec. 5.4.2, List 15",
       "scope": "TLS and SSH",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "not-approved",
+      "basis": "explicit",
+      "statement": "HMAC-SHA-1 was dropped in the 2020-01 edition, and SHA-1 should generally no longer be used for signatures.",
+      "locator": "Sec. 3.2.5, Note 1; Tables 4, 5, 9 and 10; Table 1 (document history)",
+      "scope": "IPsec and IKEv2",
+      "verification": "primary"
     }
   ]
 }

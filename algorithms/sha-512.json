@@ -82,6 +82,15 @@
       "locator": "Sec. 3.1, List 4; Sec. 5.4.2, List 15; Sec. 5.4.3, List 16",
       "scope": "TLS and SSH",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "PRF_HMAC_SHA2_512 and AUTH_HMAC_SHA2_512_256 are recommended with no end date (2032+), and SHA-2 is preferred for integrity in new developments.",
+      "locator": "Sec. 3.2.2-3.2.3, Tables 4-5; Sec. 3.3.2-3.3.3, Tables 9-10",
+      "scope": "IPsec and IKEv2",
+      "verification": "primary"
     }
   ]
 }

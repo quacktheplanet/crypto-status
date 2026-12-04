@@ -124,6 +124,15 @@
       "locator": "Sec. 3.1, Lists 2 and 4",
       "scope": "TLS",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "DSS authentication (IANA 3) is not recommended: RFC 7296 specifies it only with SHA-1.",
+      "locator": "Sec. 3.2.5, Table 7 and Note 1",
+      "scope": "IKEv2",
+      "verification": "primary"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

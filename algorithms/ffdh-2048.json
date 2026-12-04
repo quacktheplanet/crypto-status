@@ -154,6 +154,15 @@
       "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16; Sec. 1.2.3",
       "scope": "TLS and SSH key exchange",
       "verification": "primary"
+    },
+    {
+      "source": "bsi-tr-02102-3",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "The 2048-bit MODP group (IANA 14) is not among the recommended groups, which start at 3072 bits. BSI says unlisted mechanisms are not necessarily insecure.",
+      "locator": "Sec. 3.2.4, Table 6",
+      "scope": "IKEv2",
+      "verification": "primary"
     }
   ]
 }
