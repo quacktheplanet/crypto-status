@@ -99,6 +99,14 @@
       "locator": "Sec. 3.2.1, Table 3; Sec. 3.3.1, Table 8",
       "scope": "IPsec and IKEv2",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "AES is recommended at all three key sizes; 256-bit keys are recommended for long-term confidentiality against future quantum attacks.",
+      "locator": "Sec. 3.1; Annex A.3",
+      "verification": "primary"
     }
   ]
 }

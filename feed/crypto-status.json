@@ -14,6 +14,21 @@
   "sources": [
     {
       "schemaVersion": "0.1",
+      "id": "anssi-pa-079",
+      "title": "Guide de sélection d'algorithmes cryptographiques (ANSSI-PA-079)",
+      "publisher": "Agence nationale de la sécurité des systèmes d'information (ANSSI), France",
+      "documentNumber": "ANSSI-PA-079",
+      "version": "1.0",
+      "published": "2021-03-08",
+      "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-selection_crypto-1.0.pdf",
+      "scope": "fr-anssi-guidance",
+      "scopeNote": "ANSSI's list of recommended (R) and obsolescent (O) mechanisms, recorded as approved and deprecated. It is the detailed companion to ANSSI-PG-083, and ANSSI still publishes both together (portal updated 2026-03-20). The list is deliberately short and 'neither exhaustive nor limiting': unlisted mechanisms may be fine, so nothing is recorded as not-approved for being absent (EdDSA, for example, has no position). It predates FIPS 203/204 and recommends no post-quantum mechanism, only hybrids for data needing protection past 2030; it gives no end dates. Where it differs from the 2026 PG-083 v3 (for instance on 2048-bit RSA), PG-083 is the later document.",
+      "summary": "Recommends AES (all sizes), ChaCha20, SHA-2 and SHA-3 at 256 bits and more, RSA at 3072 bits and more (PSS, OAEP), MODP groups of 3072 bits and more, Brainpool, NIST P-curves, Curve25519 and Curve448, DH and EC-DH, and DSA, EC-DSA and related signatures. Obsolescent: 2048-bit RSA and MODP, RSA PKCS #1 v1.5, HMAC-SHA-1. Post-quantum schemes only in hybrid form.",
+      "verification": "primary",
+      "verificationNote": "Read from the official French PDF (version 1.0, dated 8 March 2021; 58 pages) through text extraction on 2026-12-03, chapters 1, 3, 5, 6 and Annex A.3. French text paraphrased in English."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "anssi-pg-083",
       "title": "Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques (ANSSI-PG-083)",
       "publisher": "Agence nationale de la sécurité des systèmes d'information (ANSSI), France",
@@ -22,7 +37,7 @@
       "published": "2026-03-20",
       "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-mecanismes-crypto-3.00.pdf",
       "scope": "fr-anssi-guidance",
-      "scopeNote": "ANSSI's general rules (règles) and recommendations (recommandations) for choosing and sizing cryptographic mechanisms. A mechanism meeting the rules is 'conforme au référentiel', recorded here as approved; recommendations are stated as such. Not normative unless a regulation says so. Names algorithms only as examples; ANSSI's detailed list is its separate 2021 selection guide (ANSSI-PA-079), not recorded here.",
+      "scopeNote": "ANSSI's general rules (règles) and recommendations (recommandations) for choosing and sizing cryptographic mechanisms. A mechanism meeting the rules is 'conforme au référentiel', recorded here as approved; recommendations are stated as such. Not normative unless a regulation says so. Names algorithms only as examples; ANSSI's detailed list is its separate 2021 selection guide, recorded as anssi-pa-079.",
       "summary": "RSA and finite-field DH: 2048 bits only for use ending by 2030, 3072 bits from 2031. P-256, P-384, P-521 conform. ML-KEM and ML-DSA conform only in hybrid with a classical mechanism, whatever the parameter set; SLH-DSA may be used alone. Post-quantum security is recommended for any use planned beyond 1 January 2030. Symmetric keys and hashes: 128 and 256 bits minimum, 192 and 384 recommended for post-quantum security. SHA-1 does not conform.",
       "verification": "primary",
       "verificationNote": "Read from the official French PDF (version 3.00, 2026-03-20, 81 pages) through text extraction on 2026-12-03: sections 1 and 2 in full. Positions are English paraphrases; no French text is quoted except the asWritten date phrases. cyber.gouv.fr blocks scripted requests; the PDF is served from ANSSI's messervices.cyber.gouv.fr portal."
@@ -451,6 +466,14 @@
           "locator": "Sec. 3.2.1-3.2.3, Tables 3-5; Sec. 3.3, Tables 8-10",
           "scope": "IPsec and IKEv2",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "AES is recommended at all three key sizes. For confidentiality that must resist future quantum attacks, a 256-bit symmetric security level is recommended.",
+          "locator": "Sec. 3.1; Annex A.3",
+          "verification": "primary"
         }
       ]
     },
@@ -554,6 +577,14 @@
           "statement": "AES-256 in CBC, CTR, GCM and CCM modes is recommended for IKE and ESP with no end date (2032+).",
           "locator": "Sec. 3.2.1, Table 3; Sec. 3.3.1, Table 8",
           "scope": "IPsec and IKEv2",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "AES is recommended at all three key sizes; 256-bit keys are recommended for long-term confidentiality against future quantum attacks.",
+          "locator": "Sec. 3.1; Annex A.3",
           "verification": "primary"
         }
       ]
@@ -692,6 +723,14 @@
           "statement": "DSS authentication (IANA 3) is not recommended: RFC 7296 specifies it only with SHA-1.",
           "locator": "Sec. 3.2.5, Table 7 and Note 1",
           "scope": "IKEv2",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "DSA is a recommended signature mechanism, with a recommended hash and a group of at least 3072 bits. Signature randomness must not leak.",
+          "locator": "Sec. 6.2, R21 and Note 6.2.b; Sec. 5.2, R17",
           "verification": "primary"
         }
       ],
@@ -898,6 +937,14 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "2031 (sole) / 2032+ (hybrid)"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "NIST P-256 is a recommended curve and EC-DH a recommended key establishment mechanism.",
+          "locator": "Sec. 5.3, R18; Sec. 6.4, R22",
+          "verification": "primary"
         }
       ]
     },
@@ -1107,6 +1154,14 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "2031 (sole) / 2032+ (hybrid)"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "NIST P-384 is a recommended curve and EC-DH a recommended key establishment mechanism.",
+          "locator": "Sec. 5.3, R18; Sec. 6.4, R22",
+          "verification": "primary"
         }
       ]
     },
@@ -1299,6 +1354,14 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "2031 (sole) / 2032+ (hybrid)"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "NIST P-521 is a recommended curve and EC-DH a recommended key establishment mechanism.",
+          "locator": "Sec. 5.3, R18; Sec. 6.4, R22",
+          "verification": "primary"
         }
       ],
       "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
@@ -1470,6 +1533,14 @@
           "statement": "ECDSA-256 with secp256r1 and SHA-256 is recommended for authentication with no end date (2032+). BSI recommends Brainpool curves in general.",
           "locator": "Sec. 3.2.5, Table 7; Sec. 3.2.4, Remark 5",
           "scope": "IKEv2 authentication",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "EC-DSA on NIST P-256 with a recommended hash is a recommended signature mechanism.",
+          "locator": "Sec. 5.3, R18; Sec. 6.2, R21",
           "verification": "primary"
         }
       ]
@@ -1649,6 +1720,14 @@
           "locator": "Sec. 3.2.5, Table 7; Sec. 3.2.4, Remark 5",
           "scope": "IKEv2 authentication",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "EC-DSA on NIST P-384 with a recommended hash is a recommended signature mechanism.",
+          "locator": "Sec. 5.3, R18; Sec. 6.2, R21",
+          "verification": "primary"
         }
       ]
     },
@@ -1808,6 +1887,14 @@
           "statement": "ECDSA-512 with secp521r1 and SHA-512 is recommended for authentication with no end date (2032+). BSI recommends Brainpool curves in general.",
           "locator": "Sec. 3.2.5, Table 7; Sec. 3.2.4, Remark 5",
           "scope": "IKEv2 authentication",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "EC-DSA on NIST P-521 with a recommended hash is a recommended signature mechanism.",
+          "locator": "Sec. 5.3, R18; Sec. 6.2, R21",
           "verification": "primary"
         }
       ]
@@ -2237,6 +2324,14 @@
           "locator": "Sec. 3.2.4, Table 6",
           "scope": "IKEv2",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "The 2048-bit MODP group is classed obsolescent. 'Obsolescent' means at least 100-bit security, acceptable in the short term, to be abandoned where possible.",
+          "locator": "Sec. 5.2, R17; Sec. 1.1",
+          "verification": "primary"
         }
       ]
     },
@@ -2451,6 +2546,14 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "2031 (sole) / 2032+ (hybrid)"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "MODP groups of 3072 bits and more are recommended for Diffie-Hellman.",
+          "locator": "Sec. 5.2, R17; Sec. 6.4, R22",
+          "verification": "primary"
         }
       ]
     },
@@ -3219,6 +3322,14 @@
           "locator": "Sec. 3.2.5, Table 7 (no. 7) and Note 1",
           "scope": "IKEv2",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "A 2048-bit RSA modulus is classed obsolescent. 'Obsolescent' means at least 100-bit security, acceptable in the short term, to be abandoned where possible.",
+          "locator": "Sec. 5.1, R16; Sec. 1.1",
+          "verification": "primary"
         }
       ]
     },
@@ -3438,6 +3549,14 @@
           "statement": "RSASSA-PSS with a key of at least 3000 bits and SHA-2 is recommended for authentication with no end date (2032+). RSA with PKCS #1 v1.5 and SHA-1 is not.",
           "locator": "Sec. 3.2.5, Table 7 (no. 7) and Note 1",
           "scope": "IKEv2 authentication (RSASSA-PSS)",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "RSA moduli of at least 3072 bits (public exponent above 2^16) are recommended, with RSA-PSS for signatures and RSA-OAEP for encryption; PKCS #1 v1.5 is obsolescent.",
+          "locator": "Sec. 5.1, R16; Sec. 6.1, R20; Sec. 6.2, R21",
           "verification": "primary"
         }
       ]
@@ -3698,6 +3817,15 @@
           "locator": "Sec. 3.2.5, Note 1; Tables 4, 5, 9 and 10; Table 1 (document history)",
           "scope": "IPsec and IKEv2",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "HMAC-SHA-1 is obsolescent and tolerated; SHA-1 itself is not among the recommended hash functions, which need at least 256-bit output. 'Obsolescent' means at least 100-bit security, acceptable in the short term, to be abandoned where possible.",
+          "locator": "Sec. 4.3, Note 4.3.c; Sec. 3.3, R3",
+          "verification": "primary",
+          "scope": "HMAC-SHA-1"
         }
       ]
     },
@@ -3813,6 +3941,14 @@
           "locator": "Sec. 3.2.2-3.2.3, Tables 4-5; Sec. 3.3.2-3.3.3, Tables 9-10",
           "scope": "IPsec and IKEv2",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA-2 hash functions with at least 256-bit output are recommended.",
+          "locator": "Sec. 3.3, R3",
+          "verification": "primary"
         }
       ]
     },
@@ -3899,6 +4035,14 @@
           "statement": "PRF_HMAC_SHA2_384 and AUTH_HMAC_SHA2_384_192 are recommended with no end date (2032+), and SHA-2 is preferred for integrity in new developments.",
           "locator": "Sec. 3.2.2-3.2.3, Tables 4-5; Sec. 3.3.2-3.3.3, Tables 9-10",
           "scope": "IPsec and IKEv2",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA-2 hash functions with at least 256-bit output are recommended.",
+          "locator": "Sec. 3.3, R3",
           "verification": "primary"
         }
       ]
@@ -3996,6 +4140,14 @@
           "locator": "Sec. 3.2.2-3.2.3, Tables 4-5; Sec. 3.3.2-3.3.3, Tables 9-10",
           "scope": "IPsec and IKEv2",
           "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA-2 hash functions with at least 256-bit output are recommended.",
+          "locator": "Sec. 3.3, R3",
+          "verification": "primary"
         }
       ]
     },
@@ -4063,6 +4215,14 @@
           "basis": "list-membership",
           "statement": "SHA-3 is approved only inside ML-DSA and ML-KEM, and the functions listed for that use (SHA3-256, SHA3-512, SHAKE128, SHAKE256) do not include SHA3-384.",
           "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA-3 hash functions with at least 256-bit output are recommended.",
+          "locator": "Sec. 3.3, R3",
           "verification": "primary"
         }
       ]
@@ -4133,6 +4293,14 @@
           "locator": "Cryptographic algorithms: Context; Using Secure Hashing Algorithms",
           "verification": "primary",
           "scope": "internal steps of ML-DSA and ML-KEM only"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA-3 hash functions with at least 256-bit output are recommended.",
+          "locator": "Sec. 3.3, R3",
+          "verification": "primary"
         }
       ]
     },
@@ -4301,6 +4469,14 @@
           "statement": "Curve25519 (IANA 31) is not among the recommended key exchange groups (Table 6), which list MODP, NIST and Brainpool groups. BSI says unlisted mechanisms are not necessarily insecure.",
           "locator": "Sec. 3.2.4, Table 6",
           "scope": "IKEv2",
+          "verification": "primary"
+        },
+        {
+          "source": "anssi-pa-079",
+          "status": "approved",
+          "basis": "category",
+          "statement": "Curve25519 is a recommended curve and EC-DH a recommended key establishment mechanism, so X25519 key agreement is recommended.",
+          "locator": "Sec. 5.3, R18; Sec. 6.4, R22",
           "verification": "primary"
         }
       ],

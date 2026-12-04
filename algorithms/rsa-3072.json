@@ -215,6 +215,14 @@
       "locator": "Sec. 3.2.5, Table 7 (no. 7) and Note 1",
       "scope": "IKEv2 authentication (RSASSA-PSS)",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "RSA moduli of at least 3072 bits (public exponent above 2^16) are recommended, with RSA-PSS for signatures and RSA-OAEP for encryption; PKCS #1 v1.5 is obsolescent.",
+      "locator": "Sec. 5.1, R16; Sec. 6.1, R20; Sec. 6.2, R21",
+      "verification": "primary"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # crypto-status
 
-**Status: early. 16 sources, 34 algorithms, 379 positions, each checked against the
+**Status: early. 17 sources, 34 algorithms, 399 positions, each checked against the
 official document it cites (CNSS Policy 15 itself is read through NSA's CNSA 2.0 FAQ; see
 [ROADMAP.md](ROADMAP.md)). Maintained by one person. Corrections and new sources are
 welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first.**
@@ -87,6 +87,7 @@ CI.
 | NCSC, *Timelines for migration to post-quantum cryptography* v1.0 (Mar 2025) | UK NCSC guidance (milestones only) | The official web page |
 | NCSC, *Using TLS to protect data* v1.2 (Oct 2026) | UK NCSC guidance, TLS only | The official web page |
 | ANSSI-PG-083, *Règles et recommandations concernant le choix et le dimensionnement des mécanismes cryptographiques* v3.00 (Mar 2026) | French ANSSI rules and recommendations | The official French PDF, paraphrased in English |
+| ANSSI-PA-079, *Guide de sélection d'algorithmes cryptographiques*, v1.0 (Mar 2021) | French ANSSI guidance (pre-quantum list) | The official PDF (French) |
 | CCCS ITSP.40.111, *Cryptographic algorithms for UNCLASSIFIED, PROTECTED A, and PROTECTED B information* v5 (May 2026) | Canadian Cyber Centre guidance | The official web page |
 | CCCS ITSM.40.001, *Roadmap for the migration to post-quantum cryptography for the Government of Canada* (Jun 2025) | Canadian Cyber Centre guidance (milestones only) | The official web page |
 | CCCS ITSP.40.062 v3, *Guidance on securely configuring network protocols* (Jan 2025) | Canadian Cyber Centre guidance, TLS and SSH lists | The official web page |

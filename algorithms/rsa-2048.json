@@ -181,6 +181,14 @@
       "locator": "Sec. 3.2.5, Table 7 (no. 7) and Note 1",
       "scope": "IKEv2",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "A 2048-bit RSA modulus is classed obsolescent. 'Obsolescent' means at least 100-bit security, acceptable in the short term, to be abandoned where possible.",
+      "locator": "Sec. 5.1, R16; Sec. 1.1",
+      "verification": "primary"
     }
   ]
 }
