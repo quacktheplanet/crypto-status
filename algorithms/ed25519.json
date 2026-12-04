@@ -107,6 +107,15 @@
       "locator": "Sec. 3.6, Table 5; Sec. 3.7",
       "scope": "SSH",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "ed25519 (TLS) and ssh-ed25519 (SSH) are Recommended signature and public key algorithms.",
+      "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+      "scope": "TLS and SSH signatures",
+      "verification": "primary"
     }
   ]
 }

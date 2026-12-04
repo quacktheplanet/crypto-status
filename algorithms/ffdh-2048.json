@@ -145,6 +145,15 @@
       "locator": "Sec. 3.3, Table 2 and remark on no. 1",
       "scope": "SSH",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "ffdhe2048 (TLS) and diffie-hellman-group14-sha256 (SSH) are listed under Phase out. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+      "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16; Sec. 1.2.3",
+      "scope": "TLS and SSH key exchange",
+      "verification": "primary"
     }
   ]
 }

@@ -64,6 +64,15 @@
       "statement": "Approved and preferred SHA-2 output size at every classification.",
       "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768); ISM-1917",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "TLS_AES_256_GCM_SHA384 and the SHA-384 signature algorithms are Recommended; SHA-384 is the hash of ecdh-sha2-nistp384 in SSH.",
+      "locator": "Sec. 3.1, Lists 1, 2 and 4; Sec. 5.4.3, List 16",
+      "scope": "TLS and SSH",
+      "verification": "primary"
     }
   ]
 }

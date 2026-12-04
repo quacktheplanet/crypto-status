@@ -180,6 +180,15 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "ffdhe3072 (TLS) and diffie-hellman-group15-sha512 (SSH) are Sufficient: for use when a Recommended (elliptic-curve) option is not possible.",
+      "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+      "scope": "TLS and SSH key exchange (Sufficient tier)",
+      "verification": "primary"
     }
   ]
 }

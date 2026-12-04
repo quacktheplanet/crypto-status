@@ -154,6 +154,24 @@
       "locator": "Sec. 3.3, Table 2; Sec. 3.6, Table 5; Sec. 3.7",
       "scope": "SSH",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "RSA-PSS TLS signatures are Recommended; rsa_pkcs1_sha256/384/512, SSH rsa-sha2-256/512 and x509v3-rsa2048-sha256 are Sufficient. Key sizes follow ITSP.40.111.",
+      "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+      "scope": "TLS and SSH signatures",
+      "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "RSA key transport is listed under Phase out: the TLS_RSA_WITH_* cipher suites and the SSH rsa2048-sha256 key exchange. Internal deployments may keep RSA key transport for audit or monitoring needs for now. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+      "locator": "Sec. 3.1, List 2 and following note; Sec. 5.4.3, List 16",
+      "scope": "TLS and SSH key transport",
+      "verification": "primary"
     }
   ]
 }

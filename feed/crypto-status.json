@@ -123,6 +123,21 @@
     },
     {
       "schemaVersion": "0.1",
+      "id": "cccs-itsp-40-062",
+      "title": "Guidance on securely configuring network protocols (CCCS ITSP.40.062)",
+      "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
+      "documentNumber": "ITSP.40.062",
+      "version": "3",
+      "published": "2025-02-20",
+      "url": "https://www.cyber.gc.ca/en/guidance/guidance-securely-configuring-network-protocols-itsp40062",
+      "scope": "ca-cccs-guidance",
+      "scopeNote": "Protocol configurations (TLS, IPsec, SSH, SNMPv3, S/MIME) for Government of Canada UNCLASSIFIED, PROTECTED A and PROTECTED B information, complying with ITSP.40.111 (version 4 at the time). Three tiers: Recommended and Sufficient are recorded as approved (Sufficient named in the scope), Phase out as deprecated. Positions cover the TLS and SSH lists; IPsec, SNMPv3 and S/MIME lists are not recorded. It predates RFC 10024 and makes no post-quantum configuration recommendations, saying to wait for protocol standards, so hybrid groups and ML-KEM have no position here.",
+      "summary": "TLS 1.3 recommended, 1.2 sufficient. Recommended: NIST P-curve ECDHE and ECDSA, Ed25519/Ed448, RSA-PSS, AES-GCM/CCM. Sufficient: FFDHE 3072+, RSA PKCS #1 v1.5 signatures, SSH aes-ctr, hmac-sha2 and rsa-sha2. Phase out: 2048-bit FFDHE and DH group14, RSA key transport, DSA, SHA-1 and 3DES. X25519 is not listed for TLS or SSH.",
+      "verification": "primary",
+      "verificationNote": "Read from the official web page (version 3, dated January 2025; the page gives 2025-02-20 as last modified, recorded here as the publication date) on 2026-12-03, sections 1-5 and 9."
+    },
+    {
+      "schemaVersion": "0.1",
       "id": "cccs-itsp-40-111",
       "title": "Cryptographic algorithms for UNCLASSIFIED, PROTECTED A, and PROTECTED B information (CCCS ITSP.40.111)",
       "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
@@ -403,6 +418,15 @@
           "locator": "Sec. 3.4, Table 3",
           "scope": "SSH encryption",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "AES-128 GCM and CCM TLS 1.3 suites and SSH AEAD_AES_128_GCM are Recommended; aes128-ctr in SSH is Sufficient. CBC must not be used in SSH.",
+          "locator": "Sec. 3.1, Lists 1-2; Sec. 5.4.1, List 14",
+          "scope": "TLS and SSH encryption",
+          "verification": "primary"
         }
       ]
     },
@@ -488,6 +512,15 @@
           "statement": "AEAD_AES_256_GCM and aes256-ctr are recommended with no end date (2032+).",
           "locator": "Sec. 3.4, Table 3",
           "scope": "SSH encryption",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "TLS_AES_256_GCM_SHA384 and SSH AEAD_AES_256_GCM are Recommended; aes256-ctr in SSH is Sufficient. CBC must not be used in SSH.",
+          "locator": "Sec. 3.1, Lists 1-2; Sec. 5.4.1, List 14",
+          "scope": "TLS and SSH encryption",
           "verification": "primary"
         }
       ]
@@ -609,6 +642,15 @@
           "verification": "primary",
           "start": "2030-01-01",
           "asWritten": "recommended only up to 2029"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "The TLS signature algorithms dsa_sha224 to dsa_sha512 and the TLS_DHE_DSS cipher suites are listed under Phase out. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+          "locator": "Sec. 3.1, Lists 2 and 4",
+          "scope": "TLS",
+          "verification": "primary"
         }
       ],
       "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."
@@ -785,6 +827,15 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "secp256r1 (TLS) and ecdh-sha2-nistp256 (SSH) are Recommended key exchange groups.",
+          "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH key exchange",
+          "verification": "primary"
         }
       ]
     },
@@ -965,6 +1016,15 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "secp384r1 (TLS) and ecdh-sha2-nistp384 (SSH) are Recommended key exchange groups.",
+          "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH key exchange",
+          "verification": "primary"
         }
       ]
     },
@@ -1128,6 +1188,15 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "secp521r1 (TLS) and ecdh-sha2-nistp521 (SSH) are Recommended key exchange groups.",
+          "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH key exchange",
+          "verification": "primary"
         }
       ],
       "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."
@@ -1281,6 +1350,15 @@
           "statement": "ecdsa-sha2-nistp256 and x509v3-ecdsa-sha2-nistp256 are recommended for server and client authentication with no end date (2032+).",
           "locator": "Sec. 3.6, Table 5 (no. 2-3); Sec. 3.7",
           "scope": "SSH signatures",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdsa_secp256r1_sha256 (TLS) and ecdsa-sha2-nistp256 (SSH) are Recommended.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+          "scope": "TLS and SSH signatures",
           "verification": "primary"
         }
       ]
@@ -1442,6 +1520,15 @@
           "locator": "Sec. 3.6, Table 5 (no. 2-3); Sec. 3.7",
           "scope": "SSH signatures",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdsa_secp384r1_sha384 (TLS) and ecdsa-sha2-nistp384 (SSH) are Recommended.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+          "scope": "TLS and SSH signatures",
+          "verification": "primary"
         }
       ]
     },
@@ -1584,6 +1671,15 @@
           "locator": "Sec. 3.6, Table 5 (no. 2-3); Sec. 3.7",
           "scope": "SSH signatures",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ecdsa_secp521r1_sha512 (TLS) and ecdsa-sha2-nistp521 (SSH) are Recommended.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+          "scope": "TLS and SSH signatures",
+          "verification": "primary"
         }
       ]
     },
@@ -1696,6 +1792,15 @@
           "locator": "Sec. 3.6, Table 5; Sec. 3.7",
           "scope": "SSH",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ed25519 (TLS) and ssh-ed25519 (SSH) are Recommended signature and public key algorithms.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+          "scope": "TLS and SSH signatures",
+          "verification": "primary"
         }
       ]
     },
@@ -1807,6 +1912,15 @@
           "statement": "ssh-ed448 is not among the recommended signature algorithms (Table 5). BSI says unlisted mechanisms are not necessarily insecure.",
           "locator": "Sec. 3.6, Table 5; Sec. 3.7",
           "scope": "SSH",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ed448 (TLS) and ssh-ed448 (SSH) are Recommended signature and public key algorithms.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+          "scope": "TLS and SSH signatures",
           "verification": "primary"
         }
       ]
@@ -1957,6 +2071,15 @@
           "statement": "diffie-hellman-group14 (2048-bit) is not a recommended method, and group exchange needs a prime of at least 3000 bits.",
           "locator": "Sec. 3.3, Table 2 and remark on no. 1",
           "scope": "SSH",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "ffdhe2048 (TLS) and diffie-hellman-group14-sha256 (SSH) are listed under Phase out. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+          "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16; Sec. 1.2.3",
+          "scope": "TLS and SSH key exchange",
           "verification": "primary"
         }
       ]
@@ -2143,6 +2266,15 @@
           "verification": "primary",
           "start": "2032-01-01",
           "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "ffdhe3072 (TLS) and diffie-hellman-group15-sha512 (SSH) are Sufficient: for use when a Recommended (elliptic-curve) option is not possible.",
+          "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH key exchange (Sufficient tier)",
+          "verification": "primary"
         }
       ]
     },
@@ -2884,6 +3016,24 @@
           "locator": "Sec. 3.3, Table 2; Sec. 3.6, Table 5; Sec. 3.7",
           "scope": "SSH",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "RSA-PSS TLS signatures are Recommended; rsa_pkcs1_sha256/384/512, SSH rsa-sha2-256/512 and x509v3-rsa2048-sha256 are Sufficient. Key sizes follow ITSP.40.111.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+          "scope": "TLS and SSH signatures",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "RSA key transport is listed under Phase out: the TLS_RSA_WITH_* cipher suites and the SSH rsa2048-sha256 key exchange. Internal deployments may keep RSA key transport for audit or monitoring needs for now. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+          "locator": "Sec. 3.1, List 2 and following note; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH key transport",
+          "verification": "primary"
         }
       ]
     },
@@ -3076,6 +3226,24 @@
           "statement": "No RSA signature algorithm (ssh-rsa, rsa-sha2-256, rsa-sha2-512) and no RSA key exchange is recommended for SSH; Table 5 lists only DSA and ECDSA. BSI says unlisted mechanisms are not necessarily insecure.",
           "locator": "Sec. 3.3, Table 2; Sec. 3.6, Table 5; Sec. 3.7",
           "scope": "SSH",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "RSA-PSS TLS signatures are Recommended; rsa_pkcs1_sha256/384/512 and SSH rsa-sha2-256/512 are Sufficient.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.4, List 17",
+          "scope": "TLS and SSH signatures",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "TLS_RSA_WITH_* (RSA key transport) cipher suites are listed under Phase out. Internal deployments may keep them for audit or monitoring needs for now. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+          "locator": "Sec. 3.1, List 2 and following note",
+          "scope": "TLS key transport",
           "verification": "primary"
         }
       ]
@@ -3318,6 +3486,15 @@
           "locator": "Sec. 3.5, Table 4; Table 1 (document history)",
           "scope": "SSH",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "deprecated",
+          "basis": "explicit",
+          "statement": "SSH hmac-sha1 and the TLS 1.2 cipher suites ending in _SHA are listed under Phase out, and SHA-1 should not be used for certificate signatures. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+          "locator": "Sec. 2; Sec. 3.1, List 2; Sec. 5.4.2, List 15",
+          "scope": "TLS and SSH",
+          "verification": "primary"
         }
       ]
     },
@@ -3415,6 +3592,15 @@
           "locator": "Sec. 3.5, Table 4; Sec. 3.3, Table 2",
           "scope": "SSH MAC and key exchange",
           "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA-256 TLS suites and signature algorithms are Recommended; SSH hmac-sha2-256 is Sufficient (AEAD modes need no separate MAC).",
+          "locator": "Sec. 3.1, Lists 1, 2 and 4; Sec. 5.4.2, List 15",
+          "scope": "TLS and SSH",
+          "verification": "primary"
         }
       ]
     },
@@ -3483,6 +3669,15 @@
           "basis": "explicit",
           "statement": "Approved and preferred SHA-2 output size at every classification.",
           "locator": "Cryptographic algorithms: Using Secure Hashing Algorithms (ISM-1766 to ISM-1768); ISM-1917",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "TLS_AES_256_GCM_SHA384 and the SHA-384 signature algorithms are Recommended; SHA-384 is the hash of ecdh-sha2-nistp384 in SSH.",
+          "locator": "Sec. 3.1, Lists 1, 2 and 4; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH",
           "verification": "primary"
         }
       ]
@@ -3561,6 +3756,15 @@
           "statement": "hmac-sha2-512 is recommended with no end date (2032+); SHA-512 is also the hash for group15/16 and nistp521 key exchange.",
           "locator": "Sec. 3.5, Table 4; Sec. 3.3, Table 2",
           "scope": "SSH MAC and key exchange",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "approved",
+          "basis": "explicit",
+          "statement": "SHA-512 signature algorithms are Recommended in TLS; SSH hmac-sha2-512 and the group15-18-sha512 key exchanges are Sufficient.",
+          "locator": "Sec. 3.1, List 4; Sec. 5.4.2, List 15; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH",
           "verification": "primary"
         }
       ]
@@ -3849,6 +4053,15 @@
           "statement": "curve25519-sha256 is not among the recommended key exchange methods (Table 2), which list only DH groups and NIST P-curves. BSI says unlisted mechanisms are not necessarily insecure.",
           "locator": "Sec. 3.3, Table 2",
           "scope": "SSH",
+          "verification": "primary"
+        },
+        {
+          "source": "cccs-itsp-40-062",
+          "status": "not-approved",
+          "basis": "list-membership",
+          "statement": "x25519 is not among the TLS supported groups that conform to ITSP.40.111 (List 3), and curve25519-sha256 is not among the SSH key exchange algorithms (List 16).",
+          "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+          "scope": "TLS and SSH",
           "verification": "primary"
         }
       ],
