@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "cccs-itsp-40-062",
+  "title": "Guidance on securely configuring network protocols (CCCS ITSP.40.062)",
+  "publisher": "Canadian Centre for Cyber Security (Cyber Centre), Canada",
+  "documentNumber": "ITSP.40.062",
+  "version": "3",
+  "published": "2025-02-20",
+  "url": "https://www.cyber.gc.ca/en/guidance/guidance-securely-configuring-network-protocols-itsp40062",
+  "scope": "ca-cccs-guidance",
+  "scopeNote": "Protocol configurations (TLS, IPsec, SSH, SNMPv3, S/MIME) for Government of Canada UNCLASSIFIED, PROTECTED A and PROTECTED B information, complying with ITSP.40.111 (version 4 at the time). Three tiers: Recommended and Sufficient are recorded as approved (Sufficient named in the scope), Phase out as deprecated. Positions cover the TLS and SSH lists; IPsec, SNMPv3 and S/MIME lists are not recorded. It predates RFC 10024 and makes no post-quantum configuration recommendations, saying to wait for protocol standards, so hybrid groups and ML-KEM have no position here.",
+  "summary": "TLS 1.3 recommended, 1.2 sufficient. Recommended: NIST P-curve ECDHE and ECDSA, Ed25519/Ed448, RSA-PSS, AES-GCM/CCM. Sufficient: FFDHE 3072+, RSA PKCS #1 v1.5 signatures, SSH aes-ctr, hmac-sha2 and rsa-sha2. Phase out: 2048-bit FFDHE and DH group14, RSA key transport, DSA, SHA-1 and 3DES. X25519 is not listed for TLS or SSH.",
+  "verification": "primary",
+  "verificationNote": "Read from the official web page (version 3, dated January 2025; the page gives 2025-02-20 as last modified, recorded here as the publication date) on 2026-12-03, sections 1-5 and 9."
+}

@@ -86,6 +86,15 @@
       "locator": "Sec. 3.5, Table 4; Table 1 (document history)",
       "scope": "SSH",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "SSH hmac-sha1 and the TLS 1.2 cipher suites ending in _SHA are listed under Phase out, and SHA-1 should not be used for certificate signatures. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+      "locator": "Sec. 2; Sec. 3.1, List 2; Sec. 5.4.2, List 15",
+      "scope": "TLS and SSH",
+      "verification": "primary"
     }
   ]
 }

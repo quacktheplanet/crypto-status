@@ -81,6 +81,15 @@
       "locator": "Sec. 3.4, Table 3",
       "scope": "SSH encryption",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "TLS_AES_256_GCM_SHA384 and SSH AEAD_AES_256_GCM are Recommended; aes256-ctr in SSH is Sufficient. CBC must not be used in SSH.",
+      "locator": "Sec. 3.1, Lists 1-2; Sec. 5.4.1, List 14",
+      "scope": "TLS and SSH encryption",
+      "verification": "primary"
     }
   ]
 }

@@ -147,6 +147,15 @@
       "kind": "pattern",
       "pattern": "TR-02102-4 &#034;[^&]*&#034; Version: (\\d{4}-\\d{2})",
       "expect": "2026-01"
+    },
+    {
+      "id": "cccs-itsp-40-062-modified",
+      "source": "cccs-itsp-40-062",
+      "url": "https://www.cyber.gc.ca/en/guidance/guidance-securely-configuring-network-protocols-itsp40062",
+      "kind": "pattern",
+      "pattern": "property=\"dateModified\"[^>]*>([0-9-]+)<",
+      "expect": "2025-02-20",
+      "note": "CCCS says it will add post-quantum configurations once the protocol standards are final; a new version is likely."
     }
   ]
 }

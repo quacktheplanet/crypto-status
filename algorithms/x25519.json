@@ -69,6 +69,15 @@
       "locator": "Sec. 3.3, Table 2",
       "scope": "SSH",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "not-approved",
+      "basis": "list-membership",
+      "statement": "x25519 is not among the TLS supported groups that conform to ITSP.40.111 (List 3), and curve25519-sha256 is not among the SSH key exchange algorithms (List 16).",
+      "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+      "scope": "TLS and SSH",
+      "verification": "primary"
     }
   ],
   "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate records (see x25519mlkem768)."

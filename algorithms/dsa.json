@@ -115,6 +115,15 @@
       "verification": "primary",
       "start": "2030-01-01",
       "asWritten": "recommended only up to 2029"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "The TLS signature algorithms dsa_sha224 to dsa_sha512 and the TLS_DHE_DSS cipher suites are listed under Phase out. 'Phase out' means transition to a Recommended or Sufficient alternative as soon as possible.",
+      "locator": "Sec. 3.1, Lists 2 and 4",
+      "scope": "TLS",
+      "verification": "primary"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

@@ -158,6 +158,15 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "the sole use of the key exchange methods no. 1-6 is only recommended until the end of 2031"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "secp521r1 (TLS) and ecdh-sha2-nistp521 (SSH) are Recommended key exchange groups.",
+      "locator": "Sec. 3.1, List 3; Sec. 5.4.3, List 16",
+      "scope": "TLS and SSH key exchange",
+      "verification": "primary"
     }
   ],
   "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."

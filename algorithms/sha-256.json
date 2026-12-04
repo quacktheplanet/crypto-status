@@ -92,6 +92,15 @@
       "locator": "Sec. 3.5, Table 4; Sec. 3.3, Table 2",
       "scope": "SSH MAC and key exchange",
       "verification": "primary"
+    },
+    {
+      "source": "cccs-itsp-40-062",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "SHA-256 TLS suites and signature algorithms are Recommended; SSH hmac-sha2-256 is Sufficient (AEAD modes need no separate MAC).",
+      "locator": "Sec. 3.1, Lists 1, 2 and 4; Sec. 5.4.2, List 15",
+      "scope": "TLS and SSH",
+      "verification": "primary"
     }
   ]
 }
