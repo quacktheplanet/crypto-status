@@ -110,6 +110,14 @@
       "locator": "Sec. 3.2.2-3.2.3, Tables 4-5; Sec. 3.3.2-3.3.3, Tables 9-10",
       "scope": "IPsec and IKEv2",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "SHA-2 hash functions with at least 256-bit output are recommended.",
+      "locator": "Sec. 3.3, R3",
+      "verification": "primary"
     }
   ]
 }

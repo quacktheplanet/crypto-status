@@ -133,6 +133,14 @@
       "locator": "Sec. 3.2.5, Table 7 and Note 1",
       "scope": "IKEv2",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "DSA is a recommended signature mechanism, with a recommended hash and a group of at least 3072 bits. Signature randomness must not leak.",
+      "locator": "Sec. 6.2, R21 and Note 6.2.b; Sec. 5.2, R17",
+      "verification": "primary"
     }
   ],
   "notes": "NIST IR 8547 does not address DSA, so no NIST position is recorded here."

@@ -209,6 +209,14 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "2031 (sole) / 2032+ (hybrid)"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "MODP groups of 3072 bits and more are recommended for Diffie-Hellman.",
+      "locator": "Sec. 5.2, R17; Sec. 6.4, R22",
+      "verification": "primary"
     }
   ]
 }

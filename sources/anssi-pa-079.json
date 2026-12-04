@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "id": "anssi-pa-079",
+  "title": "Guide de sélection d'algorithmes cryptographiques (ANSSI-PA-079)",
+  "publisher": "Agence nationale de la sécurité des systèmes d'information (ANSSI), France",
+  "documentNumber": "ANSSI-PA-079",
+  "version": "1.0",
+  "published": "2021-03-08",
+  "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-selection_crypto-1.0.pdf",
+  "scope": "fr-anssi-guidance",
+  "scopeNote": "ANSSI's list of recommended (R) and obsolescent (O) mechanisms, recorded as approved and deprecated. It is the detailed companion to ANSSI-PG-083, and ANSSI still publishes both together (portal updated 2026-03-20). The list is deliberately short and 'neither exhaustive nor limiting': unlisted mechanisms may be fine, so nothing is recorded as not-approved for being absent (EdDSA, for example, has no position). It predates FIPS 203/204 and recommends no post-quantum mechanism, only hybrids for data needing protection past 2030; it gives no end dates. Where it differs from the 2026 PG-083 v3 (for instance on 2048-bit RSA), PG-083 is the later document.",
+  "summary": "Recommends AES (all sizes), ChaCha20, SHA-2 and SHA-3 at 256 bits and more, RSA at 3072 bits and more (PSS, OAEP), MODP groups of 3072 bits and more, Brainpool, NIST P-curves, Curve25519 and Curve448, DH and EC-DH, and DSA, EC-DSA and related signatures. Obsolescent: 2048-bit RSA and MODP, RSA PKCS #1 v1.5, HMAC-SHA-1. Post-quantum schemes only in hybrid form.",
+  "verification": "primary",
+  "verificationNote": "Read from the official French PDF (version 1.0, dated 8 March 2021; 58 pages) through text extraction on 2026-12-03, chapters 1, 3, 5, 6 and Annex A.3. French text paraphrased in English."
+}

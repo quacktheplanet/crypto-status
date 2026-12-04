@@ -204,6 +204,14 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "2031 (sole) / 2032+ (hybrid)"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "NIST P-384 is a recommended curve and EC-DH a recommended key establishment mechanism.",
+      "locator": "Sec. 5.3, R18; Sec. 6.4, R22",
+      "verification": "primary"
     }
   ]
 }

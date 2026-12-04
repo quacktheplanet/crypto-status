@@ -187,6 +187,14 @@
       "verification": "primary",
       "start": "2032-01-01",
       "asWritten": "2031 (sole) / 2032+ (hybrid)"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "NIST P-521 is a recommended curve and EC-DH a recommended key establishment mechanism.",
+      "locator": "Sec. 5.3, R18; Sec. 6.4, R22",
+      "verification": "primary"
     }
   ],
   "notes": "P-521 is excluded from the advisory's flag list but, per secondary readings, does not appear in its CNSA 1.0 table (Table II), so it is not recorded as an interim option."

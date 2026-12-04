@@ -87,6 +87,14 @@
       "locator": "Sec. 3.2.4, Table 6",
       "scope": "IKEv2",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "category",
+      "statement": "Curve25519 is a recommended curve and EC-DH a recommended key establishment mechanism, so X25519 key agreement is recommended.",
+      "locator": "Sec. 5.3, R18; Sec. 6.4, R22",
+      "verification": "primary"
     }
   ],
   "notes": "No NIST IR 8547 position is recorded: Table 4 covers elliptic-curve DH under SP 800-56A, and whether X25519 falls under it has not been established from a source yet. Hybrid groups that pair X25519 with ML-KEM (such as X25519MLKEM768) are separate records (see x25519mlkem768)."

@@ -111,6 +111,14 @@
       "locator": "Sec. 3.2.1-3.2.3, Tables 3-5; Sec. 3.3, Tables 8-10",
       "scope": "IPsec and IKEv2",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "AES is recommended at all three key sizes. For confidentiality that must resist future quantum attacks, a 256-bit symmetric security level is recommended.",
+      "locator": "Sec. 3.1; Annex A.3",
+      "verification": "primary"
     }
   ]
 }

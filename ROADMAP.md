@@ -43,9 +43,9 @@
   next edition.
 - [x] United Kingdom, NCSC: PQC white paper, migration timelines, TLS guidance (added 2026-12-03).
   Open: NCSC's cryptographic agility blog (2026-12-03) is a blog post, not guidance.
-- [x] France, ANSSI-PG-083 v3.00 (added 2026-12-03). Open: ANSSI's 2021 selection guide
-  (ANSSI-PA-079) lists Curve25519 and Curve448 as recommended but predates the quantum
-  revision; ANSSI's PQC position papers sit on cyber.gouv.fr, which blocks scripted requests.
+- [x] France, ANSSI-PG-083 v3.00 and the 2021 selection guide ANSSI-PA-079 v1.0 (added
+  2026-12-03). Open: PA-079 predates the quantum revision; a new version would be watched.
+  ANSSI's PQC position papers sit on cyber.gouv.fr, which blocks scripted requests.
 - [x] Canada, CCCS ITSP.40.111 v5, ITSM.40.001 and ITSP.40.062 v3 (TLS and SSH lists; added
   2026-12-03). Open: ITSP.40.062's IPsec, SNMPv3 and S/MIME lists; its next version is expected
   to add post-quantum (hybrid) configurations.

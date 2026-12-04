@@ -64,6 +64,14 @@
       "locator": "Cryptographic algorithms: Context; Using Secure Hashing Algorithms",
       "verification": "primary",
       "scope": "internal steps of ML-DSA and ML-KEM only"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "SHA-3 hash functions with at least 256-bit output are recommended.",
+      "locator": "Sec. 3.3, R3",
+      "verification": "primary"
     }
   ]
 }

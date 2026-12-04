@@ -171,6 +171,22 @@
       "kind": "pattern",
       "pattern": "TR-02102-3 &#034;[^&]*&#034; Version: (\\d{4}-\\d{2})",
       "expect": "2026-01"
+    },
+    {
+      "id": "anssi-pa-079-pdf",
+      "source": "anssi-pa-079",
+      "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-selection_crypto-1.0.pdf",
+      "kind": "sha256",
+      "expect": "5b48eb227d57be08c7d0365b39e3168be7580222f8c0cf69e044fb9265950281"
+    },
+    {
+      "id": "anssi-pa-079-version",
+      "source": "anssi-pa-079",
+      "url": "https://messervices.cyber.gouv.fr/guides/mecanismes-cryptographiques",
+      "kind": "pattern",
+      "pattern": "anssi-guide-selection_crypto-([0-9.]+)\\.pdf",
+      "expect": "1.0",
+      "note": "A post-quantum revision of the selection guide would appear here as a new version."
     }
   ]
 }

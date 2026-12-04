@@ -104,6 +104,15 @@
       "locator": "Sec. 3.2.5, Note 1; Tables 4, 5, 9 and 10; Table 1 (document history)",
       "scope": "IPsec and IKEv2",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "deprecated",
+      "basis": "explicit",
+      "statement": "HMAC-SHA-1 is obsolescent and tolerated; SHA-1 itself is not among the recommended hash functions, which need at least 256-bit output. 'Obsolescent' means at least 100-bit security, acceptable in the short term, to be abandoned where possible.",
+      "locator": "Sec. 4.3, Note 4.3.c; Sec. 3.3, R3",
+      "verification": "primary",
+      "scope": "HMAC-SHA-1"
     }
   ]
 }

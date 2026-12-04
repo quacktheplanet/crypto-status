@@ -155,6 +155,14 @@
       "locator": "Sec. 3.2.5, Table 7; Sec. 3.2.4, Remark 5",
       "scope": "IKEv2 authentication",
       "verification": "primary"
+    },
+    {
+      "source": "anssi-pa-079",
+      "status": "approved",
+      "basis": "explicit",
+      "statement": "EC-DSA on NIST P-521 with a recommended hash is a recommended signature mechanism.",
+      "locator": "Sec. 5.3, R18; Sec. 6.2, R21",
+      "verification": "primary"
     }
   ]
 }
