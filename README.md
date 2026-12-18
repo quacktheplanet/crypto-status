@@ -106,3 +106,5 @@ CI.
 
 Code (`tools/`, `tests/`, `.github/`) is MIT. Data, schemas and documentation are CC0, so
 any scanner can embed the feed without attribution paperwork. See [LICENSE](LICENSE).
+
+Support this project: [ko-fi.com/madebynodev](https://ko-fi.com/madebynodev)
